@@ -414,8 +414,7 @@ class _AccountManagementSheetContentState
         const SizedBox(height: 20),
         AppTertiaryButton(
           onPressed: () {
-            Navigator.pop(context);
-            widget.onLogout(widget.parentContext);
+            widget.onLogout(context);
           },
           icon: Icons.logout,
           label: "settings.account.signOut".tr(),
@@ -424,9 +423,8 @@ class _AccountManagementSheetContentState
         const SizedBox(height: 12),
         AppDestructiveActionButton(
           onPressed: () {
-            Navigator.pop(context);
             showDeleteAccountFlow(
-              context: widget.parentContext,
+              context: context,
               auth: widget.auth,
               onTriggerToast: widget.onTriggerToast,
             );

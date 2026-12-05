@@ -591,6 +591,16 @@ void main() {
     testWidgets(
       'tapping clear product cache button opens confirmation dialog',
       (tester) async {
+        await DbService.saveLocalProducts([
+          Product(
+            barcode: '999',
+            nameMap: const {'it': 'Test'},
+            brandMap: const {'it': 'Test'},
+            ingredientsMap: const {'it': ''},
+            allergensMap: const {'it': []},
+            lastUpdated: '2026-08-10T10:00:00Z',
+          ),
+        ]);
         await _pump(tester, cb: cb, auth: auth);
 
         await tester.tap(find.text('settings.localData.title'));
@@ -609,6 +619,16 @@ void main() {
     testWidgets(
       'cancelling clear product cache dialog does NOT call onClearProductCache',
       (tester) async {
+        await DbService.saveLocalProducts([
+          Product(
+            barcode: '999',
+            nameMap: const {'it': 'Test'},
+            brandMap: const {'it': 'Test'},
+            ingredientsMap: const {'it': ''},
+            allergensMap: const {'it': []},
+            lastUpdated: '2026-08-10T10:00:00Z',
+          ),
+        ]);
         await _pump(tester, cb: cb, auth: auth);
 
         await tester.tap(find.text('settings.localData.title'));
@@ -627,6 +647,16 @@ void main() {
     testWidgets(
       'confirming clear product cache dialog calls onClearProductCache',
       (tester) async {
+        await DbService.saveLocalProducts([
+          Product(
+            barcode: '999',
+            nameMap: const {'it': 'Test'},
+            brandMap: const {'it': 'Test'},
+            ingredientsMap: const {'it': ''},
+            allergensMap: const {'it': []},
+            lastUpdated: '2026-08-10T10:00:00Z',
+          ),
+        ]);
         await _pump(tester, cb: cb, auth: auth);
 
         await tester.tap(find.text('settings.localData.title'));

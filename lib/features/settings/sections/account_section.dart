@@ -278,6 +278,9 @@ class AccountSection extends StatelessWidget {
     if (confirm == true) {
       try {
         await DbService.wipeCurrentUserLocalData();
+        if (context.mounted) {
+          Navigator.of(context).popUntil((route) => route.isFirst);
+        }
         await auth.signOut();
       } catch (e) {
         onTriggerToast(

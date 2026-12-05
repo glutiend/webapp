@@ -76,11 +76,10 @@ Future<bool> _showReauthDialog(BuildContext context, FirebaseAuth auth) async {
   );
 
   if (confirm == true) {
+    if (context.mounted) {
+      Navigator.of(context).popUntil((route) => route.isFirst);
+    }
     await auth.signOut();
-    // Lo StreamBuilder in main.dart reagisce automaticamente all'evento null di
-    // authStateChanges() e sostituisce MainScreen con AuthScreen.
-    // Non è necessario (e sarebbe dannoso) fare Navigator.pop qui:
-    // a quel punto il context di MainScreen/BottomSheet è già smontato.
     return true;
   }
   return false;
