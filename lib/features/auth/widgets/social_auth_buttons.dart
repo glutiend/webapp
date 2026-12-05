@@ -32,17 +32,22 @@ class SocialAuthButtons extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        _buildSocialBtn(
-          context: context,
-          text: "auth.social.continueWithGoogle".tr(),
-          iconWidget: Image.asset(
-            'assets/icons/google.png',
-            width: 20,
-            height: 20,
+        AppPrimaryButton(
+          onPressed: onGoogleSignIn,
+          iconWidget: Container(
+            padding: const EdgeInsets.all(2),
+            decoration: const BoxDecoration(
+              color: colorWhite,
+              shape: BoxShape.circle,
+            ),
+            child: Image.asset(
+              'assets/icons/google.png',
+              width: 18,
+              height: 18,
+            ),
           ),
-          bgColor: context.colorScheme.primary,
-          textColor: context.colorScheme.onPrimary,
-          onTap: onGoogleSignIn,
+          label: "auth.social.continueWithGoogle".tr(),
+          fullWidth: true,
         ),
         const SizedBox(height: 12),
         AppTertiaryButton(
@@ -104,68 +109,6 @@ class SocialAuthButtons extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-
-  Widget _buildSocialBtn({
-    required BuildContext context,
-    required String text,
-    required Widget iconWidget,
-    required Color bgColor,
-    required Color textColor,
-    required VoidCallback onTap,
-    Color? borderColor,
-  }) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(30),
-      child: Container(
-        width: double.infinity,
-        padding: const EdgeInsets.symmetric(vertical: 12),
-        decoration: BoxDecoration(
-          color: bgColor,
-          borderRadius: BorderRadius.circular(30),
-          border: borderColor != null ? Border.all(color: borderColor) : null,
-          boxShadow: borderColor == null
-              ? [
-                  BoxShadow(
-                    color: bgColor.withValues(alpha: 0.3),
-                    blurRadius: 8,
-                    offset: const Offset(0, 2),
-                  ),
-                ]
-              : [],
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(2),
-              decoration: borderColor == null
-                  ? const BoxDecoration(
-                      color: Colors.white,
-                      shape: BoxShape.circle,
-                    )
-                  : null,
-              child: iconWidget,
-            ),
-            const SizedBox(width: 12),
-            Flexible(
-              child: Text(
-                text,
-                overflow: TextOverflow.ellipsis,
-                maxLines: 1,
-                style: TextStyle(
-                  color: textColor,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.1,
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
     );
   }
 }

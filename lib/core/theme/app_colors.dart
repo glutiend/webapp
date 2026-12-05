@@ -198,12 +198,10 @@ const Color darkPrimary = Color(
   0xFF86B4EB,
 ); // Per testi, link, switch, icone sezione
 const Color darkOnPrimary = Color(0xFF0B2442);
-const Color darkButtonPrimaryBg = Color(
-  0xFF255C99,
-); // Sfondo bottone primario pieno anti-abbagliamento
-const Color darkButtonPrimaryFg = Color(
-  0xFFEDF4FC,
-); // Testo bottone primario pieno
+const Color darkButtonPrimaryBg =
+    darkPrimary; // Sfondo bottone primario pieno (#86B4EB)
+const Color darkButtonPrimaryFg =
+    darkOnPrimary; // Testo bottone primario pieno (#0B2442)
 const Color darkPrimaryContainer = Color(
   0xFF1C2C42,
 ); // Cerchi icona, card licenza, tile selezionate, invio barcode
