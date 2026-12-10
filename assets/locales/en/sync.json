@@ -1,0 +1,22 @@
+{
+  "sync": {
+    "localDataFound": {
+      "title": "Sync your data",
+      "body": "We found data saved on this device from a guest account. Would you like to add it to your profile?",
+      "merge": "Sync selected",
+      "discard": "Delete guest data",
+      "discardConfirmTitle": "Delete all guest data?",
+      "discardConfirmBody": "This will permanently delete guest data saved on this device.",
+      "discardConfirmAction": "Delete data",
+      "noneSelected": "Nothing selected",
+      "toSync": "READY TO SYNC",
+      "historySubtitleOne": "{count} scan found",
+      "historySubtitleOther": "{count} scans found",
+      "reportsSubtitleOne": "{count} report submitted",
+      "reportsSubtitleOther": "{count} reports submitted",
+      "settingsSubtitle": "Analysis rules and preferences",
+      "selectAll": "Select all",
+      "deselectAll": "Deselect all"
+    }
+  }
+}

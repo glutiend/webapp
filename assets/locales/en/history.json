@@ -1,0 +1,37 @@
+{
+  "history": {
+    "header": {
+      "title": "Scan history",
+      "subtitle": "Pick up where you left off and revisit scanned products.",
+      "clearError": "Couldn't clear your history. Please try again later.",
+      "clearOfflineSuccess": "History cleared on this device. Your changes will sync when you're back online."
+    },
+    "empty": {
+      "title": "No scans yet",
+      "subtitle": "Products you scan will show up here."
+    },
+    "filters": {
+      "tooltip": "Filter history",
+      "all": "All",
+      "safe": "Gluten-free",
+      "uncertain": "Use caution",
+      "unsafe": "Avoid",
+      "unknown": "Unknown",
+      "noResultsTitle": "Nothing to see here",
+      "noResultsForFilter": "No products match this filter."
+    },
+    "item": {
+      "status": {
+        "safe": "Gluten-free",
+        "unsafe": "Contains gluten",
+        "uncertain": "May contain gluten",
+        "unknown": "Not enough information"
+      },
+      "fallbackName": "Product {barcode}",
+      "brandLoading": "Loading...",
+      "lactose": "Lactose",
+      "offlineScan": "Scanned offline",
+      "deleteOfflineSuccess": "Scan removed from this device. Your changes will sync when you're back online."
+    }
+  }
+}

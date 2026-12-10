@@ -1,0 +1,56 @@
+{
+  "common": {
+    "appName": "GlutiEnd",
+    "time": {
+      "today": "Today",
+      "yesterday": "Yesterday"
+    },
+    "search": {
+      "noResultsTitle": "No results",
+      "noResults": "No products found for \"{query}\"."
+    },
+    "navigation": {
+      "scanner": "Scan",
+      "history": "History",
+      "reports": "Reports",
+      "settings": "Settings"
+    },
+    "reportReasons": {
+      "incorrectStatus": "Incorrect safety rating",
+      "incorrectProductData": "Incorrect product information",
+      "missingInformation": "Missing information",
+      "outdatedProductData": "Outdated product information"
+    },
+    "actions": {
+      "cancel": "Cancel",
+      "save": "Save",
+      "or": "or",
+      "delete": "Delete",
+      "signOut": "Sign out",
+      "deleteHistoryConfirmTitle": "Delete scan",
+      "deleteHistoryConfirmBody": "Remove this scan from your history? This can't be undone.",
+      "deleteReportConfirmTitle": "Delete report",
+      "deleteReportConfirmBody": "Delete this report? This can't be undone.",
+      "moreOptions": "More options",
+      "deleteHistoryError": "Couldn't delete the scan. Please try again later.",
+      "search": "Search by name or barcode...",
+      "retry": "Try again",
+      "settings": "Settings"
+    },
+    "languages": {
+      "it": "Italian",
+      "en": "English",
+      "es": "Spanish",
+      "de": "German",
+      "fr": "French"
+    },
+    "themes": {
+      "system": "System default",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "legal": {
+      "privacyPolicy": "Privacy Policy"
+    }
+  }
+}

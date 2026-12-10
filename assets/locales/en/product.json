@@ -1,0 +1,117 @@
+{
+  "product": {
+    "appBar": {
+      "title": "Scan details"
+    },
+    "glutenEvaluation": {
+      "title": "GLUTEN ASSESSMENT",
+      "activeReportWarning": "A community member has reported this product. Open the report for more details.",
+      "previousStatus": "Before the report, this product was rated \"{status}\".",
+      "previousStatusAlready": "This product was already rated \"{status}\" before the report."
+    },
+    "lactoseAlert": {
+      "title": "LACTOSE",
+      "body": "This product contains ingredients or allergens that indicate lactose. Not suitable for people with lactose intolerance."
+    },
+    "declaredAllergens": {
+      "title": "DECLARED ALLERGENS",
+      "insufficientDataLabel": "Not enough information",
+      "noneLabel": "None declared"
+    },
+    "ingredients": {
+      "title": "INGREDIENT CHECK",
+      "dangerBadge": "Avoid",
+      "warningBadge": "Caution",
+      "safeBadge": "OK",
+      "lactoseBadge": "Lactose"
+    },
+    "disclaimer": {
+      "title": "IMPORTANT INFORMATION",
+      "infoPre": "Product information is provided by ",
+      "infoSource": "Open Food Facts",
+      "infoPost": ". Always check the product's physical packaging and label before eating it. This app is not a substitute for medical advice."
+    },
+    "staleData": {
+      "title": "PRODUCT INFORMATION MAY BE OUT OF DATE",
+      "body": "This product's information comes from local storage and hasn't been refreshed in over 30 days. It will update automatically when your device is back online.",
+      "caution": "Recipes and manufacturing sites can change. Check the product's label to be safe."
+    },
+    "offlineWarnings": {
+      "databaseWarningTitle": "OFFLINE SCAN",
+      "databaseWarningBody": "This product's information comes from the offline database. It will update automatically when your device is back online.",
+      "databaseWarningCaution": "Recipes and manufacturing sites can change. Check the product's label to be safe.",
+      "databaseStaleWarningTitle": "OFFLINE DATABASE OUT OF DATE",
+      "databaseStaleWarningBody": "This product's information comes from an outdated offline database. Update the database for more reliable offline scans. Product information will also refresh automatically when your device is back online.",
+      "notFoundTitle": "PRODUCT NOT IN OFFLINE DATABASE",
+      "notFoundBody": "This barcode isn't included in the {tier} offline database.",
+      "notFoundBodyGeneric": "This barcode isn't included in the offline database installed on your device.",
+      "notFoundUpgradeHint": "It may be available in a more comprehensive database.",
+      "notFoundAction": "Connect to the internet to search the full product catalog, or check the product's physical label."
+    },
+    "status": {
+      "unknownProductName": "Unknown product",
+      "unknownBrand": "Unknown brand",
+      "safe": "Gluten-free",
+      "unsafe": "Not suitable",
+      "uncertain": "Use caution",
+      "unknown": "Unknown"
+    },
+    "analysis": {
+      "notSuitable": "Gluten-containing ingredients detected.",
+      "safe": "A gluten-free certification or claim was found.",
+      "claimDiscrepancy": "The gluten-free claim may not match the ingredients. Check the physical label.",
+      "claimDiscrepancyReason": "The label says gluten-free, but gluten-containing ingredients were found.",
+      "naturallySafe": "This basic product is naturally gluten-free.",
+      "uncertainNoLabel": "This processed product has no gluten-free claim. Check the physical label.",
+      "uncertainTraces": "A possible cross-contamination warning was found. Check the physical label.",
+      "unknown": "Not enough information to assess this product. Check the physical label.",
+      "strictFilterBlocked": "Possible cross-contamination traces were flagged by the strict filter.",
+      "glutenSource": "Direct source of gluten.",
+      "glutenFreeIngredient": "Gluten-free certification",
+      "glutenFreeReason": "The product is certified or labelled gluten-free.",
+      "naturalSafeIngredient": "Naturally gluten-free",
+      "naturalSafeReason": "A basic ingredient with very low risk, such as oil or water.",
+      "missingDataIngredient": "No data",
+      "missingDataReason": "No ingredient information is available.",
+      "uncertainIngredientReason": "The additive warning filter flagged an ingredient as uncertain.",
+      "safeTraceIngredient": "Traces (<20 ppm)",
+      "safeTraceReason": "Traces are listed, but the certification confirms they stay within safe limits.",
+      "traceIngredient": "Traces",
+      "glutenAllergenIngredient": "Gluten",
+      "traceWarningReason": "Possible cross-contamination. The strict filter is off.",
+      "maltIngredient": "Malt",
+      "maltReason": "May contain barley malt; the source isn't specified.",
+      "contaminationBlocked": "Blocked by the strict cross-contamination filter.",
+      "lactoseDetected": "Blocked by the lactose intolerance filter.",
+      "oatsIngredient": "Oats",
+      "oatsReason": "These oats aren't certified gluten-free and may be cross-contaminated.",
+      "bollinoMissingIngredientsReason": "A gluten-free certification was found, but ingredient information is missing. Check the physical label.",
+      "textClaimMissingIngredients": "A gluten-free claim was found, but the ingredient list is missing. Check the physical label.",
+      "textClaimMissingIngredientsReason": "The product is labelled gluten-free, but its ingredients can't be verified."
+    },
+    "actions": {
+      "reportError": "Report incorrect information",
+      "alreadyReported": "This product has already been reported"
+    },
+    "reportSheet": {
+      "communityCallout": "Help the community by flagging anything that looks incorrect.",
+      "reasonLabel": "Why are you reporting this?",
+      "detailsLabel": "Details (optional)",
+      "detailsHint": "For example: The package says gluten-free, but the app marks this product as unsuitable.",
+      "submit": "Submit report",
+      "rateLimitTitle": "REPORTING LIMIT",
+      "rateLimitBanner": "You've sent several reports recently. Please wait a little before submitting another.",
+      "waitCountdown": "Try again in {time}",
+      "goToReport": "View report",
+      "submitError": "Couldn't submit your report. Please try again later.",
+      "offlineSuccess": "Report saved on this device. It will sync when you're back online."
+    },
+    "header": {
+      "scanDate": {
+        "today": "Scanned today at {time}",
+        "yesterday": "Scanned yesterday at {time}",
+        "default": "Scanned on {date} at {time}"
+      }
+    }
+  }
+}
