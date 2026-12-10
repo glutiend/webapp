@@ -1,0 +1,46 @@
+{
+  "report": {
+    "detail": {
+      "viewProductCard": "View product details",
+      "previousStatusHeader": "ORIGINAL PRODUCT RATING",
+      "previousStatusExplanation": "An active report temporarily changes the product's rating to “Use caution” while the community review is underway.",
+      "statusChangeLabel": "Rating change",
+      "reasonHeader": "WHY IT WAS REPORTED",
+      "noAdditionalComment": "No additional details were provided.",
+      "agreeQuestion": "Do you agree with this report?",
+      "generic": "General report",
+      "date": {
+        "today": "Reported today at {time}",
+        "yesterday": "Reported yesterday at {time}",
+        "default": "Reported on {date} at {time}",
+        "inReview": "Under review"
+      },
+      "title": "Report details",
+      "voteError": "Couldn't submit your vote. Please try again later.",
+      "voteOfflineSuccess": "Vote saved on this device. It will sync when you're back online."
+    },
+    "list": {
+      "dropdown": {
+        "tooltip": "Filter reports",
+        "all": "All reports",
+        "mine": "My reports"
+      },
+      "item": {
+        "activeBadge": "Under review",
+        "examineDetails": "View report details"
+      },
+      "title": "Community reports",
+      "subtitle": "See products flagged by the community.",
+      "empty": {
+        "allTitle": "No reports yet",
+        "allSubtitle": "There are no reported products right now.",
+        "mineTitle": "You haven't submitted any reports",
+        "mineSubtitle": "Reports you submit will appear here."
+      }
+    },
+    "actions": {
+      "deleteError": "Couldn't delete the report. Please try again later.",
+      "deleteOfflineSuccess": "Report removed from this device. Your changes will sync when you're back online."
+    }
+  }
+}

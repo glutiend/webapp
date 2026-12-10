@@ -1,0 +1,177 @@
+{
+  "settings": {
+    "title": "Settings",
+    "subtitle": "Manage and customize your profile.",
+    "sectionTitles": {
+      "account": "Your account",
+      "analysisRules": "Analysis rules",
+      "appearance": "Appearance",
+      "language": "Language",
+      "storageAndData": "Storage and data",
+      "legalInfo": "Legal information"
+    },
+    "account": {
+      "syncedCloudSubtitle": "Your profile and scans are backed up to the cloud.",
+      "manageAccount": "Manage account",
+      "editName": "Edit name",
+      "editNameHint": "e.g. Alex Smith",
+      "signOut": "Sign out",
+      "signOutConfirmTitle": "Sign out?",
+      "signOutConfirmBody": "Signing out will remove data saved on this device.\nIt will be restored the next time you sign in.",
+      "deleteAccount": "Delete account",
+      "deleteConfirmAction": "Delete permanently",
+      "deleteConfirmTitle": "Delete account",
+      "deleteConfirmBody": "Are you sure you want to delete your account? This can't be undone.\n\nYou'll lose:\n- Your scan history\n- Your personal settings\n\nYour reports will remain active but will be anonymized.",
+      "deleteReauthTitle": "Sign-in required",
+      "deleteReauthBody": "For your security, please sign in again before deleting your account.\n\nSelecting \"Continue\" will sign you out automatically.",
+      "updateNameError": "Couldn't update your name. Please try again later.",
+      "signOutError": "Couldn't sign you out. Please try again later.",
+      "deleteAccountError": "Couldn't delete your account. Please try again later."
+    },
+    "analysisRules": {
+      "warnAdditivesTitle": "Flag uncertain additives",
+      "warnAdditivesSubtitle": "Show a warning for modified starches or flavorings with an unspecified source.",
+      "strictFilterTitle": "Strict cross-contamination filter",
+      "strictFilterSubtitle": "Treat any product labelled \"may contain traces of gluten\" as unsuitable.",
+      "lactoseIntoleranceTitle": "Lactose intolerance",
+      "lactoseIntoleranceSubtitle": "Flag lactose, butter, milk powder, or whey."
+    },
+    "uiOptions": {
+      "appThemeTitle": "App theme",
+      "appThemeSubtitle": "Choose light, dark, or your system theme.",
+      "preferredLanguageTitle": "Preferred language",
+      "preferredLanguageSubtitle": "Used for the interface when available.",
+      "tooltips": {
+        "theme": "Choose a theme",
+        "language": "Choose a language"
+      }
+    },
+    "offlineDb": {
+      "title": "Offline database",
+      "cardDescription": "Manage scans when you don't have an internet connection.",
+      "noDbInstalled": "No database installed",
+      "installedStatus": "used",
+      "disabledStatus": "Off (online only)",
+      "disabledHint": "Choose and install a package to scan offline",
+      "sheetTitle": "Offline database",
+      "statusSynchronized": "Up to date",
+      "statusDisabled": "Off",
+      "statusDownloading": "Downloading",
+      "statusSoftStale": "Update available",
+      "statusHardStale": "Out of date",
+      "lastSyncFormat": "Last updated: {}",
+      "neverSynced": "Wait for the download to finish",
+      "daysAgo": "{} days ago",
+      "updateBtn": "Update",
+      "uninstallPackage": "Uninstall package",
+      "uninstallConfirmBody": "This will remove the offline database and free up storage. Scanning will require an internet connection.",
+      "downloadAndActivate": "Download and enable {}",
+      "downloadConfirmTitle": "Download {name}",
+      "downloadConfirmBody": "Download this package ({dl})? It will use about {disk} of storage.",
+      "selectPackageLabel": "CHOOSE A PACKAGE",
+      "inUseBadge": "Currently in use",
+      "downloadLabel": "Download:",
+      "diskLabel": "Storage:",
+      "switchConfirmTitle": "Switch to {name}",
+      "switchConfirmBody": "Replace the package in use with this version ({dl})? It will use about {disk} of storage.",
+      "automationAndNetworkLabel": "AUTOMATION AND NETWORK",
+      "wifiOnlyTitle": "Wi-Fi only",
+      "wifiOnlySubtitle": "Allow automatic updates only over Wi-Fi.",
+      "mobileProtectionTitle": "Mobile data protection",
+      "mobileProtectionSubtitle": "Ask before updating the offline database.",
+      "networkUsageNotice": "Your mobile carrier may charge you for data usage.",
+      "manualUpdateConfirmTitle": "Update database",
+      "manualUpdateConfirmBody": "Your mobile carrier may charge you for data usage. Do you want to continue?",
+      "webWeeklyUpdateTitle": "Update available",
+      "webWeeklyUpdateBody": "A new offline database is available. Your mobile carrier may charge you for data usage. Do you want to download it?",
+      "webWeeklyUpdateCancel": "Not now",
+      "autoUpdateTitle": "Automatic updates",
+      "autoUpdateSubtitle": "Keep your offline database up to date automatically.",
+      "cloudSyncTitle": "Account sync",
+      "cloudSyncSubtitle": "Sync your offline database preferences across devices.",
+      "downloadError": "Couldn't download the offline database. Please try again later.",
+      "uninstallError": "Couldn't uninstall the offline database. Please try again later.",
+      "syncSuccess": "Offline database synced successfully.",
+      "autoSyncSuccess": "Offline database synced automatically.",
+      "packages": {
+        "gluten_free": {
+          "title": "Gluten-free essentials",
+          "downloadSize": "~1.2 MB",
+          "diskSize": "4 MB",
+          "description": "A worldwide catalog of products certified gluten-free or marked with the Crossed Grain symbol."
+        },
+        "euro_core": {
+          "title": "Europe Core",
+          "downloadSize": "~60 MB",
+          "diskSize": "209 MB",
+          "description": "Includes popular products sold in Italy, the UK, Spain, Germany, and France."
+        },
+        "america_core": {
+          "title": "Americas Core",
+          "downloadSize": "~15 MB",
+          "diskSize": "50 MB",
+          "description": "Includes popular products sold in the US, Canada, Mexico, Brazil, and Argentina."
+        },
+        "global_top": {
+          "title": "Global Top",
+          "downloadSize": "~100 MB",
+          "diskSize": "350 MB",
+          "description": "Includes the world's most scanned products and all products certified gluten-free."
+        }
+      }
+    },
+    "localData": {
+      "title": "Local data",
+      "cardDescription": "Manage saved products and your scan history.",
+      "used": "Currently using {}."
+    },
+    "dataHistory": {
+      "sheetTitle": "Storage and history",
+      "cacheTitle": "Product cache",
+      "cacheDesc": "Keep products you've scanned even after removing them from your history, so they're quicker to find next time.",
+      "historyTitle": "Scan history",
+      "historyDesc": "Keep a record of every scan, including its analysis and date.",
+      "totalStorageLabel": "Total storage used on this device",
+      "clearCacheAction": "Clear product cache",
+      "clearHistoryAction": "Clear all history",
+      "statsFormat": "{size} ({count} {unit})",
+      "cacheItemSingle": "product",
+      "cacheItemPlural": "products",
+      "historyItemSingle": "scan",
+      "historyItemPlural": "scans"
+    },
+    "dataAndHistory": {
+      "clearHistoryTitle": "Clear history",
+      "clearHistoryConfirm": "Clear your entire scan history? This can't be undone.",
+      "clearHistoryAction": "Delete history",
+      "clearProductsTitle": "Clear product cache",
+      "clearProductsConfirm": "Remove cached product information for products that aren't in your history? Scans of saved products will be much faster.",
+      "clearProductsAction": "Clear cache",
+      "clearProductsError": "Couldn't clear the product cache. Please try again later."
+    },
+    "legalMenu": {
+      "termsAndConditionsTitle": "Terms and Conditions",
+      "termsAndConditionsSubtitle": "Read the rules for using this app and its services.",
+      "privacyPolicySubtitle": "Learn how we collect, manage, and use your personal information.",
+      "licensesTitle": "Licenses",
+      "licensesSubtitle": "View the open-source licenses for services used by this app."
+    },
+    "licensesPage": {
+      "title": "Licenses and legal notices",
+      "appLicenseTitle": "GlutiEnd license",
+      "appLicenseCopyright": "Copyright (c) 2026 Emanuele Ciotola. All rights reserved.",
+      "appLicenseBody": "GlutiEnd is proprietary, closed-source software. Its source code is publicly visible (\"source-available\") solely for transparency, technical review, and personal portfolio purposes.",
+      "appLicenseAsk": "For questions, see the ",
+      "appLicenseLink": "full license",
+      "dataSourceTitle": "Data source",
+      "dataSourcePre": "Product information is provided by the ",
+      "dataSourceMid": " community. Data is released under the ",
+      "dataSourceDisclaimer": "Always check the product's physical packaging and label before eating it. This app is not a substitute for medical advice.",
+      "openSourceTitle": "Open-source libraries"
+    },
+    "status": {
+      "offlineSaved": "Settings saved on this device. They will sync when you're back online.",
+      "saveError": "Couldn't save your settings. Please try again later."
+    }
+  }
+}

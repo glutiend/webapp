@@ -1,0 +1,46 @@
+{
+  "scanner": {
+    "header": {
+      "title": "Scan a product"
+    },
+    "viewport": {
+      "alignBarcodeHint": "Line up the barcode to see a detailed product analysis.",
+      "torchError": "Couldn't switch the flashlight on or off. Please try again."
+    },
+    "legend": {
+      "title": "Safety guide",
+      "hintTitle": "Tap a status for details",
+      "hintSubtitle": "Learn what each color means and which ingredients or settings can affect a product's rating.",
+      "safe": {
+        "pill": "Gluten-free",
+        "description": "Certified gluten-free or made with ingredients that are naturally gluten-free."
+      },
+      "uncertain": {
+        "pill": "Use caution",
+        "description": "The product has flagged additives, an active community report, or possible traces when strict filtering is off."
+      },
+      "unsafe": {
+        "pill": "Gluten or traces detected",
+        "description": "The product contains gluten, or traces detected while strict cross-contamination filtering is on."
+      },
+      "unknown": {
+        "pill": "Not enough information",
+        "description": "The product wasn't found, or there isn't enough information to assess it."
+      }
+    },
+    "camera": {
+      "permissionDeniedWeb": "Camera access was denied.\nSelect the lock icon in your browser's address bar, allow camera access, then reload the page.",
+      "permissionDeniedMobile": "Camera access was denied.\nAllow camera access in your device settings.",
+      "hardwareOrMemoryError": "The camera couldn't start. Your device may be low on storage or having a hardware issue. Free up some space, reload the page, and try again."
+    },
+    "manualInput": {
+      "hint": "e.g. 8024567890123"
+    },
+    "result": {
+      "analysisError": "Couldn't analyze the product",
+      "networkError": "Connection is weak or the server is unavailable. Please try again shortly.",
+      "offlineNoDbPrompt": "You're offline. Download the offline database in Settings to scan without an internet connection.",
+      "backgroundScanFailed": "A scan couldn't be completed because the connection was unavailable or unstable."
+    }
+  }
+}
