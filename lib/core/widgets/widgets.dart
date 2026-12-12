@@ -11,6 +11,7 @@ export 'app_pill_filter_dropdown.dart';
 export 'app_popup_menu_item.dart';
 export 'app_radio_popup_menu_item.dart';
 export 'app_search_bar.dart';
+export 'app_selectable_tile.dart';
 export 'app_snackbar.dart';
 export 'app_status_pill.dart';
 export 'dashed_border_container.dart';

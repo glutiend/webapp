@@ -73,6 +73,15 @@ class LocalCacheService {
     }
   }
 
+  /// Invalida (elimina) la cache locale SQLite per un singolo barcode.
+  static Future<void> invalidateProductByBarcode(String barcode) async {
+    try {
+      await _productDao.deleteProduct(barcode);
+    } catch (e) {
+      debugPrint("Error invalidating local product for $barcode: $e");
+    }
+  }
+
   /// Svuota la cache locale dei prodotti non presenti in cronologia e imposta il timestamp di sync ad adesso
   /// per evitare che il delta sync riscarichi forzatamente lo snapshot iniziale di 100 prodotti.
   static Future<void> clearProductCache() async {

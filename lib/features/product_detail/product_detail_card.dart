@@ -9,6 +9,7 @@ import '../../models/models.dart';
 import '../../core/core.dart';
 import '../../services/analyzer_service.dart';
 import '../../services/database/db_service.dart';
+import '../contribute/contribute.dart';
 import 'widgets/widgets.dart';
 
 export 'widgets/widgets.dart';
@@ -38,6 +39,8 @@ class ProductDetailCard extends StatefulWidget {
   final ValueNotifier<bool>? isStaleDataNotifier;
   final ValueNotifier<bool>? isOfflineDbNotifier;
   final Future<void> Function(String barcode)? onRefreshOnline;
+  final bool isUserLoggedIn;
+  final VoidCallback? onAddProduct;
 
   const ProductDetailCard({
     super.key,
@@ -64,6 +67,8 @@ class ProductDetailCard extends StatefulWidget {
     this.isStaleDataNotifier,
     this.isOfflineDbNotifier,
     this.onRefreshOnline,
+    this.isUserLoggedIn = false,
+    this.onAddProduct,
   });
 
   @override
@@ -299,6 +304,29 @@ class _ProductDetailCardState extends State<ProductDetailCard> {
         }
       },
     );
+  }
+
+  Future<void> _openContributeScreen(
+    BuildContext parentContext,
+    Product product,
+  ) async {
+    final updatedProduct = await Navigator.push<Product>(
+      parentContext,
+      MaterialPageRoute(
+        builder: (_) => ContributeProductScreen(
+          barcode: product.barcode,
+          userSettings: widget.userSettings,
+          useResponsiveWrapper: widget.useResponsiveWrapper,
+        ),
+      ),
+    );
+    if (updatedProduct != null && mounted) {
+      if (widget.productNotifier != null) {
+        widget.productNotifier!.value = updatedProduct;
+      }
+      await widget.onProductUpdate(updatedProduct);
+      if (mounted) setState(() {});
+    }
   }
 
   @override
@@ -572,19 +600,40 @@ class _ProductDetailCardState extends State<ProductDetailCard> {
                       displayedIngredientsAnalyzed:
                           displayedIngredientsAnalyzed,
                     ),
-                    const SizedBox(height: 24),
 
-                    // ── Blocco Info / Avvertenze Generali ─────────────────────
-                    const ProductWarningCard(),
-
-                    if (widget.showReportAction) ...[
+                    if (showSkeleton ||
+                        effectiveStatus != GlutenSafetyStatus.sconosciuto) ...[
                       const SizedBox(height: 24),
 
-                      // ── Pulsante Segnalazione ──────────────────────────
-                      ReportActionButton(
-                        hasUserReported: isReported,
-                        pendingReportsCount: isReported ? 1 : 0,
-                        onReportPressed: () => _showReportBottomSheet(context),
+                      // ── Blocco Info / Avvertenze Generali ─────────────────────
+                      const ProductWarningCard(),
+
+                      if (widget.showReportAction) ...[
+                        const SizedBox(height: 24),
+
+                        // ── Pulsante Segnalazione ──────────────────────────
+                        ReportActionButton(
+                          hasUserReported: isReported,
+                          pendingReportsCount: isReported ? 1 : 0,
+                          onReportPressed: () => _showReportBottomSheet(context),
+                        ),
+                      ],
+                    ] else if (widget.isUserLoggedIn &&
+                        widget.showReportAction) ...[
+                      const SizedBox(height: 24),
+                      SizedBox(
+                        height: 50,
+                        width: double.infinity,
+                        child: AppPrimaryButton(
+                          onPressed: widget.onAddProduct ??
+                              () => _openContributeScreen(
+                                context,
+                                currentProduct,
+                              ),
+                          icon: Icons.add_a_photo_outlined,
+                          label: "product.actions.addProduct".tr(),
+                          fullWidth: true,
+                        ),
                       ),
                     ],
 

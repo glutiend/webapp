@@ -1,0 +1,80 @@
+{
+  "contribute": {
+    "appBar": {
+      "step1Title": "Carica foto",
+      "step2Title": "Dettagli prodotto",
+      "step3Title": "Allergeni e tracce",
+      "step4Title": "Ingredienti e invio",
+      "stepCounter": "{current} / {total}"
+    },
+    "exitDialog": {
+      "title": "Uscire dalla procedura?",
+      "message": "Hai già iniziato l'inserimento dei dati. Se esci ora, le modifiche non salvate andranno perse.",
+      "confirm": "Esci"
+    },
+    "actions": {
+      "continue": "Continua",
+      "back": "Indietro",
+      "saveProduct": "Salva prodotto",
+      "takeWithCamera": "Scatta con fotocamera",
+      "chooseGallery": "Scegli dalla galleria",
+      "viewFullscreen": "Visualizza a schermo intero",
+      "retakePhoto": "Scatta nuova",
+      "galleryShort": "Galleria",
+      "removePhoto": "Rimuovi foto",
+      "replacePhoto": "Cambia foto",
+      "closePreview": "Chiudi",
+      "tapToExpand": "Tocca per ingrandire"
+    },
+    "step1": {
+      "title": "Fotografa la confezione",
+      "privacyReminder": "Inquadra solo la confezione del prodotto. Evita di includere volti, mani, scontrini o dati personali.",
+      "frontCardTitle": "Fronte della confezione",
+      "frontCardSubtitle": "Mostra chiaramente nome, marca e grafica frontale.",
+      "ingredientsCardTitle": "Lista ingredienti",
+      "ingredientsCardSubtitle": "Mostra interamente la lista ingredienti.",
+      "addPhotoButton": "Aggiungi foto",
+      "errorTooSmall": "Immagine troppo piccola ({width} × {height} px). Sono richiesti almeno {minWidth} × {minHeight} px.",
+      "errorInvalidImage": "Impossibile leggere l'immagine selezionata. Riprova con un'altra foto.",
+      "errorPickFailed": "Errore durante l'acquisizione della foto."
+    },
+    "step2": {
+      "detailsCardTitle": "DETTAGLI PRODOTTO",
+      "productNameLabel": "Nome prodotto *",
+      "productNameHint": "Es. Biscotti frollini senza glutine",
+      "brandLabel": "Marca *",
+      "brandHint": "Es. Mulino Bianco",
+      "quantityLabel": "Quantità",
+      "quantityHint": "Es. 250 g",
+      "gfSwitchTitle": "Dicitura o marchio Senza Glutine",
+      "gfSwitchSubtitle": "Attiva la spunta se sulla confezione è presente la Spiga Barrata o la scritta \"Senza Glutine\"."
+    },
+    "step3": {
+      "allergensCardTitle": "ALLERGENI E TRACCE",
+      "addAllergen": "+ Aggiungi",
+      "infoCardTitle": "CONTROLLA LE TRACCE",
+      "infoCardBody": "Verifica con cura eventuali allergeni in grassetto o diciture come \"Può contenere tracce di\". Una svista può compromettere la sicurezza di chi soffre di allergie o intolleranze.",
+      "sheetTitle": "Aggiungi allergene o traccia",
+      "sheetSubtitle": "Cerca tra gli allergeni comuni o aggiungi una voce personalizzata.",
+      "searchHint": "Cerca allergene (es. glutine, latte...)",
+      "addCustom": "Aggiungi \"{value}\""
+    },
+    "step4": {
+      "ingredientsCardTitle": "LISTA INGREDIENTI *",
+      "ingredientsHint": "Trascrivi gli ingredienti esattamente come riportati sull'etichetta...",
+      "consentCardTitle": "CONSENSO E LICENZA LIBERA",
+      "consentCheckbox": "Confermo che le foto sono state scattate da me, i dati (inclusi quelli precompilati) rispecchiano la confezione fisica e accetto la pubblicazione su Open Food Facts secondo i Termini di Servizio."
+    },
+    "messages": {
+      "success": "Prodotto salvato su Open Food Facts! Analisi aggiornata.",
+      "errorUnauthorized": "Qualcosa è andato storto. Effettua nuovamente l'accesso e riprova.",
+      "errorConflict": "Il prodotto è appena stato inserito da qualcun altro.",
+      "errorRateLimited": "Hai raggiunto il limite giornaliero di invii. Riprova domani.",
+      "errorNetwork": "Errore di connessione durante l'invio. Controlla la rete e riprova.",
+      "errorGeneric": "Qualcosa è andato storto. Riprova più tardi.",
+      "glutenFreeConflictStep2": "Hai confermato la presenza della dicitura Senza Glutine, ma negli step successivi hai inserito un allergene o un ingrediente contenente glutine.",
+      "glutenFreeConflictAllergens": "Hai confermato la presenza della dicitura Senza Glutine, ma un allergene contenente glutine. Rimuovi l'allergene o disattiva la certificazione allo step 2.",
+      "glutenFreeConflictIngredients": "Hai confermato la presenza della dicitura Senza Glutine, ma un ingrediente contenente glutine. Correggi gli ingredienti o disattiva la certificazione allo step 2."
+    }
+  }
+}

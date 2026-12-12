@@ -697,6 +697,8 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
           onViewReport: (loadedProduct) =>
               _openReportDetail(context, loadedProduct),
           onRefreshOnline: _refreshProductOnline,
+          isUserLoggedIn:
+              _auth.currentUser != null && !_auth.currentUser!.isAnonymous,
           useResponsiveWrapper: !isWideScreen,
         ),
       );
@@ -1570,6 +1572,8 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
         onViewReport: (loadedProduct) =>
             _openReportDetail(context, loadedProduct),
         onRefreshOnline: _refreshProductOnline,
+        isUserLoggedIn:
+            _auth.currentUser != null && !_auth.currentUser!.isAnonymous,
         useResponsiveWrapper: !isWideScreen,
       ),
     );
@@ -1668,6 +1672,8 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
         onViewReport: (loadedProduct) =>
             _openReportDetail(context, loadedProduct),
         onRefreshOnline: _refreshProductOnline,
+        isUserLoggedIn:
+            _auth.currentUser != null && !_auth.currentUser!.isAnonymous,
         useResponsiveWrapper: !isWideScreen,
       ),
     );

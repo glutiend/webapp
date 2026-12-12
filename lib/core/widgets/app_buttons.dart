@@ -648,3 +648,53 @@ class AppTertiaryDestructiveButton extends StatelessWidget {
     return button;
   }
 }
+
+
+/// Pillola outlined compatta (stessa altezza delle pillole allergeni/tag),
+/// coordinata con i token di [AppTertiaryButton].
+class AppOutlinedPillButton extends StatelessWidget {
+  final VoidCallback? onPressed;
+  final String label;
+
+  const AppOutlinedPillButton({
+    super.key,
+    required this.onPressed,
+    required this.label,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = context.colorScheme;
+    final radius = BorderRadius.circular(24);
+
+    return Material(
+      color: Colors.transparent,
+      borderRadius: radius,
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: onPressed,
+        borderRadius: radius,
+        splashColor: colorScheme.splashPrimary,
+        highlightColor: colorScheme.selectedItemBg,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6.5),
+          decoration: BoxDecoration(
+            borderRadius: radius,
+            border: Border.all(
+              color: colorScheme.buttonTertiaryBorder,
+              width: 1.5,
+            ),
+          ),
+          child: Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: colorScheme.buttonTertiaryFg,
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}

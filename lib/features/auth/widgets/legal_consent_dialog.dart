@@ -165,97 +165,39 @@ class _LegalConsentDialogState extends State<LegalConsentDialog> {
                 const SizedBox(height: 22),
 
                 // ── L'UNICA CARD: Checkbox con Allineamento Centrato ──
-                GestureDetector(
+                AppConsentTile(
                   key: const Key('legalConsentCheckbox'),
-                  onTap: () => setState(() => _isChecked = !_isChecked),
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 14,
-                      vertical: 12,
-                    ),
-                    decoration: BoxDecoration(
-                      color: _isChecked
-                          ? context.colorScheme.primaryContainer.withValues(
-                              alpha: 0.08,
-                            )
-                          : context.colorScheme.surfaceContainerHighest
-                                .withValues(alpha: 0.35),
-                      borderRadius: BorderRadius.circular(16),
-                      border: Border.all(
-                        color: _isChecked
-                            ? context.colorScheme.primary.withValues(
-                                alpha: 0.25,
-                              )
-                            : Colors.transparent,
+                  checked: _isChecked,
+                  onChanged: (val) => setState(() => _isChecked = val),
+                  child: Text.rich(
+                    TextSpan(
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: context.colorScheme.onSurface,
+                        height: 1.45,
                       ),
-                    ),
-                    child: Row(
-                      crossAxisAlignment: CrossAxisAlignment
-                          .center, // Centrata verticalmente rispetto al testo
                       children: [
-                        // Checkbox circolare coordinata
-                        AnimatedContainer(
-                          duration: const Duration(milliseconds: 200),
-                          width: 22,
-                          height: 22,
-                          decoration: BoxDecoration(
-                            color: _isChecked
-                                ? context.colorScheme.primary
-                                : Colors.transparent,
-                            shape: BoxShape.circle,
-                            border: _isChecked
-                                ? null
-                                : Border.all(
-                                    color: context.colorScheme.outlineVariant,
-                                    width: 1.5,
-                                  ),
+                        TextSpan(text: "auth.legal.checkboxPre".tr()),
+                        TextSpan(
+                          text: "auth.legal.checkboxTos".tr(),
+                          style: TextStyle(
+                            color: context.colorScheme.primary,
+                            fontWeight: FontWeight.bold,
+                            decoration: TextDecoration.underline,
                           ),
-                          child: _isChecked
-                              ? Icon(
-                                  Icons.check,
-                                  size: 14,
-                                  color: context.colorScheme.onPrimary,
-                                )
-                              : null,
+                          recognizer: _tosRecognizer,
                         ),
-                        const SizedBox(width: 12),
-
-                        // Testo legale con collegamenti preservati
-                        Expanded(
-                          child: Text.rich(
-                            TextSpan(
-                              style: TextStyle(
-                                fontSize: 13,
-                                color: context.colorScheme.onSurface,
-                                height: 1.45,
-                              ),
-                              children: [
-                                TextSpan(text: "auth.legal.checkboxPre".tr()),
-                                TextSpan(
-                                  text: "auth.legal.checkboxTos".tr(),
-                                  style: TextStyle(
-                                    color: context.colorScheme.primary,
-                                    fontWeight: FontWeight.bold,
-                                    decoration: TextDecoration.underline,
-                                  ),
-                                  recognizer: _tosRecognizer,
-                                ),
-                                TextSpan(text: "auth.legal.checkboxMid".tr()),
-                                TextSpan(
-                                  text: "common.legal.privacyPolicy".tr(),
-                                  style: TextStyle(
-                                    color: context.colorScheme.primary,
-                                    fontWeight: FontWeight.bold,
-                                    decoration: TextDecoration.underline,
-                                  ),
-                                  recognizer: _privacyRecognizer,
-                                ),
-                                TextSpan(text: "auth.legal.checkboxPost".tr()),
-                              ],
-                            ),
+                        TextSpan(text: "auth.legal.checkboxMid".tr()),
+                        TextSpan(
+                          text: "common.legal.privacyPolicy".tr(),
+                          style: TextStyle(
+                            color: context.colorScheme.primary,
+                            fontWeight: FontWeight.bold,
+                            decoration: TextDecoration.underline,
                           ),
+                          recognizer: _privacyRecognizer,
                         ),
+                        TextSpan(text: "auth.legal.checkboxPost".tr()),
                       ],
                     ),
                   ),

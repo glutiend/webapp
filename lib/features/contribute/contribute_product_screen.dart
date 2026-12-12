@@ -1,0 +1,1275 @@
+// Copyright (c) 2026 Emanuele Ciotola. All Rights Reserved.
+// PROJECT: GlutiEnd — See LICENSE file in root for terms.
+
+import 'dart:async';
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/material.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:permission_handler/permission_handler.dart';
+
+import '../../core/theme/theme.dart';
+import '../../core/utils/utils.dart';
+import '../../core/widgets/widgets.dart';
+import '../../models/models.dart';
+import '../../services/analyzer/analyzer.dart';
+import '../product_detail/widgets/section_card.dart';
+import 'services/off_contribute_service.dart';
+import 'widgets/widgets.dart';
+
+enum _PhotoSlot { front, ingredients }
+
+class ContributeProductScreen extends StatefulWidget {
+  final String barcode;
+  final UserSettings userSettings;
+  final bool useResponsiveWrapper;
+
+  const ContributeProductScreen({
+    super.key,
+    required this.barcode,
+    required this.userSettings,
+    this.useResponsiveWrapper = true,
+  });
+
+  @override
+  State<ContributeProductScreen> createState() =>
+      _ContributeProductScreenState();
+}
+
+class _ContributeProductScreenState extends State<ContributeProductScreen> {
+  final PageController _pageController = PageController();
+  final ImagePicker _imagePicker = ImagePicker();
+
+  final TextEditingController _nameController = TextEditingController();
+  final TextEditingController _brandController = TextEditingController();
+  final TextEditingController _quantityController = TextEditingController();
+  final TextEditingController _ingredientsController = TextEditingController();
+
+  final FocusNode _nameFocusNode = FocusNode();
+  final FocusNode _brandFocusNode = FocusNode();
+  final FocusNode _quantityFocusNode = FocusNode();
+
+  int _currentPage = 0;
+
+  ContributePhotoData? _frontPhoto;
+  ContributePhotoData? _ingredientsPhoto;
+  String? _frontPhotoError;
+  String? _ingredientsPhotoError;
+
+  bool _isGlutenFree = false;
+  bool _ccBySaAccepted = false;
+  bool _hasOcrPrefill = false;
+  bool _isSubmitting = false;
+
+  final List<AllergenSelectionOption> _selectedAllergens = [];
+
+  @override
+  void initState() {
+    super.initState();
+    _nameController.addListener(_onFormChanged);
+    _brandController.addListener(_onFormChanged);
+    _ingredientsController.addListener(_onFormChanged);
+  }
+
+  @override
+  void dispose() {
+    _nameController.removeListener(_onFormChanged);
+    _brandController.removeListener(_onFormChanged);
+    _ingredientsController.removeListener(_onFormChanged);
+    _nameController.dispose();
+    _brandController.dispose();
+    _quantityController.dispose();
+    _ingredientsController.dispose();
+    _nameFocusNode.dispose();
+    _brandFocusNode.dispose();
+    _quantityFocusNode.dispose();
+    _pageController.dispose();
+    super.dispose();
+  }
+
+  void _onFormChanged() {
+    if (mounted) setState(() {});
+  }
+
+  bool get _hasUnsavedChanges {
+    return _frontPhoto != null ||
+        _ingredientsPhoto != null ||
+        _nameController.text.trim().isNotEmpty ||
+        _brandController.text.trim().isNotEmpty ||
+        _quantityController.text.trim().isNotEmpty ||
+        _ingredientsController.text.trim().isNotEmpty ||
+        _selectedAllergens.isNotEmpty ||
+        _isGlutenFree;
+  }
+
+  static const Set<String> _glutenCanonicalKeys = {
+    'gluten',
+    'wheat',
+    'barley',
+    'rye',
+    'oat',
+    'spelt',
+  };
+
+  bool get _hasGlutenAllergenConflict {
+    if (!_isGlutenFree) return false;
+    return _selectedAllergens.any(
+      (a) => _glutenCanonicalKeys.contains(a.canonicalKey),
+    );
+  }
+
+  bool get _hasGlutenIngredientsConflict {
+    if (!_isGlutenFree) return false;
+    final ingredients = _ingredientsController.text.trim();
+    if (ingredients.isEmpty) return false;
+
+    final analysis = AnalyzerService.analyzeGlutenSafety(
+      name: _nameController.text.trim(),
+      brand: _brandController.text.trim(),
+      ingredients: ingredients,
+      allergensList: _selectedAllergens.map((a) => a.offTag).toList(),
+      reportCount: 0,
+      categoriesTags: const [],
+      offTags: OffTags(
+        labelsTags: const ['en:gluten-free'],
+        allergensTags: _selectedAllergens.map((a) => a.offTag).toList(),
+        tracesTags: _selectedAllergens.map((a) => a.offTag).toList(),
+        ingredientsAnalysisTags: const [],
+      ),
+      strictMode: true,
+      warnAdditives: false,
+      alertLactose: false,
+      preferredLanguage: widget.userSettings.preferredLanguage,
+    );
+    return analysis.status == GlutenSafetyStatus.nonAdatto ||
+        analysis.ingredientsAnalyzed.any((i) => i.dangerLevel == 'danger');
+  }
+
+  int get _maxAllowedPage {
+    final bool step1Valid =
+        (_frontPhoto?.isValidResolution ?? false) &&
+        (_ingredientsPhoto?.isValidResolution ?? false);
+    if (!step1Valid) return 0;
+
+    final bool step2Valid =
+        _nameController.text.trim().isNotEmpty &&
+        _brandController.text.trim().isNotEmpty;
+    if (!step2Valid) return 1;
+
+    if (_hasGlutenAllergenConflict) return 2;
+
+    return 3;
+  }
+
+  bool _canAdvanceFrom(int page) {
+    switch (page) {
+      case 0:
+        return (_frontPhoto?.isValidResolution ?? false) &&
+            (_ingredientsPhoto?.isValidResolution ?? false);
+      case 1:
+        return _nameController.text.trim().isNotEmpty &&
+            _brandController.text.trim().isNotEmpty;
+      case 2:
+        return !_hasGlutenAllergenConflict;
+      default:
+        return false;
+    }
+  }
+
+  bool get _canSubmit {
+    return (_frontPhoto?.isValidResolution ?? false) &&
+        (_ingredientsPhoto?.isValidResolution ?? false) &&
+        _nameController.text.trim().isNotEmpty &&
+        _brandController.text.trim().isNotEmpty &&
+        !_hasGlutenAllergenConflict &&
+        _ingredientsController.text.trim().isNotEmpty &&
+        !_hasGlutenIngredientsConflict &&
+        _ccBySaAccepted &&
+        !_isSubmitting;
+  }
+
+  String _stepTitle(int page) {
+    switch (page) {
+      case 0:
+        return "contribute.appBar.step1Title".tr();
+      case 1:
+        return "contribute.appBar.step2Title".tr();
+      case 2:
+        return "contribute.appBar.step3Title".tr();
+      case 3:
+      default:
+        return "contribute.appBar.step4Title".tr();
+    }
+  }
+
+  Future<void> _handleBackNavigation() async {
+    if (_isSubmitting) return;
+    if (!_hasUnsavedChanges) {
+      if (mounted) Navigator.pop(context);
+      return;
+    }
+    await showAppConfirmDialog(
+      context: context,
+      icon: Icons.exit_to_app_rounded,
+      title: "contribute.exitDialog.title".tr(),
+      message: "contribute.exitDialog.message".tr(),
+      confirmLabel: "contribute.exitDialog.confirm".tr(),
+      isDestructive: true,
+      onConfirm: () {
+        if (mounted) Navigator.pop(context);
+      },
+    );
+  }
+
+  void _goToPage(int page) {
+    _pageController.animateToPage(
+      page,
+      duration: const Duration(milliseconds: 280),
+      curve: Curves.easeOutCubic,
+    );
+  }
+
+  Future<bool> _canUseCamera() async {
+    if (kIsWeb) return false;
+    if (!_imagePicker.supportsImageSource(ImageSource.camera)) return false;
+    try {
+      final status = await Permission.camera.status;
+      return !status.isPermanentlyDenied && !status.isRestricted;
+    } catch (_) {
+      return true;
+    }
+  }
+
+  void _removePhoto(_PhotoSlot slot) {
+    setState(() {
+      if (slot == _PhotoSlot.front) {
+        _frontPhoto = null;
+        _frontPhotoError = null;
+      } else {
+        _ingredientsPhoto = null;
+        _ingredientsPhotoError = null;
+        _hasOcrPrefill = false;
+      }
+    });
+  }
+
+  Future<void> _pickPhoto(_PhotoSlot slot) async {
+    final bool cameraAvailable = await _canUseCamera();
+    if (!mounted) return;
+
+    final ContributePhotoData? existingPhoto = slot == _PhotoSlot.front
+        ? _frontPhoto
+        : _ingredientsPhoto;
+    final bool hasValidPhoto =
+        existingPhoto != null && existingPhoto.isValidResolution;
+
+    // Caso A (vuota) senza fotocamera disponibile/permessi: apri subito file picker
+    if (!hasValidPhoto && !cameraAvailable) {
+      await _acquireFromSource(slot, ImageSource.gallery);
+      return;
+    }
+
+    final String slotTitle = slot == _PhotoSlot.front
+        ? "contribute.step1.frontCardTitle".tr()
+        : "contribute.step1.ingredientsCardTitle".tr();
+
+    final colorScheme = context.colorScheme;
+    await showModalBottomSheet<void>(
+      context: context,
+      isDismissible: true,
+      enableDrag: true,
+      backgroundColor: Colors.transparent,
+      constraints: const BoxConstraints(maxWidth: 500),
+      builder: (sheetCtx) {
+        return Container(
+          decoration: BoxDecoration(
+            color: sheetCtx.modalBackgroundColor,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+          ),
+          padding: const EdgeInsets.fromLTRB(24, 16, 24, 32),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Center(
+                child: Container(
+                  width: 36,
+                  height: 5,
+                  margin: const EdgeInsets.only(bottom: 20),
+                  decoration: BoxDecoration(
+                    color: colorScheme.outline.withValues(alpha: 0.4),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                ),
+              ),
+              Text(
+                slotTitle,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.w600,
+                  color: colorScheme.onSurface,
+                  letterSpacing: -0.3,
+                ),
+              ),
+              const SizedBox(height: 24),
+              if (!hasValidPhoto) ...[
+                AppPrimaryButton(
+                  onPressed: () {
+                    Navigator.pop(sheetCtx);
+                    _acquireFromSource(slot, ImageSource.camera);
+                  },
+                  icon: Icons.camera_alt_outlined,
+                  label: "contribute.actions.takeWithCamera".tr(),
+                  fullWidth: true,
+                ),
+                const SizedBox(height: 12),
+                AppTertiaryButton(
+                  onPressed: () {
+                    Navigator.pop(sheetCtx);
+                    _acquireFromSource(slot, ImageSource.gallery);
+                  },
+                  icon: Icons.photo_library_outlined,
+                  label: "contribute.actions.chooseGallery".tr(),
+                  fullWidth: true,
+                ),
+              ] else ...[
+                AppPrimaryButton(
+                  onPressed: () {
+                    Navigator.pop(sheetCtx);
+                    showContributeImageFullscreenDialog(
+                      context: context,
+                      imageBytes: existingPhoto.bytes,
+                      title: slotTitle,
+                      onReplacePhoto: () => _pickPhoto(slot),
+                    );
+                  },
+                  icon: Icons.fullscreen_rounded,
+                  label: "contribute.actions.viewFullscreen".tr(),
+                  fullWidth: true,
+                ),
+                const SizedBox(height: 12),
+                if (cameraAvailable)
+                  Row(
+                    children: [
+                      Expanded(
+                        child: AppTertiaryButton(
+                          onPressed: () {
+                            Navigator.pop(sheetCtx);
+                            _acquireFromSource(slot, ImageSource.camera);
+                          },
+                          icon: Icons.camera_alt_outlined,
+                          label: "contribute.actions.retakePhoto".tr(),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 14,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: AppTertiaryButton(
+                          onPressed: () {
+                            Navigator.pop(sheetCtx);
+                            _acquireFromSource(slot, ImageSource.gallery);
+                          },
+                          icon: Icons.photo_library_outlined,
+                          label: "contribute.actions.galleryShort".tr(),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 14,
+                          ),
+                        ),
+                      ),
+                    ],
+                  )
+                else
+                  AppTertiaryButton(
+                    onPressed: () {
+                      Navigator.pop(sheetCtx);
+                      _acquireFromSource(slot, ImageSource.gallery);
+                    },
+                    icon: Icons.photo_library_outlined,
+                    label: "contribute.actions.galleryShort".tr(),
+                    fullWidth: true,
+                  ),
+                const SizedBox(height: 12),
+                AppDestructiveActionButton(
+                  onPressed: () {
+                    Navigator.pop(sheetCtx);
+                    _removePhoto(slot);
+                  },
+                  icon: Icons.delete_outline,
+                  label: "contribute.actions.removePhoto".tr(),
+                ),
+              ],
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  Future<void> _acquireFromSource(_PhotoSlot slot, ImageSource source) async {
+    try {
+      final XFile? file = await _imagePicker.pickImage(
+        source: source,
+        preferredCameraDevice: CameraDevice.rear,
+        maxWidth: 1600,
+        maxHeight: 1600,
+        imageQuality: 80,
+      );
+      if (file == null || !mounted) return;
+
+      final Uint8List bytes = await file.readAsBytes();
+      final ({int width, int height})? dims = await _decodeImageDimensions(bytes);
+      if (!mounted) return;
+
+      if (dims == null) {
+        setState(() {
+          if (slot == _PhotoSlot.front) {
+            _frontPhoto = null;
+            _frontPhotoError = "contribute.step1.errorInvalidImage".tr();
+          } else {
+            _ingredientsPhoto = null;
+            _ingredientsPhotoError = "contribute.step1.errorInvalidImage".tr();
+          }
+        });
+        return;
+      }
+
+      final photoData = ContributePhotoData(
+        bytes: bytes,
+        width: dims.width,
+        height: dims.height,
+      );
+
+      if (!photoData.isValidResolution) {
+        final errText = "contribute.step1.errorTooSmall".tr(
+          namedArgs: {
+            'width': dims.width.toString(),
+            'height': dims.height.toString(),
+            'minWidth': ContributePhotoData.minWidth.toString(),
+            'minHeight': ContributePhotoData.minHeight.toString(),
+          },
+        );
+        setState(() {
+          if (slot == _PhotoSlot.front) {
+            _frontPhoto = photoData;
+            _frontPhotoError = errText;
+          } else {
+            _ingredientsPhoto = photoData;
+            _ingredientsPhotoError = errText;
+          }
+        });
+        return;
+      }
+
+      setState(() {
+        if (slot == _PhotoSlot.front) {
+          _frontPhoto = photoData;
+          _frontPhotoError = null;
+        } else {
+          _ingredientsPhoto = photoData;
+          _ingredientsPhotoError = null;
+          _hasOcrPrefill = false;
+        }
+      });
+    } catch (_) {
+      if (!mounted) return;
+      AppSnackBar.show(
+        context,
+        "contribute.step1.errorPickFailed".tr(),
+        isError: true,
+        icon: Icons.error_outline,
+      );
+    }
+  }
+
+  Future<({int width, int height})?> _decodeImageDimensions(
+    Uint8List bytes,
+  ) async {
+    try {
+      final ui.Codec codec = await ui.instantiateImageCodec(bytes);
+      final ui.FrameInfo frame = await codec.getNextFrame();
+      final int w = frame.image.width;
+      final int h = frame.image.height;
+      frame.image.dispose();
+      codec.dispose();
+      return (width: w, height: h);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> _openAllergenSheet() async {
+    final selectedKeys = _selectedAllergens
+        .map((e) => e.canonicalKey)
+        .toSet();
+    final chosen = await showContributeAllergenSheet(
+      context: context,
+      preferredLanguage: widget.userSettings.preferredLanguage,
+      alreadySelectedKeys: selectedKeys,
+    );
+    if (chosen != null && mounted) {
+      setState(() {
+        if (!_selectedAllergens.any(
+          (a) => a.canonicalKey == chosen.canonicalKey,
+        )) {
+          _selectedAllergens.add(chosen);
+        }
+      });
+    }
+  }
+
+  Future<void> _submitProduct() async {
+    if (!_canSubmit) return;
+    FocusScope.of(context).unfocus();
+
+    setState(() => _isSubmitting = true);
+
+    try {
+      final updatedProduct = await OffContributeService.submitAndReloadProduct(
+        barcode: widget.barcode,
+        productName: _nameController.text.trim(),
+        brands: _brandController.text.trim(),
+        quantity: _quantityController.text.trim(),
+        ingredientsText: _ingredientsController.text.trim(),
+        allergensAndTraces: _selectedAllergens.map((a) => a.offTag).toList(),
+        isGlutenFree: _isGlutenFree,
+        ccBySaAccepted: _ccBySaAccepted,
+        frontImageBytes: _frontPhoto!.bytes,
+        ingredientsImageBytes: _ingredientsPhoto!.bytes,
+        userSettings: widget.userSettings,
+      );
+
+      if (!mounted) return;
+      AppSnackBar.show(
+        context,
+        "contribute.messages.success".tr(),
+        icon: Icons.check_circle_outline,
+      );
+      Navigator.pop(context, updatedProduct);
+    } on ContributeException catch (e) {
+      if (!mounted) return;
+      final String msgKey = switch (e.type) {
+        ContributeErrorType.unauthorized =>
+          "contribute.messages.errorUnauthorized",
+        ContributeErrorType.conflict => "contribute.messages.errorConflict",
+        ContributeErrorType.rateLimited =>
+          "contribute.messages.errorRateLimited",
+        ContributeErrorType.network => "contribute.messages.errorNetwork",
+        ContributeErrorType.generic => "contribute.messages.errorGeneric",
+      };
+      AppSnackBar.show(
+        context,
+        msgKey.tr(),
+        isError: true,
+        icon: Icons.error_outline,
+      );
+    } catch (_) {
+      if (!mounted) return;
+      AppSnackBar.show(
+        context,
+        "contribute.messages.errorGeneric".tr(),
+        isError: true,
+        icon: Icons.error_outline,
+      );
+    } finally {
+      if (mounted) {
+        setState(() => _isSubmitting = false);
+      }
+    }
+  }
+
+  InputDecoration _buildInputDecoration(
+    ColorScheme colorScheme, {
+    required String hint,
+  }) {
+    return InputDecoration(
+      hintText: hint,
+      hintStyle: TextStyle(color: colorScheme.textTertiary),
+      filled: true,
+      fillColor: colorScheme.surfaceContainerHighest,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(16),
+        borderSide: BorderSide.none,
+      ),
+      contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+    );
+  }
+
+  Widget _buildProgressBar(ColorScheme colorScheme) {
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+      child: Row(
+        children: List.generate(4, (index) {
+          final bool active = index <= _currentPage;
+          return Expanded(
+            child: Padding(
+              padding: EdgeInsets.only(right: index < 3 ? 6 : 0),
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 220),
+                height: 4,
+                decoration: BoxDecoration(
+                  color: active
+                      ? colorScheme.primary
+                      : colorScheme.surfaceContainerHighest,
+                  borderRadius: BorderRadius.circular(4),
+                ),
+              ),
+            ),
+          );
+        }),
+      ),
+    );
+  }
+
+  Widget _buildBarcodePill(ColorScheme colorScheme) {
+    return Center(
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+        decoration: BoxDecoration(
+          color: colorScheme.surfaceContainerHighest,
+          borderRadius: BorderRadius.circular(24),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(Icons.qr_code, size: 16, color: colorScheme.onSurfaceVariant),
+            const SizedBox(width: 8),
+            SelectableText(
+              widget.barcode,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w500,
+                color: colorScheme.onSurfaceVariant,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildFooter({required int page}) {
+    if (page == 0) {
+      return SizedBox(
+        height: 50,
+        width: double.infinity,
+        child: AppPrimaryButton(
+          onPressed: _canAdvanceFrom(0) ? () => _goToPage(1) : null,
+          label: "contribute.actions.continue".tr(),
+          fullWidth: true,
+        ),
+      );
+    }
+
+    if (page == 1 || page == 2) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(
+            height: 50,
+            width: double.infinity,
+            child: AppPrimaryButton(
+              onPressed: _canAdvanceFrom(page)
+                  ? () => _goToPage(page + 1)
+                  : null,
+              label: "contribute.actions.continue".tr(),
+              fullWidth: true,
+            ),
+          ),
+          const SizedBox(height: 10),
+          Center(
+            child: AppTextButton(
+              onPressed: () => _goToPage(page - 1),
+              label: "contribute.actions.back".tr(),
+            ),
+          ),
+        ],
+      );
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SizedBox(
+          height: 50,
+          width: double.infinity,
+          child: AppPrimaryButton(
+            onPressed: _canSubmit ? _submitProduct : null,
+            isLoading: _isSubmitting,
+            label: "contribute.actions.saveProduct".tr(),
+            fullWidth: true,
+          ),
+        ),
+        const SizedBox(height: 10),
+        Center(
+          child: AppTextButton(
+            onPressed: _isSubmitting ? null : () => _goToPage(2),
+            label: "contribute.actions.back".tr(),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSlide1(ColorScheme colorScheme) {
+    return Column(
+      children: [
+        Expanded(
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  "contribute.step1.title".tr(),
+                  style: TextStyle(
+                    fontSize: 22,
+                    fontWeight: FontWeight.w600,
+                    color: colorScheme.onSurface,
+                  ),
+                ),
+                const SizedBox(height: 10),
+                Text(
+                  "contribute.step1.privacyReminder".tr(),
+                  style: TextStyle(
+                    fontSize: 14,
+                    color: colorScheme.onSurfaceVariant,
+                    height: 1.5,
+                  ),
+                ),
+                const SizedBox(height: 24),
+                ContributePhotoCard(
+                  title: "contribute.step1.frontCardTitle".tr(),
+                  subtitle: "contribute.step1.frontCardSubtitle".tr(),
+                  isFrontSlot: true,
+                  photo: _frontPhoto,
+                  errorMessage: _frontPhotoError,
+                  onTap: () => _pickPhoto(_PhotoSlot.front),
+                ),
+                const SizedBox(height: 16),
+                ContributePhotoCard(
+                  title: "contribute.step1.ingredientsCardTitle".tr(),
+                  subtitle: "contribute.step1.ingredientsCardSubtitle".tr(),
+                  isFrontSlot: false,
+                  photo: _ingredientsPhoto,
+                  errorMessage: _ingredientsPhotoError,
+                  onTap: () => _pickPhoto(_PhotoSlot.ingredients),
+                ),
+              ],
+            ),
+          ),
+        ),
+        SafeArea(
+          top: false,
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+            child: _buildFooter(page: 0),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildSlide2(ColorScheme colorScheme) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ContributePhotoPreviewBanner(
+            photo: _frontPhoto,
+            onTap: () {
+              if (_frontPhoto == null) return;
+              showContributeImageFullscreenDialog(
+                context: context,
+                imageBytes: _frontPhoto!.bytes,
+                title: "contribute.step1.frontCardTitle".tr(),
+                onReplacePhoto: () => _pickPhoto(_PhotoSlot.front),
+              );
+            },
+          ),
+          const SizedBox(height: 16),
+          _buildBarcodePill(colorScheme),
+          const SizedBox(height: 20),
+          SectionCard(
+            title: "contribute.step2.detailsCardTitle".tr(),
+            icon: Icons.edit_note_outlined,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "contribute.step2.productNameLabel".tr(),
+                  style: TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: 8),
+                TextField(
+                  controller: _nameController,
+                  focusNode: _nameFocusNode,
+                  textInputAction: TextInputAction.next,
+                  onSubmitted: (_) => _brandFocusNode.requestFocus(),
+                  textCapitalization: TextCapitalization.sentences,
+                  style: TextStyle(fontSize: 15, color: colorScheme.onSurface),
+                  decoration: _buildInputDecoration(
+                    colorScheme,
+                    hint: "contribute.step2.productNameHint".tr(),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "contribute.step2.brandLabel".tr(),
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          TextField(
+                            controller: _brandController,
+                            focusNode: _brandFocusNode,
+                            textInputAction: TextInputAction.next,
+                            onSubmitted: (_) =>
+                                _quantityFocusNode.requestFocus(),
+                            textCapitalization: TextCapitalization.words,
+                            style: TextStyle(
+                              fontSize: 15,
+                              color: colorScheme.onSurface,
+                            ),
+                            decoration: _buildInputDecoration(
+                              colorScheme,
+                              hint: "contribute.step2.brandHint".tr(),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            "contribute.step2.quantityLabel".tr(),
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                              color: colorScheme.onSurfaceVariant,
+                            ),
+                          ),
+                          const SizedBox(height: 8),
+                          TextField(
+                            controller: _quantityController,
+                            focusNode: _quantityFocusNode,
+                            textInputAction: TextInputAction.done,
+                            onSubmitted: (_) => _quantityFocusNode.unfocus(),
+                            style: TextStyle(
+                              fontSize: 15,
+                              color: colorScheme.onSurface,
+                            ),
+                            decoration: _buildInputDecoration(
+                              colorScheme,
+                              hint: "contribute.step2.quantityHint".tr(),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          AppSelectableTile(
+            icon: Icons.verified_outlined,
+            title: "contribute.step2.gfSwitchTitle".tr(),
+            subtitle: "contribute.step2.gfSwitchSubtitle".tr(),
+            checked: _isGlutenFree,
+            onChanged: (val) => setState(() => _isGlutenFree = val),
+          ),
+          const SizedBox(height: 16),
+          Visibility(
+            visible:
+                _hasGlutenAllergenConflict || _hasGlutenIngredientsConflict,
+            maintainSize: true,
+            maintainAnimation: true,
+            maintainState: true,
+            child: _buildConflictErrorBanner(
+              "contribute.messages.glutenFreeConflictStep2".tr(),
+              colorScheme,
+            ),
+          ),
+          const SizedBox(height: 16),
+          _buildFooter(page: 1),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildConflictErrorBanner(String message, ColorScheme colorScheme) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      decoration: BoxDecoration(
+        color: colorScheme.errorContainer,
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Icon(
+            Icons.error_outline,
+            size: 18,
+            color: colorScheme.onErrorContainer,
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Text(
+              message,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w500,
+                color: colorScheme.onErrorContainer,
+                height: 1.35,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSlide3(ColorScheme colorScheme) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ContributePhotoPreviewBanner(
+            photo: _ingredientsPhoto,
+            onTap: () {
+              if (_ingredientsPhoto == null) return;
+              showContributeImageFullscreenDialog(
+                context: context,
+                imageBytes: _ingredientsPhoto!.bytes,
+                title: "contribute.step1.ingredientsCardTitle".tr(),
+                onReplacePhoto: () => _pickPhoto(_PhotoSlot.ingredients),
+              );
+            },
+          ),
+          const SizedBox(height: 20),
+          SectionCard(
+            title: "contribute.step3.allergensCardTitle".tr(),
+            icon: Icons.coronavirus,
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                ..._selectedAllergens.map(
+                  (alg) => Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 14,
+                      vertical: 8,
+                    ),
+                    decoration: BoxDecoration(
+                      color: colorScheme.surfaceContainerHighest,
+                      borderRadius: BorderRadius.circular(24),
+                    ),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          alg.displayLabel,
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
+                            color: colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                        const SizedBox(width: 6),
+                        GestureDetector(
+                          onTap: () {
+                            setState(() {
+                              _selectedAllergens.removeWhere(
+                                (e) => e.canonicalKey == alg.canonicalKey,
+                              );
+                            });
+                          },
+                          child: Icon(
+                            Icons.close,
+                            size: 15,
+                            color: colorScheme.onSurfaceVariant,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                AppOutlinedPillButton(
+                  onPressed: _openAllergenSheet,
+                  label: "contribute.step3.addAllergen".tr(),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 20),
+          SectionCard(
+            title: "contribute.step3.infoCardTitle".tr(),
+            icon: Icons.info_outline,
+            isCaution: true,
+            child: Text(
+              "contribute.step3.infoCardBody".tr(),
+              style: TextStyle(
+                fontSize: 14,
+                color: colorScheme.onSurfaceVariant,
+                height: 1.45,
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Visibility(
+            visible: _hasGlutenAllergenConflict,
+            maintainSize: true,
+            maintainAnimation: true,
+            maintainState: true,
+            child: _buildConflictErrorBanner(
+              "contribute.messages.glutenFreeConflictAllergens".tr(),
+              colorScheme,
+            ),
+          ),
+          const SizedBox(height: 16),
+          _buildFooter(page: 2),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSlide4(ColorScheme colorScheme) {
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          ContributePhotoPreviewBanner(
+            photo: _ingredientsPhoto,
+            onTap: () {
+              if (_ingredientsPhoto == null) return;
+              showContributeImageFullscreenDialog(
+                context: context,
+                imageBytes: _ingredientsPhoto!.bytes,
+                title: "contribute.step1.ingredientsCardTitle".tr(),
+                onReplacePhoto: () => _pickPhoto(_PhotoSlot.ingredients),
+              );
+            },
+          ),
+          const SizedBox(height: 20),
+          SectionCard(
+            title: "contribute.step4.ingredientsCardTitle".tr(),
+            icon: Icons.receipt_long_outlined,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (_hasOcrPrefill) ...[
+                  AppStatusPill.preset(
+                    variant: AppStatusPillVariant.secondary,
+                    icon: Icons.auto_awesome_outlined,
+                    label: "contribute.step4.ocrPrefillBadge".tr(),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    "contribute.step4.ocrPrefillHint".tr(),
+                    style: TextStyle(
+                      fontSize: 12.5,
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                ],
+                TextField(
+                  controller: _ingredientsController,
+                  minLines: 4,
+                  maxLines: null,
+                  keyboardType: TextInputType.multiline,
+                  textCapitalization: TextCapitalization.sentences,
+                  style: TextStyle(
+                    fontSize: 15,
+                    color: colorScheme.onSurface,
+                    height: 1.45,
+                  ),
+                  decoration: _buildInputDecoration(
+                    colorScheme,
+                    hint: "contribute.step4.ingredientsHint".tr(),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 16),
+          AppConsentTile(
+            checked: _ccBySaAccepted,
+            onChanged: (val) => setState(() => _ccBySaAccepted = val),
+            child: Text(
+              "contribute.step4.consentCheckbox".tr(),
+              style: TextStyle(
+                fontSize: 13,
+                color: colorScheme.onSurface,
+                height: 1.45,
+              ),
+            ),
+          ),
+          const SizedBox(height: 16),
+          Visibility(
+            visible: _hasGlutenIngredientsConflict,
+            maintainSize: true,
+            maintainAnimation: true,
+            maintainState: true,
+            child: _buildConflictErrorBanner(
+              "contribute.messages.glutenFreeConflictIngredients".tr(),
+              colorScheme,
+            ),
+          ),
+          const SizedBox(height: 16),
+          _buildFooter(page: 3),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = context.colorScheme;
+    final scaffold = PopScope(
+      canPop: !_hasUnsavedChanges && !_isSubmitting,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) {
+          _handleBackNavigation();
+        }
+      },
+      child: Scaffold(
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+        appBar: AppBar(
+          elevation: 0,
+          scrolledUnderElevation: 0,
+          leading: IconButton(
+            icon: Icon(Icons.arrow_back_ios_new, color: colorScheme.onSurface),
+            onPressed: _handleBackNavigation,
+          ),
+          title: Text(
+            _stepTitle(_currentPage),
+            style: TextStyle(
+              fontSize: 20,
+              fontWeight: FontWeight.w500,
+              color: colorScheme.onSurface,
+            ),
+          ),
+          centerTitle: true,
+          actions: [
+            Padding(
+              padding: const EdgeInsets.only(right: 16),
+              child: Center(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 6,
+                  ),
+                  decoration: BoxDecoration(
+                    color: colorScheme.surfaceContainerHighest,
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                  child: Text(
+                    "contribute.appBar.stepCounter".tr(
+                      namedArgs: {
+                        'current': (_currentPage + 1).toString(),
+                        'total': '4',
+                      },
+                    ),
+                    style: TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+          bottom: PreferredSize(
+            preferredSize: const Size.fromHeight(14),
+            child: _buildProgressBar(colorScheme),
+          ),
+        ),
+        body: Stack(
+          children: [
+            PageView.builder(
+              controller: _pageController,
+              physics: const PageScrollPhysics(
+                parent: AlwaysScrollableScrollPhysics(),
+              ),
+              itemCount: _maxAllowedPage + 1,
+              onPageChanged: (idx) {
+                FocusScope.of(context).unfocus();
+                setState(() => _currentPage = idx);
+              },
+              itemBuilder: (context, index) {
+                switch (index) {
+                  case 0:
+                    return _buildSlide1(colorScheme);
+                  case 1:
+                    return _buildSlide2(colorScheme);
+                  case 2:
+                    return _buildSlide3(colorScheme);
+                  case 3:
+                  default:
+                    return _buildSlide4(colorScheme);
+                }
+              },
+            ),
+            // Guard sui bordi estremi sinistro/destro (20 px) per evitare che
+            // il PageView intercetti lo swipe di sistema "Indietro" da bordo schermo.
+            Positioned(
+              left: 0,
+              top: 0,
+              bottom: 0,
+              width: 20,
+              child: GestureDetector(
+                behavior: HitTestBehavior.translucent,
+                onHorizontalDragStart: (_) {},
+              ),
+            ),
+            Positioned(
+              right: 0,
+              top: 0,
+              bottom: 0,
+              width: 20,
+              child: GestureDetector(
+                behavior: HitTestBehavior.translucent,
+                onHorizontalDragStart: (_) {},
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+
+    if (widget.useResponsiveWrapper) {
+      return ResponsiveMaxCardWidth(child: scaffold);
+    }
+    return scaffold;
+  }
+}

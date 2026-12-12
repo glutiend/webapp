@@ -1,0 +1,80 @@
+{
+  "contribute": {
+    "appBar": {
+      "step1Title": "Upload photos",
+      "step2Title": "Product details",
+      "step3Title": "Allergens & traces",
+      "step4Title": "Ingredients & submit",
+      "stepCounter": "{current} / {total}"
+    },
+    "exitDialog": {
+      "title": "Discard product?",
+      "message": "You have already added photos or details. If you leave now, your unsaved changes will be lost.",
+      "confirm": "Discard"
+    },
+    "actions": {
+      "continue": "Continue",
+      "back": "Back",
+      "saveProduct": "Save product",
+      "takeWithCamera": "Take with camera",
+      "chooseGallery": "Choose from gallery",
+      "viewFullscreen": "View fullscreen",
+      "retakePhoto": "Retake",
+      "galleryShort": "Gallery",
+      "removePhoto": "Remove photo",
+      "replacePhoto": "Replace photo",
+      "closePreview": "Close",
+      "tapToExpand": "Tap to expand"
+    },
+    "step1": {
+      "title": "Photograph the packaging",
+      "privacyReminder": "Frame only the product packaging. Avoid including faces, hands, receipts, or personal data.",
+      "frontCardTitle": "Front of packaging",
+      "frontCardSubtitle": "Clearly show the product name, brand, and front label.",
+      "ingredientsCardTitle": "Ingredients list",
+      "ingredientsCardSubtitle": "Show the complete ingredients list.",
+      "addPhotoButton": "Add photo",
+      "errorTooSmall": "Resolution too low ({width} × {height} px). At least {minWidth} × {minHeight} px is required.",
+      "errorInvalidImage": "Unable to read the selected image. Please try another photo.",
+      "errorPickFailed": "Error while acquiring the photo."
+    },
+    "step2": {
+      "detailsCardTitle": "PRODUCT DETAILS",
+      "productNameLabel": "Product name *",
+      "productNameHint": "e.g. Gluten-free shortbread cookies",
+      "brandLabel": "Brand *",
+      "brandHint": "e.g. Mulino Bianco",
+      "quantityLabel": "Quantity",
+      "quantityHint": "e.g. 250 g",
+      "gfSwitchTitle": "Gluten-free claim or symbol",
+      "gfSwitchSubtitle": "Enable if the package shows the Crossed Grain symbol or a \"Gluten-Free\" claim."
+    },
+    "step3": {
+      "allergensCardTitle": "ALLERGENS & TRACES",
+      "addAllergen": "+ Add",
+      "infoCardTitle": "CHECK FOR TRACES",
+      "infoCardBody": "Carefully check for any bold allergens or warnings such as \"May contain traces of\". A mistake could compromise the safety of people with allergies or intolerances.",
+      "sheetTitle": "Add allergen or trace",
+      "sheetSubtitle": "Search common allergens or add a custom entry.",
+      "searchHint": "Search for allergens (e.g. gluten, milk...)",
+      "addCustom": "Add \"{value}\""
+    },
+    "step4": {
+      "ingredientsCardTitle": "INGREDIENTS LIST *",
+      "ingredientsHint": "Transcribe the ingredients exactly as shown on the label...",
+      "consentCardTitle": "CONSENT & OPEN LICENSE",
+      "consentCheckbox": "I confirm that I took these photos myself, all data (including prefilled fields) matches the physical packaging, and I agree to publish to Open Food Facts under the Terms of Service."
+    },
+    "messages": {
+      "success": "Product saved to Open Food Facts! Analysis updated.",
+      "errorUnauthorized": "Something went wrong. Please sign in again and try again.",
+      "errorConflict": "This product was just added by someone else.",
+      "errorRateLimited": "You have reached the daily submission limit. Please try again tomorrow.",
+      "errorNetwork": "Connection error while submitting. Check your network and try again.",
+      "errorGeneric": "Something went wrong. Please try again later.",
+      "glutenFreeConflictStep2": "You confirmed that the packaging carries a Gluten-Free claim, but in the following steps you entered an allergen or ingredient containing gluten.",
+      "glutenFreeConflictAllergens": "You confirmed that the packaging carries a Gluten-Free claim, but a gluten-containing allergen was added. Remove the allergen or disable the certification in step 2.",
+      "glutenFreeConflictIngredients": "You confirmed that the packaging carries a Gluten-Free claim, but an ingredient containing gluten was added. Correct the ingredients or disable the certification in step 2."
+    }
+  }
+}

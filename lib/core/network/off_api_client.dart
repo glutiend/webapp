@@ -8,21 +8,47 @@ class OffApiClient {
   static const String _userAgent =
       'GlutiEnd/1.0 (https://glutiend.github.io; supporto-glutiend@googlegroups.com)';
 
+  // ===========================================================================
+  // MODALITÀ STAGING OBBLIGATORIA PER CONTRIBUZIONE PRODOTTI
+  // ===========================================================================
+  // Per passare in produzione, imposta `contributeUseStaging = false` in modo
+  // che il ricaricamento post-invio punti a `world.openfoodfacts.org`.
+  static const bool contributeUseStaging = true;
+
+  static const String _defaultProxyBaseUrl =
+      'https://glutiend-off-proxy.glutiend.workers.dev';
+
   static const String _webProxyBaseUrl = String.fromEnvironment(
     'OFF_PROXY_BASE_URL',
     defaultValue: '',
   );
 
+  static String get contributeProxyBaseUrl {
+    final trimmed = _webProxyBaseUrl.trim();
+    return trimmed.isNotEmpty ? trimmed : _defaultProxyBaseUrl;
+  }
+
   @visibleForTesting
   static http.Client? mockClient;
 
-  static Map<String, String> _headers({bool? isWebOverride}) {
+  static Map<String, String> _headers({
+    bool? isWebOverride,
+    bool bypassCache = false,
+  }) {
     final bool web = isWebOverride ?? kIsWeb;
     if (web) {
-      return const {'Accept': 'application/json'};
+      return bypassCache
+          ? const {'Accept': 'application/json', 'Cache-Control': 'no-cache'}
+          : const {'Accept': 'application/json'};
     }
 
-    return const {'User-Agent': _userAgent, 'Accept': 'application/json'};
+    return bypassCache
+        ? const {
+            'User-Agent': _userAgent,
+            'Accept': 'application/json',
+            'Cache-Control': 'no-cache',
+          }
+        : const {'User-Agent': _userAgent, 'Accept': 'application/json'};
   }
 
   static Uri _buildProductUri(
@@ -30,6 +56,7 @@ class OffApiClient {
     Map<String, String>? query,
     bool? isWebOverride,
     String? proxyBaseUrlOverride,
+    bool useStaging = false,
   }) {
     final bool web = isWebOverride ?? kIsWeb;
     final path = '/api/v2/product/$barcode.json';
@@ -53,7 +80,8 @@ class OffApiClient {
       return Uri.parse(fullUrl).replace(queryParameters: query);
     }
 
-    return Uri.https('world.openfoodfacts.org', path, query);
+    final host = useStaging ? 'world.openfoodfacts.net' : 'world.openfoodfacts.org';
+    return Uri.https(host, path, query);
   }
 
   static const Duration defaultTimeout = Duration(seconds: 4);
@@ -64,21 +92,32 @@ class OffApiClient {
     List<String>? fields,
     Duration? timeout,
     http.Client? client,
+    bool useStaging = false,
+    bool bypassCache = false,
     @visibleForTesting bool? isWebOverride,
     @visibleForTesting String? proxyBaseUrlOverride,
   }) async {
     final effectiveTimeout = timeout ?? defaultTimeout;
-    final query = fields == null || fields.isEmpty
-        ? null
-        : {'fields': fields.join(',')};
+    final Map<String, String> queryMap = {};
+    if (fields != null && fields.isNotEmpty) {
+      queryMap['fields'] = fields.join(',');
+    }
+    if (bypassCache) {
+      queryMap['fresh'] = '1';
+    }
+    final query = queryMap.isEmpty ? null : queryMap;
 
     final uri = _buildProductUri(
       barcode,
       query: query,
       isWebOverride: isWebOverride,
       proxyBaseUrlOverride: proxyBaseUrlOverride,
+      useStaging: useStaging,
     );
-    final headers = _headers(isWebOverride: isWebOverride);
+    final headers = _headers(
+      isWebOverride: isWebOverride,
+      bypassCache: bypassCache,
+    );
 
     for (int attempt = 0; attempt <= maxRetries; attempt++) {
       try {

@@ -91,7 +91,8 @@
     },
     "actions": {
       "reportError": "Segnala Dati Errati",
-      "alreadyReported": "Prodotto già segnalato dalla community"
+      "alreadyReported": "Prodotto già segnalato dalla community",
+      "addProduct": "Aggiungi prodotto"
     },
     "reportSheet": {
       "communityCallout": "Aiuta la community segnalando eventuali errori.",

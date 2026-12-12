@@ -91,7 +91,8 @@
     },
     "actions": {
       "reportError": "Report incorrect information",
-      "alreadyReported": "This product has already been reported"
+      "alreadyReported": "This product has already been reported",
+      "addProduct": "Add product"
     },
     "reportSheet": {
       "communityCallout": "Help the community by flagging anything that looks incorrect.",
