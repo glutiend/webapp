@@ -18,6 +18,50 @@ class AllergenSelectionOption {
     required this.offTag,
     required this.searchTerms,
   });
+
+  static String canonicalToOffTag(String canonical) {
+    switch (canonical) {
+      case 'egg':
+        return 'en:eggs';
+      case 'peanut':
+        return 'en:peanuts';
+      case 'nut':
+        return 'en:nuts';
+      case 'soy':
+        return 'en:soybeans';
+      case 'sesame':
+        return 'en:sesame-seeds';
+      case 'crustacean':
+        return 'en:crustaceans';
+      case 'mollusc':
+        return 'en:molluscs';
+      case 'sulphite':
+        return 'en:sulphur-dioxide-and-sulphites';
+      case 'brazil_nut':
+        return 'en:brazil-nuts';
+      default:
+        return 'en:${canonical.replaceAll('_', '-')}';
+    }
+  }
+
+  static AllergenSelectionOption? fromCanonical(
+    String canonicalKey,
+    String preferredLanguage,
+  ) {
+    final langMap = AllergenCanonicalizer.allergenDisplayNames[canonicalKey];
+    if (langMap == null) return null;
+    final String effectiveLang =
+        ['it', 'en', 'de', 'fr', 'es'].contains(preferredLanguage)
+        ? preferredLanguage
+        : 'en';
+    final label = langMap[effectiveLang] ?? langMap['en'] ?? canonicalKey;
+    return AllergenSelectionOption(
+      canonicalKey: canonicalKey,
+      displayLabel: label,
+      offTag: canonicalToOffTag(canonicalKey),
+      searchTerms: [canonicalKey.toLowerCase(), label.toLowerCase()],
+    );
+  }
 }
 
 Future<AllergenSelectionOption?> showContributeAllergenSheet({
@@ -73,30 +117,8 @@ class _ContributeAllergenSheetContentState
     super.dispose();
   }
 
-  static String _canonicalToOffTag(String canonical) {
-    switch (canonical) {
-      case 'egg':
-        return 'en:eggs';
-      case 'peanut':
-        return 'en:peanuts';
-      case 'nut':
-        return 'en:nuts';
-      case 'soy':
-        return 'en:soybeans';
-      case 'sesame':
-        return 'en:sesame-seeds';
-      case 'crustacean':
-        return 'en:crustaceans';
-      case 'mollusc':
-        return 'en:molluscs';
-      case 'sulphite':
-        return 'en:sulphur-dioxide-and-sulphites';
-      case 'brazil_nut':
-        return 'en:brazil-nuts';
-      default:
-        return 'en:${canonical.replaceAll('_', '-')}';
-    }
-  }
+  static String _canonicalToOffTag(String canonical) =>
+      AllergenSelectionOption.canonicalToOffTag(canonical);
 
   static List<AllergenSelectionOption> _buildOptions(String lang) {
     final String effectiveLang =

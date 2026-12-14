@@ -17,6 +17,7 @@ import '../../models/models.dart';
 import '../../services/analyzer/analyzer.dart';
 import '../product_detail/widgets/section_card.dart';
 import 'services/off_contribute_service.dart';
+import 'services/product_ocr_service.dart';
 import 'widgets/widgets.dart';
 
 enum _PhotoSlot { front, ingredients }
@@ -477,6 +478,10 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
           _hasOcrPrefill = false;
         }
       });
+
+      if (slot == _PhotoSlot.ingredients && file.path.isNotEmpty) {
+        unawaited(_runOcrPrefill(file.path));
+      }
     } catch (_) {
       if (!mounted) return;
       AppSnackBar.show(
@@ -484,6 +489,38 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
         "contribute.step1.errorPickFailed".tr(),
         isError: true,
         icon: Icons.error_outline,
+      );
+    }
+  }
+
+  Future<void> _runOcrPrefill(String imagePath) async {
+    final result = await ProductOcrService.extractFromImagePath(
+      imagePath,
+      preferredLanguage: widget.userSettings.preferredLanguage,
+    );
+    if (!mounted || result == null) return;
+
+    bool appliedAny = false;
+    setState(() {
+      if (result.ingredientsText.isNotEmpty &&
+          _ingredientsController.text.trim().isEmpty) {
+        _ingredientsController.text = result.ingredientsText;
+        _hasOcrPrefill = true;
+        appliedAny = true;
+      }
+      for (final alg in result.detectedAllergens) {
+        if (!_selectedAllergens.any((e) => e.canonicalKey == alg.canonicalKey)) {
+          _selectedAllergens.add(alg);
+          appliedAny = true;
+        }
+      }
+    });
+
+    if (appliedAny) {
+      AppSnackBar.show(
+        context,
+        "contribute.messages.ocrFoundToast".tr(),
+        icon: Icons.auto_awesome_outlined,
       );
     }
   }

@@ -1,4 +1,4 @@
-﻿# Copyright (c) 2026 Emanuele Ciotola. All Rights Reserved.
+# Copyright (c) 2026 Emanuele Ciotola. All Rights Reserved.
 # PROJECT: GlutiEnd — See LICENSE file in root for terms.
 
 name: glutiend
@@ -39,6 +39,7 @@ dependencies:
   workmanager: ^0.10.10
   background_downloader: ^9.5.9
   image_picker: ^1.1.2
+  google_mlkit_text_recognition: ^0.16.0
 
 dev_dependencies:
   flutter_test:
