@@ -16,6 +16,7 @@ import '../../core/widgets/widgets.dart';
 import '../../models/models.dart';
 import '../../services/analyzer/analyzer.dart';
 import '../product_detail/widgets/section_card.dart';
+import 'perspective_crop_screen.dart';
 import 'services/off_contribute_service.dart';
 import 'services/product_ocr_service.dart';
 import 'widgets/widgets.dart';
@@ -56,6 +57,12 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
 
   ContributePhotoData? _frontPhoto;
   ContributePhotoData? _ingredientsPhoto;
+  Uint8List? _frontRawBytes;
+  Uint8List? _ingredientsRawBytes;
+  int? _frontRawWidth;
+  int? _frontRawHeight;
+  int? _ingredientsRawWidth;
+  int? _ingredientsRawHeight;
   String? _frontPhotoError;
   String? _ingredientsPhotoError;
 
@@ -247,9 +254,15 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
     setState(() {
       if (slot == _PhotoSlot.front) {
         _frontPhoto = null;
+        _frontRawBytes = null;
+        _frontRawWidth = null;
+        _frontRawHeight = null;
         _frontPhotoError = null;
       } else {
         _ingredientsPhoto = null;
+        _ingredientsRawBytes = null;
+        _ingredientsRawWidth = null;
+        _ingredientsRawHeight = null;
         _ingredientsPhotoError = null;
         _hasOcrPrefill = false;
       }
@@ -352,6 +365,16 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
                   fullWidth: true,
                 ),
                 const SizedBox(height: 12),
+                AppTertiaryButton(
+                  onPressed: () {
+                    Navigator.pop(sheetCtx);
+                    _openCropForSlot(slot);
+                  },
+                  icon: Icons.crop_rounded,
+                  label: "contribute.crop.title".tr(),
+                  fullWidth: true,
+                ),
+                const SizedBox(height: 12),
                 if (cameraAvailable)
                   Row(
                     children: [
@@ -420,12 +443,14 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
         preferredCameraDevice: CameraDevice.rear,
         maxWidth: 1600,
         maxHeight: 1600,
-        imageQuality: 80,
+        imageQuality: 85,
       );
       if (file == null || !mounted) return;
 
       final Uint8List bytes = await file.readAsBytes();
-      final ({int width, int height})? dims = await _decodeImageDimensions(bytes);
+      final ({int width, int height})? dims = await _decodeImageDimensions(
+        bytes,
+      );
       if (!mounted) return;
 
       if (dims == null) {
@@ -441,47 +466,17 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
         return;
       }
 
-      final photoData = ContributePhotoData(
-        bytes: bytes,
-        width: dims.width,
-        height: dims.height,
-      );
-
-      if (!photoData.isValidResolution) {
-        final errText = "contribute.step1.errorTooSmall".tr(
-          namedArgs: {
-            'width': dims.width.toString(),
-            'height': dims.height.toString(),
-            'minWidth': ContributePhotoData.minWidth.toString(),
-            'minHeight': ContributePhotoData.minHeight.toString(),
-          },
-        );
-        setState(() {
-          if (slot == _PhotoSlot.front) {
-            _frontPhoto = photoData;
-            _frontPhotoError = errText;
-          } else {
-            _ingredientsPhoto = photoData;
-            _ingredientsPhotoError = errText;
-          }
-        });
-        return;
+      if (slot == _PhotoSlot.front) {
+        _frontRawBytes = bytes;
+        _frontRawWidth = dims.width;
+        _frontRawHeight = dims.height;
+      } else {
+        _ingredientsRawBytes = bytes;
+        _ingredientsRawWidth = dims.width;
+        _ingredientsRawHeight = dims.height;
       }
 
-      setState(() {
-        if (slot == _PhotoSlot.front) {
-          _frontPhoto = photoData;
-          _frontPhotoError = null;
-        } else {
-          _ingredientsPhoto = photoData;
-          _ingredientsPhotoError = null;
-          _hasOcrPrefill = false;
-        }
-      });
-
-      if (slot == _PhotoSlot.ingredients && file.path.isNotEmpty) {
-        unawaited(_runOcrPrefill(file.path));
-      }
+      _applyPhotoBytes(slot, bytes, dims.width, dims.height);
     } catch (_) {
       if (!mounted) return;
       AppSnackBar.show(
@@ -493,9 +488,93 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
     }
   }
 
-  Future<void> _runOcrPrefill(String imagePath) async {
-    final result = await ProductOcrService.extractFromImagePath(
-      imagePath,
+  Future<void> _openCropForSlot(_PhotoSlot slot) async {
+    final Uint8List? sourceBytes = slot == _PhotoSlot.front
+        ? (_frontRawBytes ?? _frontPhoto?.bytes)
+        : (_ingredientsRawBytes ?? _ingredientsPhoto?.bytes);
+    final int? sourceW = slot == _PhotoSlot.front
+        ? (_frontRawWidth ?? _frontPhoto?.width)
+        : (_ingredientsRawWidth ?? _ingredientsPhoto?.width);
+    final int? sourceH = slot == _PhotoSlot.front
+        ? (_frontRawHeight ?? _frontPhoto?.height)
+        : (_ingredientsRawHeight ?? _ingredientsPhoto?.height);
+
+    if (sourceBytes == null || sourceW == null || sourceH == null) return;
+
+    final Uint8List? croppedBytes = await Navigator.push<Uint8List>(
+      context,
+      PageRouteBuilder<Uint8List>(
+        transitionDuration: const Duration(milliseconds: 160),
+        reverseTransitionDuration: const Duration(milliseconds: 140),
+        pageBuilder: (_, _, _) => PerspectiveCropScreen(
+          rawImageBytes: sourceBytes,
+          imageWidth: sourceW,
+          imageHeight: sourceH,
+        ),
+        transitionsBuilder: (_, animation, _, child) =>
+            FadeTransition(opacity: animation, child: child),
+      ),
+    );
+    if (croppedBytes == null || !mounted) return;
+
+    final dims = await _decodeImageDimensions(croppedBytes);
+    if (!mounted || dims == null) return;
+
+    _applyPhotoBytes(slot, croppedBytes, dims.width, dims.height);
+  }
+
+  void _applyPhotoBytes(
+    _PhotoSlot slot,
+    Uint8List bytes,
+    int width,
+    int height,
+  ) {
+    final photoData = ContributePhotoData(
+      bytes: bytes,
+      width: width,
+      height: height,
+    );
+
+    if (!photoData.isValidResolution) {
+      final errText = "contribute.step1.errorTooSmall".tr(
+        namedArgs: {
+          'width': width.toString(),
+          'height': height.toString(),
+          'minWidth': ContributePhotoData.minWidth.toString(),
+          'minHeight': ContributePhotoData.minHeight.toString(),
+        },
+      );
+      setState(() {
+        if (slot == _PhotoSlot.front) {
+          _frontPhoto = photoData;
+          _frontPhotoError = errText;
+        } else {
+          _ingredientsPhoto = photoData;
+          _ingredientsPhotoError = errText;
+        }
+      });
+      return;
+    }
+
+    setState(() {
+      if (slot == _PhotoSlot.front) {
+        _frontPhoto = photoData;
+        _frontPhotoError = null;
+      } else {
+        _ingredientsPhoto = photoData;
+        _ingredientsPhotoError = null;
+        _hasOcrPrefill = false;
+      }
+    });
+
+    if (slot == _PhotoSlot.ingredients) {
+      unawaited(_runOcrPrefill(bytes));
+    }
+  }
+
+  Future<void> _runOcrPrefill(Uint8List croppedBytes) async {
+    final result = await ProductOcrService.extractFromImageBytes(
+      croppedBytes,
       preferredLanguage: widget.userSettings.preferredLanguage,
     );
     if (!mounted || result == null) return;
@@ -788,6 +867,7 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
                   photo: _frontPhoto,
                   errorMessage: _frontPhotoError,
                   onTap: () => _pickPhoto(_PhotoSlot.front),
+                  onCropTap: () => _openCropForSlot(_PhotoSlot.front),
                 ),
                 const SizedBox(height: 16),
                 ContributePhotoCard(
@@ -797,6 +877,7 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
                   photo: _ingredientsPhoto,
                   errorMessage: _ingredientsPhotoError,
                   onTap: () => _pickPhoto(_PhotoSlot.ingredients),
+                  onCropTap: () => _openCropForSlot(_PhotoSlot.ingredients),
                 ),
               ],
             ),

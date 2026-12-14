@@ -1,0 +1,431 @@
+// Copyright (c) 2026 Emanuele Ciotola. All Rights Reserved.
+// PROJECT: GlutiEnd — See LICENSE file in root for terms.
+
+import 'dart:math' as math;
+import 'package:flutter/foundation.dart' show compute;
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:image/image.dart' as img;
+
+import '../../core/theme/theme.dart';
+import '../../core/widgets/widgets.dart';
+
+class _RectifyArgs {
+  final Uint8List imageBytes;
+  final double tlX, tlY;
+  final double trX, trY;
+  final double blX, blY;
+  final double brX, brY;
+
+  const _RectifyArgs({
+    required this.imageBytes,
+    required this.tlX,
+    required this.tlY,
+    required this.trX,
+    required this.trY,
+    required this.blX,
+    required this.blY,
+    required this.brX,
+    required this.brY,
+  });
+}
+
+Uint8List? _rectifyImageIsolate(_RectifyArgs args) {
+  final decoded = img.decodeImage(args.imageBytes);
+  if (decoded == null) return null;
+
+  final src = img.bakeOrientation(decoded);
+  final double w = src.width.toDouble();
+  final double h = src.height.toDouble();
+
+  final tl = img.Point(
+    (args.tlX * w).clamp(0, w - 1),
+    (args.tlY * h).clamp(0, h - 1),
+  );
+  final tr = img.Point(
+    (args.trX * w).clamp(0, w - 1),
+    (args.trY * h).clamp(0, h - 1),
+  );
+  final bl = img.Point(
+    (args.blX * w).clamp(0, w - 1),
+    (args.blY * h).clamp(0, h - 1),
+  );
+  final br = img.Point(
+    (args.brX * w).clamp(0, w - 1),
+    (args.brY * h).clamp(0, h - 1),
+  );
+
+  double dist(img.Point a, img.Point b) {
+    final dx = a.x - b.x;
+    final dy = a.y - b.y;
+    return math.sqrt(dx * dx + dy * dy);
+  }
+
+  final int outW = math
+      .max(dist(tl, tr), dist(bl, br))
+      .round()
+      .clamp(1, 1600);
+  final int outH = math
+      .max(dist(tl, bl), dist(tr, br))
+      .round()
+      .clamp(1, 1600);
+
+  final dest = img.Image(width: outW, height: outH);
+  img.copyRectify(
+    src,
+    topLeft: tl,
+    topRight: tr,
+    bottomLeft: bl,
+    bottomRight: br,
+    interpolation: img.Interpolation.linear,
+    toImage: dest,
+  );
+
+  return Uint8List.fromList(img.encodeJpg(dest, quality: 85));
+}
+
+class PerspectiveCropScreen extends StatefulWidget {
+  final Uint8List rawImageBytes;
+  final int imageWidth;
+  final int imageHeight;
+
+  const PerspectiveCropScreen({
+    super.key,
+    required this.rawImageBytes,
+    required this.imageWidth,
+    required this.imageHeight,
+  });
+
+  @override
+  State<PerspectiveCropScreen> createState() => _PerspectiveCropScreenState();
+}
+
+class _PerspectiveCropScreenState extends State<PerspectiveCropScreen> {
+  bool _isProcessing = false;
+
+  // 4 vertici normalizzati (0..1): TL, TR, BL, BR
+  late List<Offset> _corners;
+  int? _activeCornerIndex;
+
+  @override
+  void initState() {
+    super.initState();
+    _resetCorners();
+  }
+
+  void _resetCorners() {
+    _corners = [
+      const Offset(0.06, 0.08),
+      const Offset(0.94, 0.08),
+      const Offset(0.06, 0.92),
+      const Offset(0.94, 0.92),
+    ];
+  }
+
+  Rect _computeImageRect(Size areaSize, int imgW, int imgH) {
+    final double imgAspect = imgW / imgH;
+    final double areaAspect = areaSize.width / areaSize.height;
+
+    double drawW;
+    double drawH;
+    if (imgAspect > areaAspect) {
+      drawW = areaSize.width;
+      drawH = drawW / imgAspect;
+    } else {
+      drawH = areaSize.height;
+      drawW = drawH * imgAspect;
+    }
+    final double left = (areaSize.width - drawW) / 2;
+    final double top = (areaSize.height - drawH) / 2;
+    return Rect.fromLTWH(left, top, drawW, drawH);
+  }
+
+  Offset _toWidgetOffset(Offset normalized, Rect imageRect) {
+    return Offset(
+      imageRect.left + normalized.dx * imageRect.width,
+      imageRect.top + normalized.dy * imageRect.height,
+    );
+  }
+
+  void _onPanStart(DragStartDetails details, Rect imageRect) {
+    final pos = details.localPosition;
+    int? closestIdx;
+    double minDist = 48.0;
+
+    for (int i = 0; i < 4; i++) {
+      final pt = _toWidgetOffset(_corners[i], imageRect);
+      final d = (pt - pos).distance;
+      if (d < minDist) {
+        minDist = d;
+        closestIdx = i;
+      }
+    }
+    setState(() => _activeCornerIndex = closestIdx);
+  }
+
+  void _onPanUpdate(DragUpdateDetails details, Rect imageRect) {
+    final idx = _activeCornerIndex;
+    if (idx == null || imageRect.width <= 0 || imageRect.height <= 0) return;
+
+    final pos = details.localPosition;
+    final double nx = ((pos.dx - imageRect.left) / imageRect.width).clamp(
+      0.0,
+      1.0,
+    );
+    final double ny = ((pos.dy - imageRect.top) / imageRect.height).clamp(
+      0.0,
+      1.0,
+    );
+
+    setState(() {
+      _corners[idx] = Offset(nx, ny);
+    });
+  }
+
+  void _onPanEnd(DragEndDetails _) {
+    setState(() => _activeCornerIndex = null);
+  }
+
+  Future<void> _confirmCrop() async {
+    if (_isProcessing) return;
+
+    setState(() => _isProcessing = true);
+    try {
+      final cropped = await compute(
+        _rectifyImageIsolate,
+        _RectifyArgs(
+          imageBytes: widget.rawImageBytes,
+          tlX: _corners[0].dx,
+          tlY: _corners[0].dy,
+          trX: _corners[1].dx,
+          trY: _corners[1].dy,
+          blX: _corners[2].dx,
+          blY: _corners[2].dy,
+          brX: _corners[3].dx,
+          brY: _corners[3].dy,
+        ),
+      );
+      if (!mounted) return;
+      Navigator.pop(context, cropped);
+    } catch (_) {
+      if (!mounted) return;
+      setState(() => _isProcessing = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final colorScheme = context.colorScheme;
+
+    return Scaffold(
+      backgroundColor: Colors.black,
+      appBar: AppBar(
+        backgroundColor: Colors.black,
+        foregroundColor: Colors.white,
+        systemOverlayStyle: SystemUiOverlayStyle.light,
+        elevation: 0,
+        leading: IconButton(
+          icon: const Icon(Icons.close, color: Colors.white),
+          onPressed: _isProcessing ? null : () => Navigator.pop(context),
+        ),
+        title: Text(
+          "contribute.crop.title".tr(),
+          style: const TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w600,
+            color: Colors.white,
+          ),
+        ),
+        centerTitle: true,
+        actions: [
+          TextButton(
+            onPressed: _isProcessing ? null : () => setState(_resetCorners),
+            child: Text(
+              "contribute.crop.reset".tr(),
+              style: TextStyle(
+                color: colorScheme.primary,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ],
+      ),
+      body: Column(
+        children: [
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final areaSize = constraints.biggest;
+                  final imageRect = _computeImageRect(
+                    areaSize,
+                    widget.imageWidth,
+                    widget.imageHeight,
+                  );
+                  final widgetCorners = _corners
+                      .map((c) => _toWidgetOffset(c, imageRect))
+                      .toList();
+
+                  return GestureDetector(
+                    behavior: HitTestBehavior.opaque,
+                    onPanStart: (d) => _onPanStart(d, imageRect),
+                    onPanUpdate: (d) => _onPanUpdate(d, imageRect),
+                    onPanEnd: _onPanEnd,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        Positioned.fromRect(
+                          rect: imageRect,
+                          child: Image.memory(
+                            widget.rawImageBytes,
+                            fit: BoxFit.fill,
+                            gaplessPlayback: true,
+                          ),
+                        ),
+                        CustomPaint(
+                          size: areaSize,
+                          painter: _QuadCropPainter(
+                            corners: widgetCorners,
+                            activeCornerIndex: _activeCornerIndex,
+                            primaryColor: colorScheme.primary,
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ),
+          ),
+          SafeArea(
+            top: false,
+            child: Container(
+              padding: const EdgeInsets.fromLTRB(20, 12, 20, 20),
+              color: Colors.black,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    "contribute.crop.hint".tr(),
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 13,
+                      color: Colors.white.withValues(alpha: 0.78),
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  SizedBox(
+                    height: 50,
+                    width: double.infinity,
+                    child: AppPrimaryButton(
+                      onPressed: _isProcessing ? null : _confirmCrop,
+                      isLoading: _isProcessing,
+                      label: "contribute.crop.confirm".tr(),
+                      fullWidth: true,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _QuadCropPainter extends CustomPainter {
+  final List<Offset> corners; // [TL, TR, BL, BR]
+  final int? activeCornerIndex;
+  final Color primaryColor;
+
+  _QuadCropPainter({
+    required this.corners,
+    required this.activeCornerIndex,
+    required this.primaryColor,
+  });
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (corners.length != 4) return;
+    final tl = corners[0];
+    final tr = corners[1];
+    final bl = corners[2];
+    final br = corners[3];
+
+    final quadPath = Path()
+      ..moveTo(tl.dx, tl.dy)
+      ..lineTo(tr.dx, tr.dy)
+      ..lineTo(br.dx, br.dy)
+      ..lineTo(bl.dx, bl.dy)
+      ..close();
+
+    final fullPath = Path()
+      ..addRect(Rect.fromLTWH(0, 0, size.width, size.height));
+    final scrimPath = Path.combine(
+      PathOperation.difference,
+      fullPath,
+      quadPath,
+    );
+
+    canvas.drawPath(
+      scrimPath,
+      Paint()..color = Colors.black.withValues(alpha: 0.58),
+    );
+
+    // Griglia 3x3 prospettica per facilitare il raddrizzamento delle righe
+    final gridPaint = Paint()
+      ..color = Colors.white.withValues(alpha: 0.28)
+      ..strokeWidth = 1.0;
+
+    for (int i = 1; i <= 2; i++) {
+      final t = i / 3.0;
+      final topPt = Offset.lerp(tl, tr, t)!;
+      final bottomPt = Offset.lerp(bl, br, t)!;
+      canvas.drawLine(topPt, bottomPt, gridPaint);
+
+      final leftPt = Offset.lerp(tl, bl, t)!;
+      final rightPt = Offset.lerp(tr, br, t)!;
+      canvas.drawLine(leftPt, rightPt, gridPaint);
+    }
+
+    // Bordo del quadrilatero
+    canvas.drawPath(
+      quadPath,
+      Paint()
+        ..color = Colors.white
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.0,
+    );
+
+    // 4 maniglie circolari
+    for (int i = 0; i < 4; i++) {
+      final c = corners[i];
+      final bool isActive = i == activeCornerIndex;
+      final double radius = isActive ? 14.0 : 11.0;
+
+      canvas.drawCircle(
+        c,
+        radius,
+        Paint()..color = primaryColor,
+      );
+      canvas.drawCircle(
+        c,
+        radius,
+        Paint()
+          ..color = Colors.white
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.5,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _QuadCropPainter oldDelegate) {
+    return oldDelegate.corners != corners ||
+        oldDelegate.activeCornerIndex != activeCornerIndex ||
+        oldDelegate.primaryColor != primaryColor;
+  }
+}

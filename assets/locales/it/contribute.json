@@ -26,6 +26,13 @@
       "closePreview": "Chiudi",
       "tapToExpand": "Tocca per ingrandire"
     },
+    "crop": {
+      "title": "Ritaglia foto",
+      "action": "Ritaglia",
+      "hint": "Trascina i 4 angoli per inquadrare e raddrizzare solamente l'etichetta.",
+      "confirm": "Conferma ritaglio",
+      "reset": "Ripristina"
+    },
     "step1": {
       "title": "Fotografa la confezione",
       "privacyReminder": "Inquadra solo la confezione del prodotto. Evita di includere volti, mani, scontrini o dati personali.",

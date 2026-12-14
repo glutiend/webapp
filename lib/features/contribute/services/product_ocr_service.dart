@@ -1,6 +1,7 @@
 // Copyright (c) 2026 Emanuele Ciotola. All Rights Reserved.
 // PROJECT: GlutiEnd — See LICENSE file in root for terms.
 
+import 'dart:typed_data';
 import '../../../services/analyzer/allergen_canonicalizer.dart';
 import '../widgets/contribute_allergen_sheet.dart';
 import 'ocr_runner_stub.dart'
@@ -40,6 +41,17 @@ class ProductOcrService {
     required String preferredLanguage,
   }) async {
     final rawText = await runPlatformOcr(imagePath);
+    if (rawText == null || rawText.trim().isEmpty) return null;
+
+    final parsed = parseOcrText(rawText, preferredLanguage: preferredLanguage);
+    return parsed.hasAnyData ? parsed : null;
+  }
+
+  static Future<OcrPrefillResult?> extractFromImageBytes(
+    Uint8List imageBytes, {
+    required String preferredLanguage,
+  }) async {
+    final rawText = await runPlatformOcrBytes(imageBytes);
     if (rawText == null || rawText.trim().isEmpty) return null;
 
     final parsed = parseOcrText(rawText, preferredLanguage: preferredLanguage);

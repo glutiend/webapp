@@ -26,6 +26,13 @@
       "closePreview": "Close",
       "tapToExpand": "Tap to expand"
     },
+    "crop": {
+      "title": "Crop photo",
+      "action": "Crop",
+      "hint": "Drag the 4 corners to frame and straighten the label.",
+      "confirm": "Confirm crop",
+      "reset": "Reset"
+    },
     "step1": {
       "title": "Photograph the packaging",
       "privacyReminder": "Frame only the product packaging. Avoid including faces, hands, receipts, or personal data.",

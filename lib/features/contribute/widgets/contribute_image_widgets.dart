@@ -69,6 +69,7 @@ class ContributePhotoCard extends StatelessWidget {
   final ContributePhotoData? photo;
   final String? errorMessage;
   final VoidCallback onTap;
+  final VoidCallback? onCropTap;
 
   const ContributePhotoCard({
     super.key,
@@ -78,6 +79,7 @@ class ContributePhotoCard extends StatelessWidget {
     required this.photo,
     required this.errorMessage,
     required this.onTap,
+    this.onCropTap,
   });
 
   Widget _buildSlotIcon(ColorScheme colorScheme) {
@@ -199,7 +201,6 @@ class ContributePhotoCard extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(16),
                                 ),
                                 child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     const Icon(
                                       Icons.check_circle_rounded,
@@ -207,7 +208,7 @@ class ContributePhotoCard extends StatelessWidget {
                                       color: Colors.white,
                                     ),
                                     const SizedBox(width: 8),
-                                    Flexible(
+                                    Expanded(
                                       child: Text(
                                         title,
                                         maxLines: 1,
@@ -219,6 +220,45 @@ class ContributePhotoCard extends StatelessWidget {
                                         ),
                                       ),
                                     ),
+                                    if (onCropTap != null) ...[
+                                      const SizedBox(width: 8),
+                                      GestureDetector(
+                                        onTap: onCropTap,
+                                        child: Container(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 10,
+                                            vertical: 5,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: Colors.white.withValues(
+                                              alpha: 0.18,
+                                            ),
+                                            borderRadius: BorderRadius.circular(
+                                              12,
+                                            ),
+                                          ),
+                                          child: Row(
+                                            mainAxisSize: MainAxisSize.min,
+                                            children: [
+                                              const Icon(
+                                                Icons.crop_rounded,
+                                                size: 14,
+                                                color: Colors.white,
+                                              ),
+                                              const SizedBox(width: 4),
+                                              Text(
+                                                "contribute.crop.action".tr(),
+                                                style: const TextStyle(
+                                                  fontSize: 12,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: Colors.white,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ],
                                   ],
                                 ),
                               ),
