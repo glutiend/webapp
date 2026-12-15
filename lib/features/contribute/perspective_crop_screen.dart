@@ -101,6 +101,9 @@ class PerspectiveCropScreen extends StatefulWidget {
 }
 
 class _PerspectiveCropScreenState extends State<PerspectiveCropScreen> {
+  static const int _minOffWidth = 640;
+  static const int _minOffHeight = 160;
+
   bool _isProcessing = false;
 
   // 4 vertici normalizzati (0..1): TL, TR, BL, BR
@@ -168,18 +171,47 @@ class _PerspectiveCropScreenState extends State<PerspectiveCropScreen> {
     if (idx == null || imageRect.width <= 0 || imageRect.height <= 0) return;
 
     final pos = details.localPosition;
-    final double nx = ((pos.dx - imageRect.left) / imageRect.width).clamp(
-      0.0,
-      1.0,
-    );
-    final double ny = ((pos.dy - imageRect.top) / imageRect.height).clamp(
-      0.0,
-      1.0,
-    );
+    double nx = ((pos.dx - imageRect.left) / imageRect.width).clamp(0.0, 1.0);
+    double ny = ((pos.dy - imageRect.top) / imageRect.height).clamp(0.0, 1.0);
 
-    setState(() {
-      _corners[idx] = Offset(nx, ny);
-    });
+    final bool enforceMin =
+        widget.imageWidth >= _minOffWidth &&
+        widget.imageHeight >= _minOffHeight;
+    final double minDx = enforceMin
+        ? (_minOffWidth / widget.imageWidth).clamp(0.0, 0.95)
+        : 0.05;
+    final double minDy = enforceMin
+        ? (_minOffHeight / widget.imageHeight).clamp(0.0, 0.95)
+        : 0.05;
+
+    switch (idx) {
+      case 0: // Top-Left
+        final maxX = (_corners[1].dx - minDx).clamp(0.0, 1.0);
+        final maxY = (_corners[2].dy - minDy).clamp(0.0, 1.0);
+        nx = nx.clamp(0.0, maxX);
+        ny = ny.clamp(0.0, maxY);
+      case 1: // Top-Right
+        final minX = (_corners[0].dx + minDx).clamp(0.0, 1.0);
+        final maxY = (_corners[3].dy - minDy).clamp(0.0, 1.0);
+        nx = nx.clamp(minX, 1.0);
+        ny = ny.clamp(0.0, maxY);
+      case 2: // Bottom-Left
+        final maxX = (_corners[3].dx - minDx).clamp(0.0, 1.0);
+        final minY = (_corners[0].dy + minDy).clamp(0.0, 1.0);
+        nx = nx.clamp(0.0, maxX);
+        ny = ny.clamp(minY, 1.0);
+      case 3: // Bottom-Right
+        final minX = (_corners[2].dx + minDx).clamp(0.0, 1.0);
+        final minY = (_corners[1].dy + minDy).clamp(0.0, 1.0);
+        nx = nx.clamp(minX, 1.0);
+        ny = ny.clamp(minY, 1.0);
+    }
+
+    if (nx != _corners[idx].dx || ny != _corners[idx].dy) {
+      setState(() {
+        _corners[idx] = Offset(nx, ny);
+      });
+    }
   }
 
   void _onPanEnd(DragEndDetails _) {

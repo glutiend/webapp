@@ -126,7 +126,7 @@ class ContributePhotoCard extends StatelessWidget {
                   child: InkWell(
                     onTap: onImageTap,
                     child: SizedBox(
-                      height: 124,
+                      height: 134,
                       width: double.infinity,
                       child: Stack(
                         fit: StackFit.expand,
@@ -172,11 +172,11 @@ class ContributePhotoCard extends StatelessWidget {
                     ),
                   ),
                 )
-              : const SizedBox(height: 124, width: double.infinity),
+              : const SizedBox(height: 134, width: double.infinity),
         ),
         // Footer inferiore snello (stile M4)
         Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
+          padding: const EdgeInsets.fromLTRB(16, 8, 12, 8),
           child: Row(
             children: [
               Expanded(
@@ -185,7 +185,7 @@ class ContributePhotoCard extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
-                    fontSize: 14.5,
+                    fontSize: 14,
                     fontWeight: FontWeight.w600,
                     color: colorScheme.onSurface,
                   ),
@@ -196,10 +196,10 @@ class ContributePhotoCard extends StatelessWidget {
                 onPressed: showImage ? onCropTap : null,
                 icon: Icons.crop_rounded,
                 label: "contribute.crop.action".tr(),
-                fontSize: 13,
+                fontSize: 12.5,
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 14,
-                  vertical: 9,
+                  horizontal: 12,
+                  vertical: 7,
                 ),
               ),
               const SizedBox(width: 8),
@@ -211,13 +211,14 @@ class ContributePhotoCard extends StatelessWidget {
                     color: colorScheme.buttonTertiaryBorder,
                     width: 1.5,
                   ),
-                  minimumSize: const Size(40, 40),
+                  minimumSize: const Size(34, 34),
+                  tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   padding: EdgeInsets.zero,
                   shape: const CircleBorder(),
                 ),
                 child: const Icon(
                   Icons.more_vert_rounded,
-                  size: 20,
+                  size: 18,
                 ),
               ),
             ],
