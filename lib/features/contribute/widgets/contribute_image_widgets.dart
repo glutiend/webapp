@@ -34,6 +34,8 @@ class BlurredCoverPhotoView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = context.colorScheme;
+
     return ClipRect(
       child: Stack(
         fit: StackFit.expand,
@@ -49,7 +51,7 @@ class BlurredCoverPhotoView extends StatelessWidget {
               fit: BoxFit.cover,
             ),
           ),
-          Container(color: Colors.black.withValues(alpha: 0.22)),
+          Container(color: colorScheme.scrim.withValues(alpha: 0.22)),
           Center(
             child: Image.memory(
               bytes,
@@ -69,7 +71,9 @@ class ContributePhotoCard extends StatelessWidget {
   final ContributePhotoData? photo;
   final String? errorMessage;
   final VoidCallback onTap;
+  final VoidCallback? onImageTap;
   final VoidCallback? onCropTap;
+  final VoidCallback? onMoreTap;
 
   const ContributePhotoCard({
     super.key,
@@ -79,7 +83,9 @@ class ContributePhotoCard extends StatelessWidget {
     required this.photo,
     required this.errorMessage,
     required this.onTap,
+    this.onImageTap,
     this.onCropTap,
+    this.onMoreTap,
   });
 
   Widget _buildSlotIcon(ColorScheme colorScheme) {
@@ -100,6 +106,127 @@ class ContributePhotoCard extends StatelessWidget {
     );
   }
 
+  Widget _buildLoadedCardContent(
+    BuildContext context,
+    ColorScheme colorScheme, {
+    required bool showImage,
+  }) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        // Area superiore: immagine pulita senza barra scura sovrapposta
+        ClipRRect(
+          borderRadius: const BorderRadius.vertical(
+            top: Radius.circular(23),
+          ),
+          child: showImage && photo != null
+              ? Material(
+                  color: colorScheme.surfaceContainerHighest,
+                  child: InkWell(
+                    onTap: onImageTap,
+                    child: SizedBox(
+                      height: 124,
+                      width: double.infinity,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          BlurredCoverPhotoView(bytes: photo!.bytes),
+                          Positioned(
+                            top: 10,
+                            right: 10,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 6,
+                              ),
+                              decoration: BoxDecoration(
+                                color: colorScheme.surface.withValues(
+                                  alpha: 0.9,
+                                ),
+                                borderRadius: BorderRadius.circular(24),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    Icons.zoom_out_map_rounded,
+                                    size: 16,
+                                    color: colorScheme.onSurface,
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    "contribute.actions.tapToExpand".tr(),
+                                    style: TextStyle(
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.w600,
+                                      color: colorScheme.onSurface,
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                )
+              : const SizedBox(height: 124, width: double.infinity),
+        ),
+        // Footer inferiore snello (stile M4)
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 12, 12),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: 14.5,
+                    fontWeight: FontWeight.w600,
+                    color: colorScheme.onSurface,
+                  ),
+                ),
+              ),
+              const SizedBox(width: 10),
+              AppPrimaryButton(
+                onPressed: showImage ? onCropTap : null,
+                icon: Icons.crop_rounded,
+                label: "contribute.crop.action".tr(),
+                fontSize: 13,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 9,
+                ),
+              ),
+              const SizedBox(width: 8),
+              OutlinedButton(
+                onPressed: showImage ? onMoreTap : null,
+                style: OutlinedButton.styleFrom(
+                  foregroundColor: colorScheme.buttonTertiaryFg,
+                  side: BorderSide(
+                    color: colorScheme.buttonTertiaryBorder,
+                    width: 1.5,
+                  ),
+                  minimumSize: const Size(40, 40),
+                  padding: EdgeInsets.zero,
+                  shape: const CircleBorder(),
+                ),
+                child: const Icon(
+                  Icons.more_vert_rounded,
+                  size: 20,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final colorScheme = context.colorScheme;
@@ -110,165 +237,78 @@ class ContributePhotoCard extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         AppCard.primary(
-          onTap: onTap,
+          onTap: hasValidPhoto ? null : onTap,
           borderRadius: 24,
           borderColor: hasError ? colorScheme.error : null,
           padding: EdgeInsets.zero,
           child: Stack(
+            alignment: Alignment.center,
             children: [
-              // Mantiene sempre esattamente la stessa altezza della card vuota
+              // Entrambi i layout partecipano sempre alla misura dello Stack:
+              // zero layout shift e altezza identica al millimetro tra vuoto e caricato.
+              Visibility(
+                visible: hasValidPhoto,
+                maintainSize: true,
+                maintainAnimation: true,
+                maintainState: true,
+                child: _buildLoadedCardContent(
+                  context,
+                  colorScheme,
+                  showImage: hasValidPhoto,
+                ),
+              ),
               Visibility(
                 visible: !hasValidPhoto,
                 maintainSize: true,
                 maintainAnimation: true,
                 maintainState: true,
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(minHeight: 190),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                        vertical: 18,
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          _buildSlotIcon(colorScheme),
-                          const SizedBox(height: 10),
-                          Text(
-                            title,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 15.5,
-                              fontWeight: FontWeight.w600,
-                              color: colorScheme.onSurface,
-                            ),
-                          ),
-                          const SizedBox(height: 4),
-                          Text(
-                            subtitle,
-                            textAlign: TextAlign.center,
-                            style: TextStyle(
-                              fontSize: 13,
-                              color: colorScheme.onSurfaceVariant,
-                              height: 1.35,
-                            ),
-                          ),
-                          const SizedBox(height: 14),
-                          AppPrimaryButton(
-                            onPressed: onTap,
-                            icon: Icons.add_rounded,
-                            label: "contribute.step1.addPhotoButton".tr(),
-                            fontSize: 13.5,
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 20,
-                              vertical: 9,
-                            ),
-                          ),
-                        ],
-                      ),
+                child: SizedBox(
+                  width: double.infinity,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 18,
                     ),
-                  ),
-                ),
-              ),
-              if (hasValidPhoto)
-                Positioned.fill(
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(23),
-                    child: Stack(
-                      fit: StackFit.expand,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        BlurredCoverPhotoView(bytes: photo!.bytes),
-                        Positioned(
-                          left: 10,
-                          right: 10,
-                          bottom: 10,
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(16),
-                            child: BackdropFilter(
-                              filter: ui.ImageFilter.blur(
-                                sigmaX: 10,
-                                sigmaY: 10,
-                              ),
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 14,
-                                  vertical: 10,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: Colors.black.withValues(alpha: 0.58),
-                                  borderRadius: BorderRadius.circular(16),
-                                ),
-                                child: Row(
-                                  children: [
-                                    const Icon(
-                                      Icons.check_circle_rounded,
-                                      size: 18,
-                                      color: Colors.white,
-                                    ),
-                                    const SizedBox(width: 8),
-                                    Expanded(
-                                      child: Text(
-                                        title,
-                                        maxLines: 1,
-                                        overflow: TextOverflow.ellipsis,
-                                        style: const TextStyle(
-                                          fontSize: 13.5,
-                                          fontWeight: FontWeight.w600,
-                                          color: Colors.white,
-                                        ),
-                                      ),
-                                    ),
-                                    if (onCropTap != null) ...[
-                                      const SizedBox(width: 8),
-                                      GestureDetector(
-                                        onTap: onCropTap,
-                                        child: Container(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 10,
-                                            vertical: 5,
-                                          ),
-                                          decoration: BoxDecoration(
-                                            color: Colors.white.withValues(
-                                              alpha: 0.18,
-                                            ),
-                                            borderRadius: BorderRadius.circular(
-                                              12,
-                                            ),
-                                          ),
-                                          child: Row(
-                                            mainAxisSize: MainAxisSize.min,
-                                            children: [
-                                              const Icon(
-                                                Icons.crop_rounded,
-                                                size: 14,
-                                                color: Colors.white,
-                                              ),
-                                              const SizedBox(width: 4),
-                                              Text(
-                                                "contribute.crop.action".tr(),
-                                                style: const TextStyle(
-                                                  fontSize: 12,
-                                                  fontWeight: FontWeight.w600,
-                                                  color: Colors.white,
-                                                ),
-                                              ),
-                                            ],
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ],
-                                ),
-                              ),
-                            ),
+                        _buildSlotIcon(colorScheme),
+                        const SizedBox(height: 10),
+                        Text(
+                          title,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 15.5,
+                            fontWeight: FontWeight.w600,
+                            color: colorScheme.onSurface,
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          subtitle,
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: 13,
+                            color: colorScheme.onSurfaceVariant,
+                            height: 1.35,
+                          ),
+                        ),
+                        const SizedBox(height: 14),
+                        AppPrimaryButton(
+                          onPressed: onTap,
+                          icon: Icons.add_rounded,
+                          label: "contribute.step1.addPhotoButton".tr(),
+                          fontSize: 13.5,
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 20,
+                            vertical: 9,
                           ),
                         ),
                       ],
                     ),
                   ),
                 ),
+              ),
             ],
           ),
         ),

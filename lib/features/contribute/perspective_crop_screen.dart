@@ -62,14 +62,13 @@ Uint8List? _rectifyImageIsolate(_RectifyArgs args) {
     return math.sqrt(dx * dx + dy * dy);
   }
 
-  final int outW = math
-      .max(dist(tl, tr), dist(bl, br))
-      .round()
-      .clamp(1, 1600);
-  final int outH = math
-      .max(dist(tl, bl), dist(tr, br))
-      .round()
-      .clamp(1, 1600);
+  final int rawOutW = math.max(dist(tl, tr), dist(bl, br)).round();
+  final int rawOutH = math.max(dist(tl, bl), dist(tr, br)).round();
+  final int maxOut = math.max(rawOutW, rawOutH);
+  final double scale = maxOut > 1280 ? 1280.0 / maxOut : 1.0;
+
+  final int outW = (rawOutW * scale).round().clamp(2, 1280);
+  final int outH = (rawOutH * scale).round().clamp(2, 1280);
 
   final dest = img.Image(width: outW, height: outH);
   img.copyRectify(
@@ -78,11 +77,11 @@ Uint8List? _rectifyImageIsolate(_RectifyArgs args) {
     topRight: tr,
     bottomLeft: bl,
     bottomRight: br,
-    interpolation: img.Interpolation.linear,
+    interpolation: img.Interpolation.nearest,
     toImage: dest,
   );
 
-  return Uint8List.fromList(img.encodeJpg(dest, quality: 85));
+  return Uint8List.fromList(img.encodeJpg(dest, quality: 82));
 }
 
 class PerspectiveCropScreen extends StatefulWidget {

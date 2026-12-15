@@ -350,75 +350,27 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
                   fullWidth: true,
                 ),
               ] else ...[
-                AppPrimaryButton(
-                  onPressed: () {
-                    Navigator.pop(sheetCtx);
-                    showContributeImageFullscreenDialog(
-                      context: context,
-                      imageBytes: existingPhoto.bytes,
-                      title: slotTitle,
-                      onReplacePhoto: () => _pickPhoto(slot),
-                    );
-                  },
-                  icon: Icons.fullscreen_rounded,
-                  label: "contribute.actions.viewFullscreen".tr(),
-                  fullWidth: true,
-                ),
-                const SizedBox(height: 12),
+                if (cameraAvailable) ...[
+                  AppPrimaryButton(
+                    onPressed: () {
+                      Navigator.pop(sheetCtx);
+                      _acquireFromSource(slot, ImageSource.camera);
+                    },
+                    icon: Icons.camera_alt_outlined,
+                    label: "contribute.actions.takeNewPhoto".tr(),
+                    fullWidth: true,
+                  ),
+                  const SizedBox(height: 12),
+                ],
                 AppTertiaryButton(
                   onPressed: () {
                     Navigator.pop(sheetCtx);
-                    _openCropForSlot(slot);
+                    _acquireFromSource(slot, ImageSource.gallery);
                   },
-                  icon: Icons.crop_rounded,
-                  label: "contribute.crop.title".tr(),
+                  icon: Icons.photo_library_outlined,
+                  label: "contribute.actions.chooseGallery".tr(),
                   fullWidth: true,
                 ),
-                const SizedBox(height: 12),
-                if (cameraAvailable)
-                  Row(
-                    children: [
-                      Expanded(
-                        child: AppTertiaryButton(
-                          onPressed: () {
-                            Navigator.pop(sheetCtx);
-                            _acquireFromSource(slot, ImageSource.camera);
-                          },
-                          icon: Icons.camera_alt_outlined,
-                          label: "contribute.actions.retakePhoto".tr(),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 14,
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: AppTertiaryButton(
-                          onPressed: () {
-                            Navigator.pop(sheetCtx);
-                            _acquireFromSource(slot, ImageSource.gallery);
-                          },
-                          icon: Icons.photo_library_outlined,
-                          label: "contribute.actions.galleryShort".tr(),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 12,
-                            vertical: 14,
-                          ),
-                        ),
-                      ),
-                    ],
-                  )
-                else
-                  AppTertiaryButton(
-                    onPressed: () {
-                      Navigator.pop(sheetCtx);
-                      _acquireFromSource(slot, ImageSource.gallery);
-                    },
-                    icon: Icons.photo_library_outlined,
-                    label: "contribute.actions.galleryShort".tr(),
-                    fullWidth: true,
-                  ),
                 const SizedBox(height: 12),
                 AppDestructiveActionButton(
                   onPressed: () {
@@ -867,7 +819,17 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
                   photo: _frontPhoto,
                   errorMessage: _frontPhotoError,
                   onTap: () => _pickPhoto(_PhotoSlot.front),
+                  onImageTap: () {
+                    if (_frontPhoto == null) return;
+                    showContributeImageFullscreenDialog(
+                      context: context,
+                      imageBytes: _frontPhoto!.bytes,
+                      title: "contribute.step1.frontCardTitle".tr(),
+                      onReplacePhoto: () => _pickPhoto(_PhotoSlot.front),
+                    );
+                  },
                   onCropTap: () => _openCropForSlot(_PhotoSlot.front),
+                  onMoreTap: () => _pickPhoto(_PhotoSlot.front),
                 ),
                 const SizedBox(height: 16),
                 ContributePhotoCard(
@@ -877,7 +839,17 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
                   photo: _ingredientsPhoto,
                   errorMessage: _ingredientsPhotoError,
                   onTap: () => _pickPhoto(_PhotoSlot.ingredients),
+                  onImageTap: () {
+                    if (_ingredientsPhoto == null) return;
+                    showContributeImageFullscreenDialog(
+                      context: context,
+                      imageBytes: _ingredientsPhoto!.bytes,
+                      title: "contribute.step1.ingredientsCardTitle".tr(),
+                      onReplacePhoto: () => _pickPhoto(_PhotoSlot.ingredients),
+                    );
+                  },
                   onCropTap: () => _openCropForSlot(_PhotoSlot.ingredients),
+                  onMoreTap: () => _pickPhoto(_PhotoSlot.ingredients),
                 ),
               ],
             ),
