@@ -81,6 +81,9 @@
       "glutenFreeConflictStep2": "Hai confermato la presenza della dicitura Senza Glutine, ma negli step successivi hai inserito un allergene o un ingrediente contenente glutine.",
       "glutenFreeConflictAllergens": "Hai confermato la presenza della dicitura Senza Glutine, ma un allergene contenente glutine. Rimuovi l'allergene o disattiva la certificazione allo step 2.",
       "glutenFreeConflictIngredients": "Hai confermato la presenza della dicitura Senza Glutine, ma un ingrediente contenente glutine. Correggi gli ingredienti o disattiva la certificazione allo step 2.",
+      "glutenFreeWarningStep2": "Hai confermato la presenza della dicitura Senza Glutine insieme a un allergene o ingrediente sicuro solo in casi specifici. Assicurati che la dicitura sia presente.",
+      "glutenFreeWarningAllergens": "Hai confermato la presenza della dicitura Senza Glutine e aggiunto un allergene sicuro solo in casi specifici. Assicurati che la dicitura sia presente.",
+      "glutenFreeWarningIngredients": "Hai confermato la presenza della dicitura Senza Glutine e inserito un ingrediente sicuro solo in casi specifici. Assicurati che la dicitura sia presente.",
       "ocrFoundToast ": "Testo trovato nell'immagine. Tocca per precompilare i campi."
     }
   }

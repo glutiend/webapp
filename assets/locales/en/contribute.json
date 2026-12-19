@@ -83,7 +83,10 @@
       "errorGeneric": "Something went wrong. Please try again later.",
       "glutenFreeConflictStep2": "You confirmed that the packaging carries a Gluten-Free claim, but in the following steps you entered an allergen or ingredient containing gluten.",
       "glutenFreeConflictAllergens": "You confirmed that the packaging carries a Gluten-Free claim, but a gluten-containing allergen was added. Remove the allergen or disable the certification in step 2.",
-      "glutenFreeConflictIngredients": "You confirmed that the packaging carries a Gluten-Free claim, but an ingredient containing gluten was added. Correct the ingredients or disable the certification in step 2."
+      "glutenFreeConflictIngredients": "You confirmed that the packaging carries a Gluten-Free claim, but an ingredient containing gluten was added. Correct the ingredients or disable the certification in step 2.",
+      "glutenFreeWarningStep2": "You confirmed that the packaging carries a Gluten-Free claim, but in the following steps you entered an allergen or ingredient that is only compatible in specific cases. Verify that the physical label confirms it.",
+      "glutenFreeWarningAllergens": "You confirmed that the packaging carries a Gluten-Free claim and added an allergen that is only compatible in specific cases (e.g. barley malt, certified oats, or deglutinated starch). Verify that the physical label confirms it.",
+      "glutenFreeWarningIngredients": "You confirmed that the packaging carries a Gluten-Free claim and entered an ingredient that is only compatible in specific cases (e.g. barley malt, certified oats, or deglutinated starch). Verify that the physical label confirms it."
     }
   }
 }

@@ -112,20 +112,82 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
         _isGlutenFree;
   }
 
-  static const Set<String> _glutenCanonicalKeys = {
+  static const Set<String> _unconditionalGlutenKeys = {
     'gluten',
-    'wheat',
-    'barley',
     'rye',
-    'oat',
     'spelt',
   };
 
+  static const Set<String> _doubtfulGlutenKeys = {
+    'barley',
+    'oat',
+    'wheat',
+  };
+
+  static const List<String> _deglutinatedWheatPhrases = [
+    'amido di frumento deglutinato',
+    'amido di grano deglutinato',
+    'deglutinated wheat starch',
+    'wheat starch deglutinated',
+    'amidon de blé déglutiné',
+    'almidón de trigo deglutenizado',
+    'glutenfreie weizenstärke',
+  ];
+
+  bool _isWheatExplainedByDeglutinated(String normalizedLowerText) {
+    final hasDeglutinated = _deglutinatedWheatPhrases.any(
+      (p) => normalizedLowerText.contains(p),
+    );
+    if (!hasDeglutinated) return false;
+    final sanitized = GlutenRules.sanitizeForGluten(normalizedLowerText);
+    return !const [
+      'frumento',
+      'grano',
+      'wheat',
+      'blé',
+      'froment',
+      'trigo',
+      'weizen',
+      'semolina',
+    ].any((k) => GlutenRules.containsKeyword(sanitized, k));
+  }
+
   bool get _hasGlutenAllergenConflict {
     if (!_isGlutenFree) return false;
+    // Allergeni dubbi come Orzo (malto d'orzo), Avena (certificata GF) e
+    // Frumento (amido deglutinato) possono coesistere con l'etichetta Senza
+    // Glutine e vengono verificati nello Step 4 insieme agli ingredienti.
     return _selectedAllergens.any(
-      (a) => _glutenCanonicalKeys.contains(a.canonicalKey),
+      (a) => _unconditionalGlutenKeys.contains(a.canonicalKey),
     );
+  }
+
+  bool get _hasDoubtfulGlutenAllergenWarning {
+    if (!_isGlutenFree) return false;
+    return _selectedAllergens.any(
+      (a) => _doubtfulGlutenKeys.contains(a.canonicalKey),
+    );
+  }
+
+  bool get _hasDoubtfulGlutenIngredientsWarning {
+    if (!_isGlutenFree) return false;
+    final rawIngredients = _ingredientsController.text.trim();
+    if (rawIngredients.isEmpty) return false;
+
+    final normalizedLower = GlutenRules.normalizeOcrText(
+      '$rawIngredients ${_nameController.text}',
+    ).toLowerCase();
+    final hasBarleyMalt =
+        GlutenRules.barleyMaltPhrases.any(
+          (p) => normalizedLower.contains(p.toLowerCase()),
+        ) &&
+        GlutenRules.isBarleyOnlyFromMalt(normalizedLower);
+    final hasOats = GlutenRules.oatKeywords.any(
+      (oat) => GlutenRules.containsKeyword(normalizedLower, oat),
+    );
+    return hasBarleyMalt ||
+        hasOats ||
+        _isWheatExplainedByDeglutinated(normalizedLower);
   }
 
   bool get _hasGlutenIngredientsConflict {
@@ -133,17 +195,30 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
     final ingredients = _ingredientsController.text.trim();
     if (ingredients.isEmpty) return false;
 
+    final normalizedLower = GlutenRules.normalizeOcrText(
+      '$ingredients ${_nameController.text}',
+    ).toLowerCase();
+    final bool allowWheatDeglutinated =
+        _isWheatExplainedByDeglutinated(normalizedLower);
+
+    final effectiveAllergensForCheck = _selectedAllergens
+        .where(
+          (a) => !(allowWheatDeglutinated && a.canonicalKey == 'wheat'),
+        )
+        .map((a) => a.offTag)
+        .toList();
+
     final analysis = AnalyzerService.analyzeGlutenSafety(
       name: _nameController.text.trim(),
       brand: _brandController.text.trim(),
       ingredients: ingredients,
-      allergensList: _selectedAllergens.map((a) => a.offTag).toList(),
+      allergensList: effectiveAllergensForCheck,
       reportCount: 0,
       categoriesTags: const [],
       offTags: OffTags(
         labelsTags: const ['en:gluten-free'],
-        allergensTags: _selectedAllergens.map((a) => a.offTag).toList(),
-        tracesTags: _selectedAllergens.map((a) => a.offTag).toList(),
+        allergensTags: effectiveAllergensForCheck,
+        tracesTags: const [],
         ingredientsAnalysisTags: const [],
       ),
       strictMode: true,
@@ -508,6 +583,9 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
       return;
     }
 
+    final bool canReplaceIngredients =
+        _ingredientsController.text.trim().isEmpty || _hasOcrPrefill;
+
     setState(() {
       if (slot == _PhotoSlot.front) {
         _frontPhoto = photoData;
@@ -520,11 +598,16 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
     });
 
     if (slot == _PhotoSlot.ingredients) {
-      unawaited(_runOcrPrefill(bytes));
+      unawaited(
+        _runOcrPrefill(bytes, canReplaceIngredients: canReplaceIngredients),
+      );
     }
   }
 
-  Future<void> _runOcrPrefill(Uint8List croppedBytes) async {
+  Future<void> _runOcrPrefill(
+    Uint8List croppedBytes, {
+    required bool canReplaceIngredients,
+  }) async {
     final result = await ProductOcrService.extractFromImageBytes(
       croppedBytes,
       preferredLanguage: widget.userSettings.preferredLanguage,
@@ -533,8 +616,7 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
 
     bool appliedAny = false;
     setState(() {
-      if (result.ingredientsText.isNotEmpty &&
-          _ingredientsController.text.trim().isEmpty) {
+      if (result.ingredientsText.isNotEmpty && canReplaceIngredients) {
         _ingredientsController.text = result.ingredientsText;
         _hasOcrPrefill = true;
         appliedAny = true;
@@ -997,13 +1079,22 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
           const SizedBox(height: 16),
           Visibility(
             visible:
-                _hasGlutenAllergenConflict || _hasGlutenIngredientsConflict,
+                _hasGlutenAllergenConflict ||
+                _hasGlutenIngredientsConflict ||
+                _hasDoubtfulGlutenAllergenWarning ||
+                _hasDoubtfulGlutenIngredientsWarning,
             maintainSize: true,
             maintainAnimation: true,
             maintainState: true,
-            child: _buildConflictErrorBanner(
-              "contribute.messages.glutenFreeConflictStep2".tr(),
-              colorScheme,
+            child: _buildConflictBanner(
+              message:
+                  (_hasGlutenAllergenConflict || _hasGlutenIngredientsConflict)
+                  ? "contribute.messages.glutenFreeConflictStep2".tr()
+                  : "contribute.messages.glutenFreeWarningStep2".tr(),
+              isWarning:
+                  !(_hasGlutenAllergenConflict ||
+                      _hasGlutenIngredientsConflict),
+              colorScheme: colorScheme,
             ),
           ),
           const SizedBox(height: 16),
@@ -1013,20 +1104,31 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
     );
   }
 
-  Widget _buildConflictErrorBanner(String message, ColorScheme colorScheme) {
+  Widget _buildConflictBanner({
+    required String message,
+    required bool isWarning,
+    required ColorScheme colorScheme,
+  }) {
+    final bgColor = isWarning
+        ? colorScheme.tertiaryContainer
+        : colorScheme.errorContainer;
+    final fgColor = isWarning
+        ? colorScheme.onTertiaryContainer
+        : colorScheme.onErrorContainer;
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
-        color: colorScheme.errorContainer,
+        color: bgColor,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Icon(
-            Icons.error_outline,
+            isWarning ? Icons.warning_amber_rounded : Icons.error_outline,
             size: 18,
-            color: colorScheme.onErrorContainer,
+            color: fgColor,
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -1035,7 +1137,7 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
-                color: colorScheme.onErrorContainer,
+                color: fgColor,
                 height: 1.35,
               ),
             ),
@@ -1134,13 +1236,17 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
           ),
           const SizedBox(height: 16),
           Visibility(
-            visible: _hasGlutenAllergenConflict,
+            visible:
+                _hasGlutenAllergenConflict || _hasDoubtfulGlutenAllergenWarning,
             maintainSize: true,
             maintainAnimation: true,
             maintainState: true,
-            child: _buildConflictErrorBanner(
-              "contribute.messages.glutenFreeConflictAllergens".tr(),
-              colorScheme,
+            child: _buildConflictBanner(
+              message: _hasGlutenAllergenConflict
+                  ? "contribute.messages.glutenFreeConflictAllergens".tr()
+                  : "contribute.messages.glutenFreeWarningAllergens".tr(),
+              isWarning: !_hasGlutenAllergenConflict,
+              colorScheme: colorScheme,
             ),
           ),
           const SizedBox(height: 16),
@@ -1225,13 +1331,18 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
           ),
           const SizedBox(height: 16),
           Visibility(
-            visible: _hasGlutenIngredientsConflict,
+            visible:
+                _hasGlutenIngredientsConflict ||
+                _hasDoubtfulGlutenIngredientsWarning,
             maintainSize: true,
             maintainAnimation: true,
             maintainState: true,
-            child: _buildConflictErrorBanner(
-              "contribute.messages.glutenFreeConflictIngredients".tr(),
-              colorScheme,
+            child: _buildConflictBanner(
+              message: _hasGlutenIngredientsConflict
+                  ? "contribute.messages.glutenFreeConflictIngredients".tr()
+                  : "contribute.messages.glutenFreeWarningIngredients".tr(),
+              isWarning: !_hasGlutenIngredientsConflict,
+              colorScheme: colorScheme,
             ),
           ),
           const SizedBox(height: 16),
