@@ -319,9 +319,9 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
     if (!_imagePicker.supportsImageSource(ImageSource.camera)) return false;
     try {
       final status = await Permission.camera.status;
-      return !status.isPermanentlyDenied && !status.isRestricted;
+      return status.isGranted;
     } catch (_) {
-      return true;
+      return false;
     }
   }
 
@@ -436,16 +436,25 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
                     fullWidth: true,
                   ),
                   const SizedBox(height: 12),
-                ],
-                AppTertiaryButton(
-                  onPressed: () {
-                    Navigator.pop(sheetCtx);
-                    _acquireFromSource(slot, ImageSource.gallery);
-                  },
-                  icon: Icons.photo_library_outlined,
-                  label: "contribute.actions.chooseGallery".tr(),
-                  fullWidth: true,
-                ),
+                  AppTertiaryButton(
+                    onPressed: () {
+                      Navigator.pop(sheetCtx);
+                      _acquireFromSource(slot, ImageSource.gallery);
+                    },
+                    icon: Icons.photo_library_outlined,
+                    label: "contribute.actions.chooseGallery".tr(),
+                    fullWidth: true,
+                  ),
+                ] else
+                  AppPrimaryButton(
+                    onPressed: () {
+                      Navigator.pop(sheetCtx);
+                      _acquireFromSource(slot, ImageSource.gallery);
+                    },
+                    icon: Icons.photo_library_outlined,
+                    label: "contribute.actions.chooseGallery".tr(),
+                    fullWidth: true,
+                  ),
                 const SizedBox(height: 12),
                 AppDestructiveActionButton(
                   onPressed: () {
@@ -614,28 +623,17 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
     );
     if (!mounted || result == null) return;
 
-    bool appliedAny = false;
     setState(() {
       if (result.ingredientsText.isNotEmpty && canReplaceIngredients) {
         _ingredientsController.text = result.ingredientsText;
         _hasOcrPrefill = true;
-        appliedAny = true;
       }
       for (final alg in result.detectedAllergens) {
         if (!_selectedAllergens.any((e) => e.canonicalKey == alg.canonicalKey)) {
           _selectedAllergens.add(alg);
-          appliedAny = true;
         }
       }
     });
-
-    if (appliedAny) {
-      AppSnackBar.show(
-        context,
-        "contribute.messages.ocrFoundToast".tr(),
-        icon: Icons.auto_awesome_outlined,
-      );
-    }
   }
 
   Future<({int width, int height})?> _decodeImageDimensions(
