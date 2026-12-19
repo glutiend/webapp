@@ -66,8 +66,7 @@
     },
     "step4": {
       "ingredientsCardTitle": "LISTA INGREDIENTI *",
-      "ocrPrefillBadge": "Pre-compilata",
-      "ocrPrefillHint": "Verifica e correggi il testo in base all'etichetta fisica prima di inviare.",
+      "ocrPrefillHint": "La lista è stata precompilata. Assicurati che gli ingredienti corrispondano all'etichetta fisica prima di inviare.",
       "ingredientsHint": "Trascrivi gli ingredienti esattamente come riportati sull'etichetta...",
       "consentCheckbox": "Confermo che le foto sono state scattate da me, i dati (inclusi quelli precompilati) rispecchiano la confezione fisica e accetto la pubblicazione su Open Food Facts secondo i Termini di Servizio."
     },

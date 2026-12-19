@@ -69,6 +69,7 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
   bool _isGlutenFree = false;
   bool _ccBySaAccepted = false;
   bool _hasOcrPrefill = false;
+  int _ocrRunId = 0;
   bool _isSubmitting = false;
 
   final List<AllergenSelectionOption> _selectedAllergens = [];
@@ -98,6 +99,9 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
   }
 
   void _onFormChanged() {
+    if (_hasOcrPrefill && _ingredientsController.text.trim().isEmpty) {
+      _hasOcrPrefill = false;
+    }
     if (mounted) setState(() {});
   }
 
@@ -334,6 +338,10 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
         _frontRawHeight = null;
         _frontPhotoError = null;
       } else {
+        _ocrRunId++;
+        if (_hasOcrPrefill) {
+          _ingredientsController.clear();
+        }
         _ingredientsPhoto = null;
         _ingredientsRawBytes = null;
         _ingredientsRawWidth = null;
@@ -495,8 +503,13 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
             _frontPhoto = null;
             _frontPhotoError = "contribute.step1.errorInvalidImage".tr();
           } else {
+            _ocrRunId++;
+            if (_hasOcrPrefill) {
+              _ingredientsController.clear();
+            }
             _ingredientsPhoto = null;
             _ingredientsPhotoError = "contribute.step1.errorInvalidImage".tr();
+            _hasOcrPrefill = false;
           }
         });
         return;
@@ -585,8 +598,13 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
           _frontPhoto = photoData;
           _frontPhotoError = errText;
         } else {
+          _ocrRunId++;
+          if (_hasOcrPrefill) {
+            _ingredientsController.clear();
+          }
           _ingredientsPhoto = photoData;
           _ingredientsPhotoError = errText;
+          _hasOcrPrefill = false;
         }
       });
       return;
@@ -595,33 +613,44 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
     final bool canReplaceIngredients =
         _ingredientsController.text.trim().isEmpty || _hasOcrPrefill;
 
+    int? activeOcrRunId;
     setState(() {
       if (slot == _PhotoSlot.front) {
         _frontPhoto = photoData;
         _frontPhotoError = null;
       } else {
+        _ocrRunId++;
+        activeOcrRunId = _ocrRunId;
+        if (_hasOcrPrefill) {
+          _ingredientsController.clear();
+        }
         _ingredientsPhoto = photoData;
         _ingredientsPhotoError = null;
         _hasOcrPrefill = false;
       }
     });
 
-    if (slot == _PhotoSlot.ingredients) {
+    if (slot == _PhotoSlot.ingredients && activeOcrRunId != null) {
       unawaited(
-        _runOcrPrefill(bytes, canReplaceIngredients: canReplaceIngredients),
+        _runOcrPrefill(
+          bytes,
+          runId: activeOcrRunId!,
+          canReplaceIngredients: canReplaceIngredients,
+        ),
       );
     }
   }
 
   Future<void> _runOcrPrefill(
     Uint8List croppedBytes, {
+    required int runId,
     required bool canReplaceIngredients,
   }) async {
     final result = await ProductOcrService.extractFromImageBytes(
       croppedBytes,
       preferredLanguage: widget.userSettings.preferredLanguage,
     );
-    if (!mounted || result == null) return;
+    if (!mounted || runId != _ocrRunId || result == null) return;
 
     setState(() {
       if (result.ingredientsText.isNotEmpty && canReplaceIngredients) {
@@ -1279,22 +1308,6 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                if (_hasOcrPrefill) ...[
-                  AppStatusPill.preset(
-                    variant: AppStatusPillVariant.secondary,
-                    icon: Icons.auto_awesome_outlined,
-                    label: "contribute.step4.ocrPrefillBadge".tr(),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    "contribute.step4.ocrPrefillHint".tr(),
-                    style: TextStyle(
-                      fontSize: 12.5,
-                      color: colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                ],
                 TextField(
                   controller: _ingredientsController,
                   minLines: 4,
@@ -1311,6 +1324,31 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
                     hint: "contribute.step4.ingredientsHint".tr(),
                   ),
                 ),
+                if (_hasOcrPrefill) ...[
+                  const SizedBox(height: 10),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Icon(
+                        Icons.auto_awesome_outlined,
+                        size: 16,
+                        color: colorScheme.statusUncertainSolid,
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          "contribute.step4.ocrPrefillHint".tr(),
+                          style: TextStyle(
+                            fontSize: 12.5,
+                            fontWeight: FontWeight.w500,
+                            color: colorScheme.statusUncertainSolid,
+                            height: 1.35,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ],
             ),
           ),

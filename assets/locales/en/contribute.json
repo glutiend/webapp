@@ -68,8 +68,7 @@
     },
     "step4": {
       "ingredientsCardTitle": "INGREDIENTS LIST *",
-      "ocrPrefillBadge": "Prefilled",
-      "ocrPrefillHint": "Verify and correct the text by comparing it with the image above before saving.",
+      "ocrPrefillHint": "List prefilled automatically: verify and correct the text against the physical label before submitting.",
       "ingredientsHint": "Transcribe the ingredients exactly as shown on the label...",
       "consentCardTitle": "CONSENT & OPEN LICENSE",
       "consentCheckbox": "I confirm that I took these photos myself, all data (including prefilled fields) matches the physical packaging, and I agree to publish to Open Food Facts under the Terms of Service."
