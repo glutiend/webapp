@@ -108,71 +108,63 @@ class ContributePhotoCard extends StatelessWidget {
 
   Widget _buildLoadedCardContent(
     BuildContext context,
-    ColorScheme colorScheme, {
-    required bool showImage,
-  }) {
+    ColorScheme colorScheme,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
       children: [
-        // Area superiore: immagine pulita senza barra scura sovrapposta
-        ClipRRect(
-          borderRadius: const BorderRadius.vertical(
-            top: Radius.circular(23),
-          ),
-          child: showImage && photo != null
-              ? Material(
-                  color: colorScheme.surfaceContainerHighest,
-                  child: InkWell(
-                    onTap: onImageTap,
-                    child: SizedBox(
-                      height: 134,
-                      width: double.infinity,
-                      child: Stack(
-                        fit: StackFit.expand,
-                        children: [
-                          BlurredCoverPhotoView(bytes: photo!.bytes),
-                          Positioned(
-                            top: 10,
-                            right: 10,
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 6,
-                              ),
-                              decoration: BoxDecoration(
-                                color: colorScheme.surface.withValues(
-                                  alpha: 0.9,
-                                ),
-                                borderRadius: BorderRadius.circular(24),
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(
-                                    Icons.zoom_out_map_rounded,
-                                    size: 16,
-                                    color: colorScheme.onSurface,
-                                  ),
-                                  const SizedBox(width: 6),
-                                  Text(
-                                    "contribute.actions.tapToExpand".tr(),
-                                    style: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w600,
-                                      color: colorScheme.onSurface,
-                                    ),
-                                  ),
-                                ],
+        // Area superiore: immagine che riempie tutto lo spazio fino al bordo alto
+        Expanded(
+          child: ClipRRect(
+            borderRadius: const BorderRadius.vertical(
+              top: Radius.circular(23),
+            ),
+            child: Material(
+              color: colorScheme.surfaceContainerHighest,
+              child: InkWell(
+                onTap: onImageTap,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    if (photo != null) BlurredCoverPhotoView(bytes: photo!.bytes),
+                    Positioned(
+                      top: 10,
+                      right: 10,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 12,
+                          vertical: 6,
+                        ),
+                        decoration: BoxDecoration(
+                          color: colorScheme.surface.withValues(alpha: 0.9),
+                          borderRadius: BorderRadius.circular(24),
+                        ),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.zoom_out_map_rounded,
+                              size: 16,
+                              color: colorScheme.onSurface,
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              "contribute.actions.tapToExpand".tr(),
+                              style: TextStyle(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w600,
+                                color: colorScheme.onSurface,
                               ),
                             ),
-                          ),
-                        ],
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                )
-              : const SizedBox(height: 134, width: double.infinity),
+                  ],
+                ),
+              ),
+            ),
+          ),
         ),
         // Footer inferiore snello (stile M4)
         Padding(
@@ -193,7 +185,7 @@ class ContributePhotoCard extends StatelessWidget {
               ),
               const SizedBox(width: 10),
               AppPrimaryButton(
-                onPressed: showImage ? onCropTap : null,
+                onPressed: onCropTap,
                 icon: Icons.crop_rounded,
                 label: "contribute.crop.action".tr(),
                 fontSize: 12.5,
@@ -204,7 +196,7 @@ class ContributePhotoCard extends StatelessWidget {
               ),
               const SizedBox(width: 8),
               OutlinedButton(
-                onPressed: showImage ? onMoreTap : null,
+                onPressed: onMoreTap,
                 style: OutlinedButton.styleFrom(
                   foregroundColor: colorScheme.buttonTertiaryFg,
                   side: BorderSide(
@@ -245,19 +237,8 @@ class ContributePhotoCard extends StatelessWidget {
           child: Stack(
             alignment: Alignment.center,
             children: [
-              // Entrambi i layout partecipano sempre alla misura dello Stack:
+              // Lo stato vuoto determina sempre l'altezza esatta della card:
               // zero layout shift e altezza identica al millimetro tra vuoto e caricato.
-              Visibility(
-                visible: hasValidPhoto,
-                maintainSize: true,
-                maintainAnimation: true,
-                maintainState: true,
-                child: _buildLoadedCardContent(
-                  context,
-                  colorScheme,
-                  showImage: hasValidPhoto,
-                ),
-              ),
               Visibility(
                 visible: !hasValidPhoto,
                 maintainSize: true,
@@ -310,6 +291,10 @@ class ContributePhotoCard extends StatelessWidget {
                   ),
                 ),
               ),
+              if (hasValidPhoto)
+                Positioned.fill(
+                  child: _buildLoadedCardContent(context, colorScheme),
+                ),
             ],
           ),
         ),
@@ -373,8 +358,8 @@ class ContributePhotoPreviewBanner extends StatelessWidget {
           children: [
             BlurredCoverPhotoView(bytes: photo!.bytes),
             Positioned(
-              right: 12,
-              bottom: 12,
+              top: 10,
+              right: 10,
               child: Container(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 12,
