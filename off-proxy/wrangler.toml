@@ -17,11 +17,11 @@ FIREBASE_PROJECT_ID = "gscanner-5a2c9"
 # Per abilitare rate limit e ban list su KV:
 # 1. Esegui: npx wrangler kv namespace create CONTRIBUTE_KV
 # 2. Decommenta le righe qui sotto e inserisci l'ID restituito:
-# [[kv_namespaces]]
-# binding = "CONTRIBUTE_KV"
-# id = "<YOUR_KV_NAMESPACE_ID>"
+[[kv_namespaces]]
+binding = "CONTRIBUTE_KV"
+id = "45b4a671c9f64a4ab75e8b3bab3f807b"
 #
 # Secrets da impostare via `npx wrangler secret put <NOME>`:
-# - OFF_USER_ID (in staging opzionale, default "off"; in produzione obbligatorio, es. "gscanner_app")
-# - OFF_PASSWORD (in staging opzionale, default "off"; in produzione obbligatorio)
+# - OFF_USER_ID (obbligatorio anche in staging: crea un account su world.openfoodfacts.net)
+# - OFF_PASSWORD (obbligatorio anche in staging: password dell'account su world.openfoodfacts.net)
 # - APP_UUID_SALT (stringa casuale lunga per pseudonimizzare l'uid verso OFF)

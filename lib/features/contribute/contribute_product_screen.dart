@@ -494,7 +494,7 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
         preferredCameraDevice: CameraDevice.rear,
         maxWidth: 1600,
         maxHeight: 1600,
-        imageQuality: 85,
+        imageQuality: 80,
       );
       if (file == null || !mounted) return;
 

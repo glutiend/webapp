@@ -57,7 +57,7 @@ class OffContributeService {
       );
     }
 
-    final String? idToken = await user.getIdToken(true);
+    final String? idToken = await user.getIdToken();
     if (idToken == null || idToken.isEmpty) {
       throw const ContributeException(
         ContributeErrorType.unauthorized,

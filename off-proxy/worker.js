@@ -69,10 +69,12 @@ function decodeJwtPart(part) {
 async function fetchGoogleJwks() {
   const cache = caches.default;
   const cacheKey = new Request(FIREBASE_JWK_URL, { method: 'GET' });
-  let cached = await cache.match(cacheKey);
-  if (cached) {
-    return cached.json();
-  }
+  try {
+    const cached = await cache.match(cacheKey);
+    if (cached) {
+      return cached.json();
+    }
+  } catch (_) {}
 
   const res = await fetch(FIREBASE_JWK_URL, {
     cf: { cacheEverything: true, cacheTtl: 3600 },
@@ -82,14 +84,16 @@ async function fetchGoogleJwks() {
   }
 
   const bodyText = await res.text();
-  const cacheControl = res.headers.get('Cache-Control') || 'public, max-age=3600';
-  const toCache = new Response(bodyText, {
-    headers: {
-      'Content-Type': 'application/json',
-      'Cache-Control': cacheControl,
-    },
-  });
-  await cache.put(cacheKey, toCache);
+  try {
+    const cacheControl = res.headers.get('Cache-Control') || 'public, max-age=3600';
+    const toCache = new Response(bodyText, {
+      headers: {
+        'Content-Type': 'application/json',
+        'Cache-Control': cacheControl,
+      },
+    });
+    await cache.put(cacheKey, toCache);
+  } catch (_) {}
   return JSON.parse(bodyText);
 }
 
@@ -322,14 +326,14 @@ async function handleContribute(request, env) {
   const appUuidFull = await sha256Hex(`${uid}${env.APP_UUID_SALT || ''}`);
   const appUuid = appUuidFull.slice(0, 32);
 
-  // Credenziali OFF: in Staging (.net) usa 'off'/'off' se i secrets non sono ancora impostati
+  // Credenziali OFF: obbligatorie sia in Staging (.net) sia in Produzione (.org)
   const isStaging = offBaseUrl.includes('openfoodfacts.net');
-  const offUserId = env.OFF_USER_ID || (isStaging ? 'off' : '');
-  const offPassword = env.OFF_PASSWORD || (isStaging ? 'off' : '');
+  const offUserId = env.OFF_USER_ID || '';
+  const offPassword = env.OFF_PASSWORD || '';
 
   if (!offUserId || !offPassword) {
     return jsonResponse(
-      { error: 'server_misconfigured', message: 'OFF credentials not configured' },
+      { error: 'server_misconfigured', message: 'OFF_USER_ID / OFF_PASSWORD secrets not configured' },
       500,
     );
   }
@@ -381,19 +385,30 @@ async function handleContribute(request, env) {
   }
 
   if (!productRes.ok || !productJson || productJson.status !== 1) {
+    console.error('OFF product_jqm2.pl failed:', productRes.status, productRawText.slice(0, 300));
+    const isInvalidCreds = productRawText.includes('Incorrect user name or password');
     return jsonResponse(
       {
         error: 'off_write_failed',
-        message: 'Open Food Facts rejected the product submission',
-        status_verbose: productJson?.status_verbose || `HTTP ${productRes.status}`,
+        message: isInvalidCreds
+          ? 'Open Food Facts rejected credentials (OFF_USER_ID / OFF_PASSWORD)'
+          : 'Open Food Facts rejected the product submission',
+        status_verbose:
+          productJson?.status_verbose ||
+          (isInvalidCreds ? 'Incorrect user name or password (HTTP 403)' : `HTTP ${productRes.status}`),
       },
       502,
     );
   }
 
-  // 7. Chiamate B & C: Upload foto Fronte & Ingredienti in parallelo
+  // 7. Chiamate B & C: Upload foto Fronte & Ingredienti in sequenza
+  // (product_image_upload.pl riscrive il JSON del prodotto su OFF: in parallelo
+  // il secondo upload sovrascriverebbe il riferimento al primo).
   async function uploadImage(fieldPrefix, fileBlob) {
     const fieldName = `${fieldPrefix}_${lc}`;
+    const jpegBlob = new Blob([await fileBlob.arrayBuffer()], {
+      type: 'image/jpeg',
+    });
     const imgForm = new FormData();
     imgForm.append('code', barcode);
     imgForm.append('user_id', offUserId);
@@ -402,7 +417,7 @@ async function handleContribute(request, env) {
     imgForm.append('app_name', 'G-Scanner');
     imgForm.append('app_version', appVersion);
     imgForm.append('app_uuid', appUuid);
-    imgForm.append(`imgupload_${fieldName}`, fileBlob, `${fieldName}.jpg`);
+    imgForm.append(`imgupload_${fieldName}`, jpegBlob, `${fieldName}.jpg`);
 
     const res = await fetch(`${offBaseUrl}/cgi/product_image_upload.pl`, {
       method: 'POST',
@@ -430,10 +445,8 @@ async function handleContribute(request, env) {
   }
 
   try {
-    await Promise.all([
-      uploadImage('front', frontFile),
-      uploadImage('ingredients', ingredientsFile),
-    ]);
+    await uploadImage('front', frontFile);
+    await uploadImage('ingredients', ingredientsFile);
   } catch (err) {
     return jsonResponse(
       {
