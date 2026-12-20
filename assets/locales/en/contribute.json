@@ -67,7 +67,11 @@
     },
     "step4": {
       "ingredientsCardTitle": "INGREDIENTS LIST *",
-      "ocrPrefillHint": "List prefilled automatically: verify and correct the text against the physical label before submitting.",
+      "ocrPrefillPre": "The list has been ",
+      "ocrPrefillBold1": "prefilled",
+      "ocrPrefillMid": ". Make sure the ingredients match the ",
+      "ocrPrefillBold2": "physical label",
+      "ocrPrefillPost": ".",
       "ingredientsHint": "Transcribe the ingredients exactly as shown on the label...",
       "consentCardTitle": "CONSENT & OPEN LICENSE",
       "consentCheckbox": "I confirm that I took these photos myself, all data (including prefilled fields) matches the physical packaging, and I agree to publish to Open Food Facts under the Terms of Service."
@@ -79,10 +83,14 @@
       "errorRateLimited": "You have reached the daily submission limit. Please try again tomorrow.",
       "errorNetwork": "Connection error while submitting. Check your network and try again.",
       "errorGeneric": "Something went wrong. Please try again later.",
-      "glutenFreeConflictStep2": "You confirmed that the packaging carries a Gluten-Free claim, but in the following steps you entered an allergen or ingredient containing gluten.",
+      "glutenFreeConflictStep2Allergens": "You confirmed that the packaging carries a Gluten-Free claim, but in the following steps you entered a gluten-containing allergen.",
+      "glutenFreeConflictStep2Ingredients": "You confirmed that the packaging carries a Gluten-Free claim, but in the following steps you entered a gluten-containing ingredient.",
+      "glutenFreeConflictStep2Both": "You confirmed that the packaging carries a Gluten-Free claim, but in the following steps you entered both a gluten-containing allergen and ingredient.",
       "glutenFreeConflictAllergens": "You confirmed that the packaging carries a Gluten-Free claim, but a gluten-containing allergen was added. Remove the allergen or disable the certification in step 2.",
       "glutenFreeConflictIngredients": "You confirmed that the packaging carries a Gluten-Free claim, but an ingredient containing gluten was added. Correct the ingredients or disable the certification in step 2.",
-      "glutenFreeWarningStep2": "You confirmed that the packaging carries a Gluten-Free claim, but in the following steps you entered an allergen or ingredient that is only compatible in specific cases. Verify that the physical label confirms it.",
+      "glutenFreeWarningStep2Allergens": "You confirmed that the packaging carries a Gluten-Free claim together with an allergen that is only compatible in specific cases. Verify that the physical label confirms it.",
+      "glutenFreeWarningStep2Ingredients": "You confirmed that the packaging carries a Gluten-Free claim together with an ingredient that is only compatible in specific cases. Verify that the physical label confirms it.",
+      "glutenFreeWarningStep2Both": "You confirmed that the packaging carries a Gluten-Free claim together with both an allergen and an ingredient that are only compatible in specific cases. Verify that the physical label confirms it.",
       "glutenFreeWarningAllergens": "You confirmed that the packaging carries a Gluten-Free claim and added an allergen that is only compatible in specific cases (e.g. barley malt, certified oats, or deglutinated starch). Verify that the physical label confirms it.",
       "glutenFreeWarningIngredients": "You confirmed that the packaging carries a Gluten-Free claim and entered an ingredient that is only compatible in specific cases (e.g. barley malt, certified oats, or deglutinated starch). Verify that the physical label confirms it."
     }

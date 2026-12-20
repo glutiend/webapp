@@ -44,6 +44,7 @@ class AppSelectableTile extends StatelessWidget {
   final String subtitle;
   final bool checked;
   final ValueChanged<bool> onChanged;
+  final Color? borderColor;
 
   const AppSelectableTile({
     super.key,
@@ -52,11 +53,18 @@ class AppSelectableTile extends StatelessWidget {
     required this.subtitle,
     required this.checked,
     required this.onChanged,
+    this.borderColor,
   });
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = context.colorScheme;
+    final resolvedBorderColor =
+        borderColor ??
+        (checked
+            ? colorScheme.primary.withValues(alpha: 0.25)
+            : Colors.transparent);
+    final resolvedBorderWidth = borderColor != null ? 1.5 : 1.0;
 
     return GestureDetector(
       onTap: () => onChanged(!checked),
@@ -69,9 +77,8 @@ class AppSelectableTile extends StatelessWidget {
               : colorScheme.surfaceContainerHighest.withValues(alpha: 0.35),
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: checked
-                ? colorScheme.primary.withValues(alpha: 0.25)
-                : Colors.transparent,
+            color: resolvedBorderColor,
+            width: resolvedBorderWidth,
           ),
         ),
         child: Row(
