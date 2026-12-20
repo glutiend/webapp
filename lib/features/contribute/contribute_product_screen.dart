@@ -63,6 +63,8 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
   int? _frontRawHeight;
   int? _ingredientsRawWidth;
   int? _ingredientsRawHeight;
+  List<Offset>? _frontCropCorners;
+  List<Offset>? _ingredientsCropCorners;
   String? _frontPhotoError;
   String? _ingredientsPhotoError;
 
@@ -336,6 +338,7 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
         _frontRawBytes = null;
         _frontRawWidth = null;
         _frontRawHeight = null;
+        _frontCropCorners = null;
         _frontPhotoError = null;
       } else {
         _ocrRunId++;
@@ -346,6 +349,7 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
         _ingredientsRawBytes = null;
         _ingredientsRawWidth = null;
         _ingredientsRawHeight = null;
+        _ingredientsCropCorners = null;
         _ingredientsPhotoError = null;
         _hasOcrPrefill = false;
       }
@@ -519,10 +523,12 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
         _frontRawBytes = bytes;
         _frontRawWidth = dims.width;
         _frontRawHeight = dims.height;
+        _frontCropCorners = null;
       } else {
         _ingredientsRawBytes = bytes;
         _ingredientsRawWidth = dims.width;
         _ingredientsRawHeight = dims.height;
+        _ingredientsCropCorners = null;
       }
 
       _applyPhotoBytes(slot, bytes, dims.width, dims.height);
@@ -550,26 +556,38 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
 
     if (sourceBytes == null || sourceW == null || sourceH == null) return;
 
-    final Uint8List? croppedBytes = await Navigator.push<Uint8List>(
-      context,
-      PageRouteBuilder<Uint8List>(
-        transitionDuration: const Duration(milliseconds: 160),
-        reverseTransitionDuration: const Duration(milliseconds: 140),
-        pageBuilder: (_, _, _) => PerspectiveCropScreen(
-          rawImageBytes: sourceBytes,
-          imageWidth: sourceW,
-          imageHeight: sourceH,
-        ),
-        transitionsBuilder: (_, animation, _, child) =>
-            FadeTransition(opacity: animation, child: child),
-      ),
-    );
-    if (croppedBytes == null || !mounted) return;
+    final List<Offset>? savedCorners = slot == _PhotoSlot.front
+        ? _frontCropCorners
+        : _ingredientsCropCorners;
 
-    final dims = await _decodeImageDimensions(croppedBytes);
+    final PerspectiveCropResult? cropResult =
+        await Navigator.push<PerspectiveCropResult>(
+          context,
+          PageRouteBuilder<PerspectiveCropResult>(
+            transitionDuration: const Duration(milliseconds: 160),
+            reverseTransitionDuration: const Duration(milliseconds: 140),
+            pageBuilder: (_, _, _) => PerspectiveCropScreen(
+              rawImageBytes: sourceBytes,
+              imageWidth: sourceW,
+              imageHeight: sourceH,
+              initialCorners: savedCorners,
+            ),
+            transitionsBuilder: (_, animation, _, child) =>
+                FadeTransition(opacity: animation, child: child),
+          ),
+        );
+    if (cropResult == null || !mounted) return;
+
+    final dims = await _decodeImageDimensions(cropResult.bytes);
     if (!mounted || dims == null) return;
 
-    _applyPhotoBytes(slot, croppedBytes, dims.width, dims.height);
+    if (slot == _PhotoSlot.front) {
+      _frontCropCorners = cropResult.corners;
+    } else {
+      _ingredientsCropCorners = cropResult.corners;
+    }
+
+    _applyPhotoBytes(slot, cropResult.bytes, dims.width, dims.height);
   }
 
   void _applyPhotoBytes(

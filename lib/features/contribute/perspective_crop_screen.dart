@@ -84,16 +84,28 @@ Uint8List? _rectifyImageIsolate(_RectifyArgs args) {
   return Uint8List.fromList(img.encodeJpg(dest, quality: 82));
 }
 
+class PerspectiveCropResult {
+  final Uint8List bytes;
+  final List<Offset> corners;
+
+  const PerspectiveCropResult({
+    required this.bytes,
+    required this.corners,
+  });
+}
+
 class PerspectiveCropScreen extends StatefulWidget {
   final Uint8List rawImageBytes;
   final int imageWidth;
   final int imageHeight;
+  final List<Offset>? initialCorners;
 
   const PerspectiveCropScreen({
     super.key,
     required this.rawImageBytes,
     required this.imageWidth,
     required this.imageHeight,
+    this.initialCorners,
   });
 
   @override
@@ -113,15 +125,20 @@ class _PerspectiveCropScreenState extends State<PerspectiveCropScreen> {
   @override
   void initState() {
     super.initState();
-    _resetCorners();
+    final initial = widget.initialCorners;
+    if (initial != null && initial.length == 4) {
+      _corners = List<Offset>.from(initial);
+    } else {
+      _resetCorners();
+    }
   }
 
   void _resetCorners() {
     _corners = [
-      const Offset(0.06, 0.08),
-      const Offset(0.94, 0.08),
-      const Offset(0.06, 0.92),
-      const Offset(0.94, 0.92),
+      const Offset(0.0, 0.0),
+      const Offset(1.0, 0.0),
+      const Offset(0.0, 1.0),
+      const Offset(1.0, 1.0),
     ];
   }
 
@@ -238,7 +255,17 @@ class _PerspectiveCropScreenState extends State<PerspectiveCropScreen> {
         ),
       );
       if (!mounted) return;
-      Navigator.pop(context, cropped);
+      if (cropped == null) {
+        setState(() => _isProcessing = false);
+        return;
+      }
+      Navigator.pop(
+        context,
+        PerspectiveCropResult(
+          bytes: cropped,
+          corners: List<Offset>.from(_corners),
+        ),
+      );
     } catch (_) {
       if (!mounted) return;
       setState(() => _isProcessing = false);
