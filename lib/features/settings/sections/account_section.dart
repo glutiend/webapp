@@ -75,7 +75,7 @@ class AccountSection extends StatelessWidget {
           ),
           const SizedBox(height: 24),
           isAnonymous
-              ? AppSecondaryButton(
+              ? AppPrimaryButton(
                   onPressed: () => _handleAnonymousAction(context),
                   icon: Icons.login,
                   label: "auth.social.signInOrRegister".tr(),
