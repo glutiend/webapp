@@ -125,11 +125,7 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
     'spelt',
   };
 
-  static const Set<String> _doubtfulGlutenKeys = {
-    'barley',
-    'oat',
-    'wheat',
-  };
+  static const Set<String> _doubtfulGlutenKeys = {'barley', 'oat', 'wheat'};
 
   static const List<String> _deglutinatedWheatPhrases = [
     'amido di frumento deglutinato',
@@ -205,13 +201,12 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
     final normalizedLower = GlutenRules.normalizeOcrText(
       '$ingredients ${_nameController.text}',
     ).toLowerCase();
-    final bool allowWheatDeglutinated =
-        _isWheatExplainedByDeglutinated(normalizedLower);
+    final bool allowWheatDeglutinated = _isWheatExplainedByDeglutinated(
+      normalizedLower,
+    );
 
     final effectiveAllergensForCheck = _selectedAllergens
-        .where(
-          (a) => !(allowWheatDeglutinated && a.canonicalKey == 'wheat'),
-        )
+        .where((a) => !(allowWheatDeglutinated && a.canonicalKey == 'wheat'))
         .map((a) => a.offTag)
         .toList();
 
@@ -677,7 +672,9 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
         _hasOcrPrefill = true;
       }
       for (final alg in result.detectedAllergens) {
-        if (!_selectedAllergens.any((e) => e.canonicalKey == alg.canonicalKey)) {
+        if (!_selectedAllergens.any(
+          (e) => e.canonicalKey == alg.canonicalKey,
+        )) {
           _selectedAllergens.add(alg);
         }
       }
@@ -701,9 +698,7 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
   }
 
   Future<void> _openAllergenSheet() async {
-    final selectedKeys = _selectedAllergens
-        .map((e) => e.canonicalKey)
-        .toSet();
+    final selectedKeys = _selectedAllergens.map((e) => e.canonicalKey).toSet();
     final chosen = await showContributeAllergenSheet(
       context: context,
       preferredLanguage: widget.userSettings.preferredLanguage,
@@ -1052,17 +1047,18 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
   }) {
     final bottomInset = MediaQuery.viewPaddingOf(context).bottom;
     return CustomScrollView(
+      physics: const ClampingScrollPhysics(),
       slivers: [
-        SliverPadding(
-          padding: EdgeInsets.fromLTRB(16, 12, 16, 20 + bottomInset),
-          sliver: SliverFillRemaining(
-            hasScrollBody: false,
+        SliverFillRemaining(
+          hasScrollBody: false,
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(16, 12, 16, 5 + bottomInset),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
                 ...children,
                 const Spacer(),
-                const SizedBox(height: 24),
+                const SizedBox(height: 16),
                 footer,
               ],
             ),
@@ -1710,9 +1706,7 @@ class _IngredientsHighlightController extends TextEditingController {
             protectedRanges.any(
               (p) => _overlaps(m.start, m.end, p.start, p.end),
             ) ||
-            warningRanges.any(
-              (w) => _overlaps(m.start, m.end, w.start, w.end),
-            );
+            warningRanges.any((w) => _overlaps(m.start, m.end, w.start, w.end));
         if (!skip) {
           errorRanges.add((start: m.start, end: m.end));
         }
@@ -1781,7 +1775,11 @@ class _IngredientsHighlightController extends TextEditingController {
         value.composing.start >= 0 &&
         value.composing.end <= rawText.length;
 
-    TextStyle? styleForRange(int start, int end, _IngredientHighlightLevel? lv) {
+    TextStyle? styleForRange(
+      int start,
+      int end,
+      _IngredientHighlightLevel? lv,
+    ) {
       TextStyle? base = switch (lv) {
         _IngredientHighlightLevel.error => errorStyle,
         _IngredientHighlightLevel.warning => warningStyle,
