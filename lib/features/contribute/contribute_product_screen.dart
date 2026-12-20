@@ -6,6 +6,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:easy_localization/easy_localization.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -73,6 +74,7 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
   bool _ccBySaAccepted = false;
   bool _hasOcrPrefill = false;
   int _ocrRunId = 0;
+  bool _isPickingPhoto = false;
   bool _isSubmitting = false;
 
   final List<AllergenSelectionOption> _selectedAllergens = [];
@@ -481,6 +483,11 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
   }
 
   Future<void> _acquireFromSource(_PhotoSlot slot, ImageSource source) async {
+    if (_isPickingPhoto) return;
+    _isPickingPhoto = true;
+
+    Uint8List? bytes;
+    ({int width, int height})? dims;
     try {
       final XFile? file = await _imagePicker.pickImage(
         source: source,
@@ -491,43 +498,20 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
       );
       if (file == null || !mounted) return;
 
-      final Uint8List bytes = await file.readAsBytes();
-      final ({int width, int height})? dims = await _decodeImageDimensions(
-        bytes,
-      );
-      if (!mounted) return;
-
-      if (dims == null) {
-        setState(() {
-          if (slot == _PhotoSlot.front) {
-            _frontPhoto = null;
-            _frontPhotoError = "contribute.step1.errorInvalidImage".tr();
-          } else {
-            _ocrRunId++;
-            if (_hasOcrPrefill) {
-              _ingredientsController.clear();
-            }
-            _ingredientsPhoto = null;
-            _ingredientsPhotoError = "contribute.step1.errorInvalidImage".tr();
-            _hasOcrPrefill = false;
-          }
-        });
+      bytes = await file.readAsBytes();
+      dims = await _decodeImageDimensions(bytes);
+    } on PlatformException catch (e) {
+      if (e.code == 'already_active' || e.code == 'multiple_request') {
         return;
       }
-
-      if (slot == _PhotoSlot.front) {
-        _frontRawBytes = bytes;
-        _frontRawWidth = dims.width;
-        _frontRawHeight = dims.height;
-        _frontCropCorners = null;
-      } else {
-        _ingredientsRawBytes = bytes;
-        _ingredientsRawWidth = dims.width;
-        _ingredientsRawHeight = dims.height;
-        _ingredientsCropCorners = null;
-      }
-
-      _applyPhotoBytes(slot, bytes, dims.width, dims.height);
+      if (!mounted) return;
+      AppSnackBar.show(
+        context,
+        "contribute.step1.errorPickFailed".tr(),
+        isError: true,
+        icon: Icons.error_outline,
+      );
+      return;
     } catch (_) {
       if (!mounted) return;
       AppSnackBar.show(
@@ -536,7 +520,44 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
         isError: true,
         icon: Icons.error_outline,
       );
+      return;
+    } finally {
+      _isPickingPhoto = false;
     }
+
+    if (!mounted) return;
+
+    if (dims == null) {
+      setState(() {
+        if (slot == _PhotoSlot.front) {
+          _frontPhoto = null;
+          _frontPhotoError = "contribute.step1.errorInvalidImage".tr();
+        } else {
+          _ocrRunId++;
+          if (_hasOcrPrefill) {
+            _ingredientsController.clear();
+          }
+          _ingredientsPhoto = null;
+          _ingredientsPhotoError = "contribute.step1.errorInvalidImage".tr();
+          _hasOcrPrefill = false;
+        }
+      });
+      return;
+    }
+
+    if (slot == _PhotoSlot.front) {
+      _frontRawBytes = bytes;
+      _frontRawWidth = dims.width;
+      _frontRawHeight = dims.height;
+      _frontCropCorners = null;
+    } else {
+      _ingredientsRawBytes = bytes;
+      _ingredientsRawWidth = dims.width;
+      _ingredientsRawHeight = dims.height;
+      _ingredientsCropCorners = null;
+    }
+
+    _applyPhotoBytes(slot, bytes, dims.width, dims.height);
   }
 
   Future<void> _openCropForSlot(_PhotoSlot slot) async {
