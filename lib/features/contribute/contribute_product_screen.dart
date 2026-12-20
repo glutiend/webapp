@@ -934,7 +934,6 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
                       context: context,
                       imageBytes: _frontPhoto!.bytes,
                       title: "contribute.step1.frontCardTitle".tr(),
-                      onReplacePhoto: () => _pickPhoto(_PhotoSlot.front),
                     );
                   },
                   onCropTap: () => _openCropForSlot(_PhotoSlot.front),
@@ -954,7 +953,6 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
                       context: context,
                       imageBytes: _ingredientsPhoto!.bytes,
                       title: "contribute.step1.ingredientsCardTitle".tr(),
-                      onReplacePhoto: () => _pickPhoto(_PhotoSlot.ingredients),
                     );
                   },
                   onCropTap: () => _openCropForSlot(_PhotoSlot.ingredients),
@@ -989,7 +987,7 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
                 context: context,
                 imageBytes: _frontPhoto!.bytes,
                 title: "contribute.step1.frontCardTitle".tr(),
-                onReplacePhoto: () => _pickPhoto(_PhotoSlot.front),
+                onBackToPhotos: () => _goToPage(0),
               );
             },
           ),
@@ -1188,7 +1186,7 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
                 context: context,
                 imageBytes: _ingredientsPhoto!.bytes,
                 title: "contribute.step1.ingredientsCardTitle".tr(),
-                onReplacePhoto: () => _pickPhoto(_PhotoSlot.ingredients),
+                onBackToPhotos: () => _goToPage(0),
               );
             },
           ),
@@ -1297,7 +1295,7 @@ class _ContributeProductScreenState extends State<ContributeProductScreen> {
                 context: context,
                 imageBytes: _ingredientsPhoto!.bytes,
                 title: "contribute.step1.ingredientsCardTitle".tr(),
-                onReplacePhoto: () => _pickPhoto(_PhotoSlot.ingredients),
+                onBackToPhotos: () => _goToPage(0),
               );
             },
           ),

@@ -1,9 +1,9 @@
 // Copyright (c) 2026 Emanuele Ciotola. All Rights Reserved.
 // PROJECT: GlutiEnd — See LICENSE file in root for terms.
 
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:easy_localization/easy_localization.dart';
 import '../../../core/theme/theme.dart';
 import '../../../core/widgets/widgets.dart';
@@ -401,78 +401,69 @@ Future<void> showContributeImageFullscreenDialog({
   required BuildContext context,
   required Uint8List imageBytes,
   required String title,
-  required Future<void> Function() onReplacePhoto,
+  VoidCallback? onBackToPhotos,
 }) {
   return showDialog<void>(
     context: context,
-    barrierColor: Colors.black.withValues(alpha: 0.9),
+    barrierDismissible: true,
+    barrierColor: colorBlack,
+    useSafeArea: false,
     builder: (dialogCtx) {
-      return Dialog.fullscreen(
-        backgroundColor: Colors.black,
-        child: SafeArea(
+      return Scaffold(
+        backgroundColor: colorBlack,
+        appBar: AppBar(
+          backgroundColor: colorBlack,
+          foregroundColor: colorWhite,
+          systemOverlayStyle: SystemUiOverlayStyle.light,
+          elevation: 0,
+          centerTitle: true,
+          leading: IconButton(
+            icon: const Icon(Icons.close_rounded, color: colorWhite),
+            onPressed: () => Navigator.of(dialogCtx).pop(),
+          ),
+          title: Text(
+            title,
+            style: const TextStyle(
+              color: colorWhite,
+              fontSize: 18,
+              fontWeight: FontWeight.w600,
+            ),
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+        body: SafeArea(
+          top: false,
           child: Column(
             children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 12,
-                ),
-                child: Row(
-                  children: [
-                    IconButton(
-                      icon: const Icon(Icons.close, color: Colors.white),
-                      onPressed: () => Navigator.pop(dialogCtx),
-                    ),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: Text(
-                        title,
-                        style: const TextStyle(
-                          color: Colors.white,
-                          fontSize: 18,
-                          fontWeight: FontWeight.w600,
-                        ),
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
               Expanded(
-                child: InteractiveViewer(
-                  minScale: 1.0,
-                  maxScale: 5.0,
-                  child: Center(
-                    child: Image.memory(
-                      imageBytes,
-                      fit: BoxFit.contain,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: InteractiveViewer(
+                    minScale: 1.0,
+                    maxScale: 5.0,
+                    child: Center(
+                      child: Image.memory(
+                        imageBytes,
+                        fit: BoxFit.contain,
+                      ),
                     ),
                   ),
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(24, 12, 24, 24),
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: AppTertiaryButton(
-                        onPressed: () {
-                          Navigator.pop(dialogCtx);
-                          onReplacePhoto();
-                        },
-                        icon: Icons.photo_camera_outlined,
-                        label: "contribute.actions.replacePhoto".tr(),
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Expanded(
-                      child: AppPrimaryButton(
-                        onPressed: () => Navigator.pop(dialogCtx),
-                        label: "contribute.actions.closePreview".tr(),
-                      ),
-                    ),
-                  ],
-                ),
+              SizedBox(
+                height: kToolbarHeight,
+                child: onBackToPhotos != null
+                    ? Center(
+                        child: AppTextButton(
+                          onPressed: () {
+                            Navigator.of(dialogCtx).pop();
+                            onBackToPhotos();
+                          },
+                          icon: Icons.photo_library_outlined,
+                          label: "contribute.actions.backToPhotos".tr(),
+                        ),
+                      )
+                    : null,
               ),
             ],
           ),

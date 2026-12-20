@@ -22,8 +22,7 @@
       "viewFullscreen": "View fullscreen",
       "galleryShort": "Gallery",
       "removePhoto": "Remove photo",
-      "replacePhoto": "Replace photo",
-      "closePreview": "Close",
+      "backToPhotos": "Back to photo selection",
       "tapToExpand": "Tap to expand"
     },
     "crop": {
