@@ -117,7 +117,7 @@ class AccountSection extends StatelessWidget {
         ),
         child: Icon(
           Icons.person_outline,
-          color: colorScheme.onSurfaceVariant,
+          color: colorScheme.primary,
           size: size * 0.5,
         ),
       );
@@ -283,10 +283,7 @@ class AccountSection extends StatelessWidget {
         }
         await auth.signOut();
       } catch (e) {
-        onTriggerToast(
-          "settings.account.signOutError".tr(),
-          isError: true,
-        );
+        onTriggerToast("settings.account.signOutError".tr(), isError: true);
       }
     }
   }
