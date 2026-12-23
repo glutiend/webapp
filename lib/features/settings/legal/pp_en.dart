@@ -423,22 +423,13 @@ The user has two distinct ways to manage deletion of their data held by the Data
 
 ## 10.1 Account Deletion via In-App Feature
 
-If the user uses the dedicated in-app account deletion feature available in GlutiEnd, the corresponding **Firebase Authentication profile** is deleted.
+If the user uses the dedicated in-app account deletion feature available in GlutiEnd (subject to recent-session verification), the application sequentially proceeds to:
 
-This operation results in:
+* delete the documents associated with the `uid` on **Cloud Firestore** (settings, dietary preferences, and scan history) and anonymize any internal community reports submitted (removing the link to the `uid`);
+* delete the corresponding **Firebase Authentication profile**, permanently removing the association with e-mail, first name, last name, and any provider data;
+* wipe local data stored on the device for that account.
 
-* permanent removal of the association between the account and the identifying data used for authentication;
-* deletion of references relating to e-mail, first name, last name, and any provider data associated with the profile.
-
-However, deleting the authentication profile **does not automatically result in the immediate physical destruction of documents stored on Cloud Firestore**, nor does it automatically remove any technical `ban:<uid>` keys on Cloudflare KV or contributions already published on Open Food Facts.
-
-Any data stored on Cloud Firestore, such as:
-
-* scan history;
-* application settings;
-* data associated with the user identifier;
-
-can no longer be directly linked to the user's identity via authentication and becomes technically inaccessible through normal use of the application.
+Deletion via the in-app feature **does not automatically remove** any technical keys on **Cloudflare KV** (`rl:<uid>:<date>`, which expires automatically after 24 hours, or any `ban:<uid>` keys subject to § 9.4) or contributions (data and photographs) already published on **Open Food Facts** (§ 10.3). Should any record remain on Cloud Firestore due to network errors or partial interruptions during the procedure, the user may request full verification and removal under § 10.2.
 
 ---
 

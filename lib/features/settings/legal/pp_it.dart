@@ -423,22 +423,13 @@ L'utente dispone di due modalità distinte per la gestione della cancellazione d
 
 ## 10.1 Eliminazione dell'account tramite funzione interna dell'applicazione
 
-Qualora l'utente utilizzi l'apposita funzione interna di eliminazione dell'account disponibile in GlutiEnd, viene effettuata la cancellazione del relativo **profilo di autenticazione Firebase Authentication**.
+Qualora l'utente utilizzi l'apposita funzione interna di eliminazione dell'account disponibile in GlutiEnd (previa verifica di sessione recente), l'applicazione procede in sequenza a:
 
-Tale operazione comporta:
+* eliminare i documenti associati all'`uid` su **Cloud Firestore** (impostazioni, preferenze alimentari e cronologia delle scansioni) e ad anonimizzare le eventuali segnalazioni interne inviate alla community (rimuovendo il collegamento all'`uid`);
+* eliminare il relativo **profilo di autenticazione Firebase Authentication**, rimuovendo definitivamente l'associazione con e-mail, nome, cognome ed eventuali dati del provider;
+* cancellare i dati locali memorizzati sul dispositivo per tale account.
 
-* la rimozione definitiva dell'associazione tra l'account e i dati identificativi utilizzati per l'autenticazione;
-* la cancellazione dei riferimenti relativi a e-mail, nome, cognome ed eventuali dati del provider associati al profilo.
-
-Tuttavia, l'eliminazione del profilo di autenticazione **non comporta automaticamente la distruzione fisica immediata dei documenti presenti su Cloud Firestore** né rimuove automaticamente eventuali chiavi tecniche `ban:<uid>` su Cloudflare KV o i contributi già pubblicati su Open Food Facts.
-
-I dati eventualmente presenti su Cloud Firestore, quali:
-
-* cronologia delle scansioni;
-* impostazioni dell'applicazione;
-* dati associati all'identificativo utente;
-
-non risultano più collegabili direttamente all'identità dell'utente tramite l'autenticazione e diventano tecnicamente inaccessibili attraverso il normale utilizzo dell'applicazione.
+L'eliminazione tramite funzione interna **non rimuove automaticamente** eventuali chiavi tecniche su **Cloudflare KV** (`rl:<uid>:<data>`, che scade automaticamente dopo 24 ore, o eventuali chiavi `ban:<uid>` soggette ai termini di cui al § 9.4) né i contributi (dati e fotografie) già pubblicati su **Open Food Facts** (§ 10.3). Qualora per errori di rete o interruzioni parziali durante la procedura dovesse residuare qualche record su Cloud Firestore, l'utente può richiedere la verifica e rimozione completa secondo le modalità di cui al § 10.2.
 
 ---
 

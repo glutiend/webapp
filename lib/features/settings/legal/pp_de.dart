@@ -423,22 +423,13 @@ Dem Nutzer stehen zwei verschiedene Möglichkeiten zur Verwaltung der Löschung 
 
 ## 10.1 Kontolöschung über die interne Funktion der Anwendung
 
-Nutzt der Nutzer die in GlutiEnd verfügbare interne Funktion zur Kontolöschung, wird das entsprechende **Firebase-Authentication-Profil** gelöscht.
+Nutzt der Nutzer die in GlutiEnd verfügbare interne Funktion zur Kontolöschung (nach Prüfung einer aktuellen Sitzung), führt die Anwendung nacheinander folgende Schritte aus:
 
-Dieser Vorgang bewirkt:
+* Löschung der mit der `uid` verknüpften Dokumente in **Cloud Firestore** (Einstellungen, Ernährungspräferenzen und Scan-Verlauf) sowie Anonymisierung etwaiger eingereichter interner Community-Meldungen (Entfernung der Verknüpfung zur `uid`);
+* Löschung des entsprechenden **Firebase-Authentication-Profils**, wodurch die Verknüpfung mit E-Mail, Vorname, Nachname und etwaigen Anbieterdaten endgültig aufgehoben wird;
+* Löschung der für dieses Konto lokal auf dem Gerät gespeicherten Daten.
 
-* die endgültige Aufhebung der Verknüpfung zwischen dem Konto und den für die Authentifizierung verwendeten Identifikationsdaten;
-* die Löschung der Verweise auf E-Mail, Vorname, Nachname sowie etwaige mit dem Profil verknüpfte Anbieterdaten.
-
-Die Löschung des Authentifizierungsprofils **führt jedoch nicht automatisch zur sofortigen physischen Vernichtung der in Cloud Firestore gespeicherten Dokumente** und entfernt auch nicht automatisch etwaige technische `ban:<uid>`-Schlüssel in Cloudflare KV oder bereits auf Open Food Facts veröffentlichte Beiträge.
-
-Gegebenenfalls in Cloud Firestore vorhandene Daten, wie:
-
-* Scan-Verlauf;
-* Anwendungseinstellungen;
-* mit der Nutzerkennung verknüpfte Daten;
-
-lassen sich nicht mehr direkt über die Authentifizierung der Identität des Nutzers zuordnen und werden bei normaler Nutzung der Anwendung technisch unzugänglich.
+Die Löschung über die interne Funktion **entfernt nicht automatisch** etwaige technische Schlüssel in **Cloudflare KV** (`rl:<uid>:<Datum>`, der nach 24 Stunden automatisch abläuft, oder etwaige `ban:<uid>`-Schlüssel gemäß § 9.4) sowie bereits auf **Open Food Facts** veröffentlichte Beiträge (Daten und Fotos, § 10.3). Sollte aufgrund von Netzwerkfehlern oder Teilunterbrechungen während des Vorgangs ein Datensatz in Cloud Firestore verbleiben, kann der Nutzer die vollständige Prüfung und Entfernung gemäß § 10.2 beantragen.
 
 ---
 

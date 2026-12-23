@@ -423,22 +423,13 @@ L'utilisateur dispose de deux modalités distinctes pour gérer la suppression d
 
 ## 10.1 Suppression du compte via la fonction interne de l'application
 
-Si l'utilisateur utilise la fonction interne dédiée de suppression de compte disponible dans GlutiEnd, il est procédé à la suppression du **profil d'authentification Firebase Authentication** correspondant.
+Si l'utilisateur utilise la fonction interne dédiée de suppression de compte disponible dans GlutiEnd (sous réserve de vérification d'une session récente), l'application procède successivement à :
 
-Cette opération entraîne :
+* la suppression des documents associés à l'`uid` sur **Cloud Firestore** (paramètres, préférences alimentaires et historique des scans) ainsi qu'à l'anonymisation des éventuels signalements internes envoyés à la communauté (suppression du lien avec l'`uid`) ;
+* la suppression du **profil d'authentification Firebase Authentication** correspondant, supprimant définitivement l'association avec l'e-mail, le prénom, le nom et les éventuelles données du fournisseur ;
+* l'effacement des données locales stockées sur l'appareil pour ce compte.
 
-* la suppression définitive du lien entre le compte et les données identifiantes utilisées pour l'authentification ;
-* la suppression des références relatives à l'e-mail, au prénom, au nom et aux éventuelles données du fournisseur associées au profil.
-
-Toutefois, la suppression du profil d'authentification **n'entraîne pas automatiquement la destruction physique immédiate des documents présents sur Cloud Firestore** et ne supprime pas automatiquement d'éventuelles clés techniques `ban:<uid>` sur Cloudflare KV ni les contributions déjà publiées sur Open Food Facts.
-
-Les données éventuellement présentes sur Cloud Firestore, telles que :
-
-* l'historique des scans ;
-* les paramètres de l'application ;
-* les données associées à l'identifiant utilisateur ;
-
-ne peuvent plus être reliées directement à l'identité de l'utilisateur via l'authentification et deviennent techniquement inaccessibles lors de l'utilisation normale de l'application.
+La suppression via la fonction interne **ne supprime pas automatiquement** les éventuelles clés techniques sur **Cloudflare KV** (`rl:<uid>:<date>`, qui expire automatiquement au bout de 24 heures, ou d'éventuelles clés `ban:<uid>` soumises au § 9.4) ni les contributions (données et photographies) déjà publiées sur **Open Food Facts** (§ 10.3). Si, en raison d'erreurs réseau ou d'interruptions partielles lors de la procédure, un enregistrement venait à subsister sur Cloud Firestore, l'utilisateur peut demander la vérification et la suppression complète conformément au § 10.2.
 
 ---
 
