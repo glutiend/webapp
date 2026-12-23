@@ -14,8 +14,7 @@ import 'offline_db_service.dart';
 class SettingsDbService {
   static const String settingsKey = 'celiac_settings';
   static const String reportedBarcodesKey = 'celiac_reported_barcodes';
-  static const String termsAcceptedKey = 'glutiend_terms_accepted';
-  static const String _legacyTermsAcceptedKey = 'gscanner_terms_accepted';
+  static const String termsAcceptedKey = 'glutiend_terms_accepted_v2';
   static const String hasAnonymousSettingsKey = 'has_anonymous_settings';
 
   static final StreamController<UserSettings> _settingsUpdateController =
@@ -278,9 +277,7 @@ class SettingsDbService {
 
   static Future<bool> hasAcceptedTerms() async {
     final prefs = await SharedPreferences.getInstance();
-    return prefs.getBool(termsAcceptedKey) ??
-        prefs.getBool(_legacyTermsAcceptedKey) ??
-        false;
+    return prefs.getBool(termsAcceptedKey) ?? false;
   }
 
   static Future<void> saveTermsAccepted() async {

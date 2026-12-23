@@ -9,7 +9,7 @@ class AppConstants {
   static const String reportsKey = 'celiac_reports';
   static const String reportedBarcodesKey = 'celiac_reported_barcodes';
   static const String settingsKey = 'celiac_settings';
-  static const String termsAcceptedKey = 'celiac_terms_accepted_v1';
+  static const String termsAcceptedKey = 'celiac_terms_accepted_v2';
 
   // ─── Firestore Collections ───────────────────────────────────────────────
   static const String productsCollection = 'products';

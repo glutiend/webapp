@@ -4,9 +4,9 @@
 const String tosIt = r'''
 ## Termini e Condizioni d'Uso (ToS) di GlutiEnd
 
-**Versione:** 1.0
-**Data di entrata in vigore:** 9 ottobre 2026
-**Data di ultimo aggiornamento:** 9 ottobre 2026
+**Versione:** 2.0
+**Data di entrata in vigore:** 23 dicembre 2026
+**Data di ultimo aggiornamento:** 23 dicembre 2026
 
 ---
 
@@ -64,7 +64,7 @@ L'utilizzo dell'App, in qualsiasi sua forma, inclusa:
 
 costituisce accettazione integrale dei presenti Termini.
 
-L'accesso, la registrazione tramite sistemi di autenticazione disponibili o il semplice utilizzo delle funzionalità dell'App costituiscono una forma di **accettazione elettronica vincolante** dei presenti Termini ai sensi della normativa applicabile.
+L'accesso, la registrazione tramite sistemi di autenticazione disponibili, l'eventuale conferma esplicita in-app (anche ai sensi del § 17) o il semplice utilizzo delle funzionalità dell'App costituiscono una forma di **accettazione elettronica vincolante** dei presenti Termini ai sensi della normativa applicabile.
 
 L'Utente riconosce che tale accettazione elettronica produce effetti giuridici equivalenti all'accettazione delle condizioni contrattuali mediante strumenti tradizionali, nei limiti previsti dalla legge.
 
@@ -94,6 +94,8 @@ Gli esiti della scansione, inclusi ma non limitati agli indicatori:
 
 sono generati mediante algoritmi automatici basati su dati disponibili da fonti interne e/o di terze parti.
 
+Ciò vale espressamente anche per i dati di prodotto **caricati dagli utenti tramite la funzione di contribuzione verso Open Food Facts di cui al § 7.6**, inclusi quelli precompilati via **OCR on-device**, che possono contenere errori di lettura ottica, refusi o omissioni. Lo Sviluppatore non verifica preventivamente né certifica la correttezza dei contributi inviati a Open Food Facts.
+
 Tali risultati non devono essere interpretati come:
 
 * certificazioni alimentari;
@@ -121,9 +123,10 @@ L'Utente riconosce e accetta che:
 
 * è esclusivamente responsabile delle proprie decisioni alimentari;
 * deve leggere integralmente l'etichetta fisica del prodotto prima del consumo;
-* deve verificare personalmente ingredienti, allergeni, avvertenze, valori nutrizionali e ogni altra informazione presente sulla confezione originale.
+* deve verificare personalmente ingredienti, allergeni, avvertenze, valori nutrizionali e ogni altra informazione presente sulla confezione originale;
+* qualora utilizzi la funzione di contribuzione di nuovi prodotti verso Open Food Facts (§ 7.6), inclusa la precompilazione tramite **OCR on-device**, deve verificare manualmente e correggere tutti i campi rispetto all'etichetta fisica prima di confermare l'invio, poiché anche tali dati possono contenere errori di lettura ottica, refusi o omissioni.
 
-L'App non sostituisce in alcun modo l'etichetta ufficiale del produttore.
+L'App e i relativi strumenti automatici (incluso l'OCR on-device) non sostituiscono in alcun modo l'etichetta ufficiale del produttore.
 
 ## 4.4 Preferenze alimentari e trattamento dei dati personali
 
@@ -149,25 +152,32 @@ Lo Sviluppatore non potrà essere ritenuto responsabile per:
 * effetti indesiderati;
 * conseguenze derivanti dal consumo di prodotti;
 * errori di classificazione;
+* errori di lettura ottica o precompilazione tramite OCR on-device;
 * dati incompleti;
-* informazioni inesatte;
+* informazioni inesatte o omesse (inclusi i contributi caricati dagli utenti verso Open Food Facts);
 * errori algoritmici;
 * interpretazioni personali dei risultati forniti dall'App.
 
-L'Utente si impegna a tenere indenne e manlevare lo Sviluppatore da pretese, contestazioni o richieste derivanti direttamente dall'uso improprio dell'App o da decisioni autonome assunte sulla base delle informazioni visualizzate, nei limiti massimi consentiti dalla normativa applicabile e fatti salvi i diritti inderogabili dell'Utente quale consumatore.
+L'Utente si impegna a tenere indenne e manlevare lo Sviluppatore da pretese, contestazioni o richieste derivanti direttamente dall'uso improprio dell'App, da decisioni autonome assunte sulla base delle informazioni visualizzate o da fotografie e dati errati, illeciti, lesivi di diritti di terzi o della privacy caricati dall'Utente tramite la funzione di contribuzione prodotti (§ 7.6), nei limiti massimi consentiti dalla normativa applicabile e fatti salvi i diritti inderogabili dell'Utente quale consumatore.
 
 ---
 
 # 5. Dati di Terze Parti (Open Food Facts)
 
-L'App utilizza dati provenienti dal database collaborativo **Open Food Facts**.
+L'App utilizza dati provenienti dal database collaborativo **Open Food Facts**, consultabile all'indirizzo **[https://world.openfoodfacts.org](https://world.openfoodfacts.org)**.
 
-Tali dati sono forniti da utenti e collaboratori della comunità internazionale e sono distribuiti secondo la licenza **Open Database License (ODbL)**.
+Tali dati e contenuti sono forniti da utenti e collaboratori della comunità internazionale e sono distribuiti secondo la triplice struttura di licenza di Open Food Facts:
+
+1. **Database nel suo complesso:** **Open Database License (ODbL) 1.0**;
+2. **Singoli contenuti e dati:** **Database Contents License (DbCL) 1.0**;
+3. **Immagini dei prodotti:** **Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)**.
+
+Anche i pacchetti di database offline SQLite scaricabili nell'App (`gluten_free`, `euro_core`, `america_core`, `global_top`) costituiscono **database derivati da Open Food Facts** e sono pertanto soggetti alla licenza **Open Database License (ODbL) 1.0**, inclusi i relativi obblighi di attribuzione e *Share-Alike*.
 
 Lo Sviluppatore:
 
 * non crea tali dati;
-* non controlla direttamente il loro inserimento;
+* non controlla direttamente il loro inserimento (inclusi i contributi inviati dagli Utenti verso Open Food Facts tramite la funzione di cui al § 7.6);
 * non garantisce la loro accuratezza;
 * non garantisce la loro completezza;
 * non garantisce il loro aggiornamento;
@@ -175,7 +185,7 @@ Lo Sviluppatore:
 
 L'Utente riconosce che eventuali inesattezze, omissioni o dati obsoleti presenti nel database di Open Food Facts non possono essere imputati allo Sviluppatore.
 
-L'Utente riconosce inoltre che **Open Food Facts opera come database collaborativo indipendente e che GlutiEnd si limita a utilizzare tali informazioni senza certificarne o modificarne necessariamente il contenuto originale.**
+L'Utente riconosce inoltre che **Open Food Facts opera come database collaborativo indipendente e che GlutiEnd si limita a utilizzare tali informazioni e a trasmettere i contributi inviati dagli Utenti senza certificarne o modificarne necessariamente il contenuto originale.**
 
 In particolare, GlutiEnd non certifica la conformità normativa dei prodotti alimentari, la sicurezza degli stessi o la correttezza delle informazioni presenti nelle etichette dei produttori.
 
@@ -188,7 +198,8 @@ I dati eventualmente memorizzati localmente per consentire il funzionamento offl
 L'App è resa disponibile:
 
 * come Web App tramite GitHub Pages;
-* come applicazione Android distribuibile mediante file **.apk**.
+* come applicazione Android distribuibile mediante file **.apk**;
+* ove resa disponibile dallo Sviluppatore, come applicazione iOS.
 
 L'installazione manuale di file APK provenienti da fonti esterne agli store ufficiali ("sideloading") costituisce una scelta volontaria dell'Utente e avviene sotto la sua esclusiva responsabilità.
 
@@ -205,8 +216,11 @@ Lo Sviluppatore non assume responsabilità per:
 
 Per il funzionamento dell'App possono essere utilizzati servizi forniti da soggetti terzi, inclusi, a titolo esemplificativo:
 
-* GitHub Pages;
-* Firebase;
+* **GitHub Pages**;
+* **GitHub Releases** (per la distribuzione e il download dei pacchetti di database offline);
+* **Firebase**;
+* **Cloudflare Workers e Cloudflare KV** (utilizzati sia come proxy tecnico su Web per le richieste a Open Food Facts e GitHub Releases — gestione CORS e `User-Agent` — sia su tutte le piattaforme, Mobile e Web, per gestire in sicurezza la contribuzione dei nuovi prodotti, la verifica del token, la pseudonimizzazione, il rate-limiting e gli eventuali blocchi anti-abuso);
+* **Open Food Facts** (`https://world.openfoodfacts.org`, come piattaforma e database di destinazione per letture e contribuzioni);
 * servizi di hosting;
 * servizi database;
 * servizi cloud;
@@ -228,7 +242,7 @@ L'Utente riconosce che tali servizi sono soggetti ai termini, alle condizioni e 
 
 ---
 
-# 7. Account Utente, Social Login e Segnalazioni della Community
+# 7. Account Utente, Social Login, Segnalazioni della Community e Contribuzioni su Open Food Facts
 
 ## 7.1 Creazione e gestione dell'account
 
@@ -262,26 +276,23 @@ L'Utente può richiedere la cancellazione del proprio account e dei dati associa
 
 Lo Sviluppatore provvederà a gestire la richiesta nei limiti tecnicamente disponibili e nel rispetto degli eventuali obblighi legali applicabili.
 
-La cancellazione dell'account può comportare la perdita definitiva delle funzionalità associate allo stesso e dei contributi eventualmente collegati all'account.
+La cancellazione dell'account può comportare la perdita definitiva delle funzionalità associate allo stesso e delle segnalazioni interne eventualmente collegate all'account. Resta fermo che, come precisato al § 7.6, i dati e le fotografie eventualmente già pubblicati su Open Food Facts non possono essere rimossi unilateralmente dallo Sviluppatore.
 
-## 7.3 Segnalazioni degli Utenti
+## 7.3 Segnalazioni degli Utenti (Firestore)
 
-Gli utenti autenticati possono contribuire al miglioramento del servizio inviando segnalazioni relative ai prodotti presenti nel database di GlutiEnd.
+Gli utenti autenticati possono contribuire al miglioramento del servizio inviando **segnalazioni interne alla community**, salvate su **Firestore**, relative ai prodotti presenti nel database di GlutiEnd.
 
-Le segnalazioni possono consistere esclusivamente in:
+Le segnalazioni interne su Firestore:
 
-* testi;
-* informazioni descrittive;
-* dati;
-* note relative ai prodotti.
+* possono consistere esclusivamente in **testi, informazioni descrittive, dati e note relative ai prodotti** (non ammettono il caricamento di fotografie o immagini; il caricamento di foto è consentito unicamente per la diversa funzione di aggiunta di nuovi prodotti verso Open Food Facts disciplinata al § 7.6);
+* includono un **sistema di voto** sulle segnalazioni;
+* sono soggette a **controlli tecnici anti-spam** (limiti di frequenza/rate-limit lato client e regole di sicurezza su Firestore).
 
-L'App non consente il caricamento di fotografie o immagini tramite tali segnalazioni, salvo eventuali modifiche future comunicate dallo Sviluppatore.
+L'Utente si impegna a inviare esclusivamente informazioni e voti:
 
-L'Utente si impegna a inviare esclusivamente informazioni:
-
-* veritiere;
+* veritieri;
 * pertinenti;
-* formulate in buona fede.
+* formulati in buona fede.
 
 È espressamente vietato:
 
@@ -289,13 +300,14 @@ L'Utente si impegna a inviare esclusivamente informazioni:
 * inserire informazioni deliberatamente errate;
 * inviare contenuti ingannevoli;
 * effettuare attività di spam;
+* **manipolare il sistema di voto** (voti multipli o coordinati, abuso del sistema di valutazione);
 * compromettere la qualità del database;
 * utilizzare linguaggio offensivo o illecito;
 * arrecare danno all'App o alla community.
 
-## 7.4 Licenza sui contenuti inviati dagli Utenti
+## 7.4 Licenza sui contenuti inviati dagli Utenti (segnalazioni interne Firestore)
 
-Con l'invio di segnalazioni tramite l'App, l'Utente concede allo Sviluppatore una licenza gratuita, non esclusiva, valida per la durata necessaria alla gestione, manutenzione e miglioramento dell'Applicazione e del database di GlutiEnd, e utilizzabile nei limiti consentiti dalla legge, sui contenuti testuali e informativi forniti.
+Con l'invio delle **sole segnalazioni interne testuali su Firestore di cui al § 7.3** (e fermo restando quanto disposto autonomamente dal § 7.6 per l'aggiunta di nuovi prodotti e fotografie verso Open Food Facts), l'Utente concede allo Sviluppatore una licenza gratuita, non esclusiva, valida per la durata necessaria alla gestione, manutenzione e miglioramento dell'Applicazione e del database di GlutiEnd, e utilizzabile nei limiti consentiti dalla legge, sui contenuti testuali e informativi forniti.
 
 Tale licenza è limitata alle finalità sopra indicate e non potrà essere utilizzata per scopi diversi.
 
@@ -318,20 +330,42 @@ La presente licenza non comporta:
 Lo Sviluppatore si riserva il diritto esclusivo di:
 
 * sospendere temporaneamente un account;
-* limitare determinate funzionalità;
+* limitare determinate funzionalità (inclusa la **sospensione o il ban selettivo dalla sola funzione di contribuzione prodotti di cui al § 7.6**);
 * eliminare un account;
-* rimuovere segnalazioni;
+* rimuovere segnalazioni o voti;
 * impedire ulteriori contributi;
 
 qualora ritenga, secondo valutazione ragionevole e discrezionale, che il comportamento dell'Utente sia:
 
 * contrario ai presenti Termini;
-* fraudolento;
+* fraudolento (inclusi spam, manipolazione dei voti o violazione dei limiti di invio);
+* idoneo a diffondere dati falsi o pericolosi sugli allergeni o violativo delle regole sulle immagini (§ 7.6);
 * dannoso per la community;
 * dannoso per il funzionamento tecnico dell'App;
 * idoneo a compromettere la qualità del database.
 
 Tale decisione potrà essere adottata anche senza preavviso nei casi in cui ciò sia necessario per proteggere sicurezza, integrità o corretto funzionamento del servizio.
+
+## 7.6 Aggiunta e contribuzione di nuovi prodotti su Open Food Facts
+
+L'App include una funzione separata dalle segnalazioni interne (§ 7.3) che consente di contribuire aggiungendo nuovi prodotti (dati e fotografie dell'etichetta) direttamente su **Open Food Facts** (`https://world.openfoodfacts.org`).
+
+* **Accesso riservato:** la funzione è riservata **esclusivamente agli utenti autenticati** (Social Login). Gli utenti anonimi sono bloccati sia lato app sia lato server/proxy tramite verifica del **Firebase ID Token**.
+* **Funzionamento dell'OCR e obbligo di verifica manuale:** sulle versioni mobili (**Android/iOS**; disabilitato su **Web**), l'App può eseguire sul dispositivo un riconoscimento ottico del testo (**OCR on-device**) per precompilare ingredienti e allergeni. L'OCR è uno strumento puramente ausiliario e soggetto a errori di lettura o interpretazione: l'Utente si impegna a **verificare manualmente e correggere** tutti i campi rispetto all'etichetta fisica **prima** di confermare l'invio.
+* **Garanzie dell'Utente sulle foto e sui dati inviati:** l'Utente dichiara e garantisce sotto la propria esclusiva responsabilità che:
+  1. le fotografie sono state scattate personalmente o dispone del pieno diritto di utilizzarle, e riproducono fedelmente l'etichetta reale del prodotto;
+  2. le fotografie **non contengono dati personali o di terzi** (es. volti, mani identificabili, scontrini, carte di pagamento, indirizzi, dati sensibili) né contenuti illeciti, diffamatori, offensivi o estranei al prodotto;
+  3. i dati testuali (ingredienti, allergeni, nome, ecc.) sono veritieri e conformi alla confezione.
+* **Licenza dei contributi verso Open Food Facts e irrevocabilità:** in deroga al § 7.4 (che resta applicabile alle sole segnalazioni testuali su Firestore), confermando l'invio l'Utente presta consenso informato e concede una **licenza gratuita, perpetua, irrevocabile, mondiale e non esclusiva** alla pubblicazione su **Open Food Facts** (`https://world.openfoodfacts.org`) secondo le rispettive licenze ufficiali:
+  * **ODbL 1.0** (*Open Database License*) per i dati nel database;
+  * **DbCL 1.0** (*Database Contents License*) per i singoli contenuti e dati di prodotto;
+  * **CC BY-SA 3.0** (*Creative Commons Attribution-ShareAlike 3.0*) per le fotografie dei prodotti.
+  
+  Una volta pubblicati su Open Food Facts, **i dati e le foto diventano pubblici, riutilizzabili da terzi (anche a fini commerciali) e non possono essere rimossi unilateralmente dallo Sviluppatore**.
+* **Modalità tecnica e anti-abuso:** l'invio avviene tramite l'account applicativo dedicato di GlutiEnd attraverso il proxy Cloudflare Workers (`glutiend-off-proxy`) con **identificativo pseudonimizzato dell'Utente** (nessun dato personale identificativo diretto — PII — viene trasmesso a Open Food Facts), ed è soggetto a:
+  * **limite giornaliero (rate limit)** di **10 invii al giorno** per account;
+  * **blocco anti-sovrascrittura (`409`)**: l'invio viene rifiutato se il prodotto su Open Food Facts possiede già un elenco ingredienti;
+  * **sospensione o ban selettivo** dalla funzione di contribuzione (a discrezione ragionevole dello Sviluppatore, ai sensi del § 7.5) in caso di abusi, spam, dati falsi o pericolosi sugli allergeni o violazione delle regole sulle immagini.
 
 ---
 
@@ -342,7 +376,7 @@ Tutti i diritti di proprietà intellettuale relativi a GlutiEnd, inclusi, a tito
 * codice sorgente;
 * codice compilato;
 * algoritmi;
-* strutture dati;
+* strutture dati proprietarie;
 * interfaccia grafica;
 * elementi visivi;
 * logiche applicative;
@@ -350,6 +384,11 @@ Tutti i diritti di proprietà intellettuale relativi a GlutiEnd, inclusi, a tito
 * denominazione dell'App;
 
 appartengono esclusivamente a **Emanuele Ciotola**, salvo eventuali componenti appartenenti a terze parti secondo le rispettive licenze.
+
+**Clausola di esclusione (*carve-out*):** i diritti proprietari *"All Rights Reserved"* riguardano esclusivamente il software GlutiEnd (codice, UI, logica applicativa, algoritmi), **con espressa esclusione**:
+
+* dei componenti open-source di terze parti, soggetti alle rispettive licenze;
+* dei dati, delle fotografie e dei pacchetti SQLite derivati da **Open Food Facts** (`gluten_free`, `euro_core`, `america_core`, `global_top`), che restano disciplinati dalle licenze **ODbL 1.0 / DbCL 1.0 / CC BY-SA 3.0**.
 
 Il fatto che il codice sorgente dell'App sia pubblicamente consultabile tramite GitHub ha esclusivamente finalità di:
 
@@ -368,9 +407,14 @@ La pubblicazione del codice non costituisce:
 
 # 9. Licenza del Codice e Limitazioni d'Uso
 
-Il codice dell'App è distribuito secondo un modello **Source-Available** con licenza proprietaria **"All Rights Reserved"**.
+Il codice proprietario dell'App è distribuito secondo un modello **Source-Available** con licenza proprietaria **"All Rights Reserved"**.
 
-La possibilità di consultare il codice sorgente non attribuisce all'Utente alcun diritto di:
+**Clausola di esclusione (*carve-out*):** il regime *"All Rights Reserved"* e tutte le limitazioni e i divieti del presente articolo riguardano **esclusivamente il software GlutiEnd** (codice, UI, logica applicativa, algoritmi), **con espressa esclusione**:
+
+* dei componenti open-source di terze parti, che restano soggetti alle rispettive licenze;
+* dei dati, delle fotografie e dei pacchetti SQLite derivati da **Open Food Facts**, che restano interamente disciplinati dalle licenze **ODbL 1.0 / DbCL 1.0 / CC BY-SA 3.0**.
+
+Con riferimento al solo software proprietario GlutiEnd, la possibilità di consultare il codice sorgente non attribuisce all'Utente alcun diritto di:
 
 * utilizzare liberamente il software;
 * modificarlo;
@@ -408,7 +452,7 @@ Le presenti limitazioni si applicano nei limiti massimi consentiti dalla normati
 
 # 10. Licenza Limitata di Utilizzo dell'Applicazione
 
-Lo Sviluppatore concede all'Utente una licenza:
+Fatto salvo il *carve-out* previsto ai §§ 8 e 9 per i componenti open-source di terze parti e per i dati e i pacchetti derivati da Open Food Facts, lo Sviluppatore concede all'Utente una licenza:
 
 * personale;
 * limitata;
@@ -466,11 +510,15 @@ Tali modifiche non attribuiscono automaticamente all'Utente diritto a compensazi
 
 GlutiEnd può offrire una modalità di utilizzo offline che consente all'Utente di utilizzare determinate funzionalità dell'Applicazione senza una connessione Internet attiva.
 
-Per consentire l'utilizzo offline, l'Applicazione può mettere a disposizione dell'Utente differenti varianti di un database locale, caratterizzate da dimensioni e quantità di dati differenti. L'Utente può scegliere e scaricare la variante più adatta alle proprie esigenze e allo spazio di archiviazione disponibile sul proprio dispositivo.
+Per consentire l'utilizzo offline, l'Applicazione mette a disposizione diversi pacchetti regionali e tematici di database locali SQLite (`gluten_free`, `euro_core`, `america_core`, `global_top`), caratterizzati da dimensioni e quantità di dati differenti. Tali pacchetti sono **database derivati da Open Food Facts** soggetti alla licenza **ODbL 1.0** (§ 5) e sono ospitati su **GitHub Releases** (e, su Web, instradati tramite **Cloudflare Workers**). L'Utente può scegliere e scaricare il pacchetto più adatto alle proprie esigenze e allo spazio di archiviazione disponibile sul proprio dispositivo.
 
-La disponibilità, il contenuto, le dimensioni, il numero delle varianti e le funzionalità supportate dai database offline possono essere modificati, aggiornati, limitati o rimossi dallo Sviluppatore in qualsiasi momento.
+Al ritorno della connessione Internet, l'App può eseguire una **sincronizzazione e verifica automatica in background** per verificare o aggiornare i prodotti scansionati offline e gestire eventuali prodotti obsoleti o rimossi ("lapidi"/tombstones), nel rispetto delle impostazioni di rete dell'Utente (**Solo Wi-Fi** su Android / protezione consumo dati mobili su Web).
 
-I dati presenti nel database locale possono inoltre risultare meno aggiornati rispetto ai dati disponibili online. L'utilizzo della modalità offline non modifica né attenua gli obblighi dell'Utente di verificare personalmente e integralmente le informazioni riportate sulla confezione originale dei prodotti prima del consumo.
+La pulizia della cache può preservare i prodotti presenti nella cronologia utente, mentre i database offline scaricati sono gestibili ed eliminabili separatamente dalle **Impostazioni**.
+
+La disponibilità, il contenuto, le dimensioni, il numero dei pacchetti e le funzionalità supportate dai database offline possono essere modificati, aggiornati, limitati o rimossi dallo Sviluppatore in qualsiasi momento.
+
+I dati presenti nel database locale (inclusi eventuali prodotti obsoleti in attesa di verifica) possono inoltre risultare non aggiornati rispetto ai dati disponibili online o alle etichette in commercio. L'utilizzo della modalità offline non modifica né attenua gli obblighi dell'Utente di verificare personalmente e integralmente le informazioni riportate sulla confezione originale dei prodotti prima del consumo.
 
 ---
 
@@ -488,15 +536,18 @@ L'Utente è tenuto a non utilizzare l'App in modo tale da compromettere:
 
 È espressamente vietato, salvo preventiva autorizzazione scritta dello Sviluppatore:
 
-* effettuare attività di scraping automatizzato dei dati, delle interfacce o delle funzionalità dell'App;
+* effettuare attività di scraping automatizzato dei dati, delle interfacce o delle funzionalità dell'App (fermo restando il riutilizzo consentito dei dataset di Open Food Facts secondo le licenze ODbL 1.0 / DbCL 1.0 / CC BY-SA 3.0);
 * utilizzare bot, crawler o strumenti automatici per accedere al servizio;
+* **aggirare o tentare di eludere il rate limit giornaliero (10 contribuzioni/giorno) o il controllo anti-sovrascrittura (`409`)** previsti al § 7.6;
+* **abusare in modo automatizzato o coordinato delle segnalazioni o del sistema di voto sulle segnalazioni** (§ 7.3);
+* **inviare chiamate non autorizzate, token falsificati o payload alterati verso il proxy Cloudflare Workers (`glutiend-off-proxy`)**;
 * inviare un numero eccessivo o irragionevole di richieste verso sistemi o API;
 * tentare di sovraccaricare server, database o infrastrutture utilizzate dall'App;
 * aggirare sistemi di sicurezza, autenticazione o limitazioni tecniche;
 * tentare di ottenere accessi non autorizzati a dati o componenti riservati;
 * interferire con il normale funzionamento dell'Applicazione;
 * introdurre codice dannoso, malware o componenti potenzialmente dannosi;
-* effettuare reverse engineering, decompilazione o attività finalizzate alla ricostruzione del funzionamento interno dell'App.
+* effettuare reverse engineering, decompilazione o attività finalizzate alla ricostruzione del funzionamento interno del software proprietario (fermo il *carve-out* di cui ai §§ 8 e 9).
 
 Qualsiasi comportamento idoneo a compromettere sicurezza, stabilità o disponibilità del servizio potrà comportare la sospensione o cessazione dell'accesso dell'Utente, oltre all'eventuale esercizio dei rimedi previsti dalla normativa applicabile.
 
@@ -529,8 +580,11 @@ Per il funzionamento dell'App possono essere utilizzati servizi forniti da sogge
 * servizi cloud;
 * database esterni;
 * servizi di hosting;
-* GitHub Pages;
-* Firebase;
+* **GitHub Pages**;
+* **GitHub Releases** (per la distribuzione e il download dei pacchetti di database offline);
+* **Firebase**;
+* **Cloudflare Workers e Cloudflare KV** (utilizzati sia come proxy tecnico su Web per le richieste a Open Food Facts e GitHub Releases — gestione CORS e `User-Agent` — sia su tutte le piattaforme, Mobile e Web, per gestire in sicurezza la contribuzione dei nuovi prodotti, la verifica del token, la pseudonimizzazione, il rate-limiting e gli eventuali blocchi anti-abuso);
+* **Open Food Facts** (`https://world.openfoodfacts.org`, come piattaforma e database di destinazione per letture e contribuzioni);
 * API e infrastrutture tecnologiche di terze parti.
 
 L'Utente riconosce che tali servizi sono gestiti autonomamente dai rispettivi fornitori e soggetti ai relativi termini contrattuali, condizioni d'uso e informative sulla privacy.
@@ -584,7 +638,7 @@ La Privacy Policy disciplina, tra gli altri aspetti:
 * gli eventuali servizi terzi coinvolti;
 * i diritti riconosciuti agli interessati ai sensi della normativa applicabile.
 
-All'interno della medesima Privacy Policy sono inoltre fornite tutte le informazioni relative all'utilizzo di cookie tecnici e tecnologie di archiviazione locale (es. *SharedPreferences* o *LocalStorage*), utilizzati dall'App esclusivamente per necessità tecniche e di funzionamento, senza alcun tracciamento a fini pubblicitari.
+All'interno della medesima Privacy Policy sono inoltre fornite tutte le informazioni relative all'utilizzo di cookie tecnici e tecnologie di archiviazione locale (es. *SharedPreferences*, *LocalStorage* o database locali SQLite), utilizzati dall'App esclusivamente per necessità tecniche e di funzionamento, senza alcun tracciamento a fini pubblicitari.
 
 I presenti Termini e Condizioni d'Uso:
 
@@ -612,7 +666,9 @@ La versione aggiornata dei Termini sarà identificata mediante indicazione della
 
 Le modifiche avranno efficacia dalla loro pubblicazione attraverso i canali ufficiali dell'App.
 
-L'utilizzo continuato dell'Applicazione successivamente alla pubblicazione delle modifiche costituisce accettazione della nuova versione dei Termini.
+In caso di modifiche sostanziali che introducano nuovi flussi di dati o funzionalità (come la presente Versione 2.0), l'App può richiedere una **nuova presa visione o accettazione esplicita in-app** prima di continuare a utilizzare il servizio o le nuove funzionalità.
+
+Negli altri casi, e nei limiti consentiti dalla normativa applicabile, l'utilizzo continuato dell'Applicazione successivamente alla pubblicazione delle modifiche costituisce accettazione della nuova versione dei Termini.
 
 Qualora l'Utente non intenda accettare le modifiche, dovrà interrompere l'utilizzo dell'App e potrà richiedere la cancellazione del proprio account secondo le modalità previste.
 

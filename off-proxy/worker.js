@@ -17,6 +17,7 @@ const FIREBASE_JWK_URL = 'https://www.googleapis.com/service_accounts/v1/jwk/sec
 const DEFAULT_FIREBASE_PROJECT_ID = 'gscanner-5a2c9';
 
 const MAX_DAILY_SUBMISSIONS = 10;
+const BAN_MAX_TTL_SECONDS = 730 * 86400; // 24 mesi max (conformità Privacy Policy § 9.4)
 const MIN_IMAGE_BYTES = 5 * 1024; // 5 KB
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB
 
@@ -203,7 +204,19 @@ async function handleContribute(request, env) {
   let currentCount = 0;
 
   if (kv) {
-    const isBanned = await kv.get(`ban:${uid}`);
+    // Le chiavi ban:<uid> vanno inserite con TTL max di 24 mesi
+    // (es. `npx wrangler kv key put --binding=CONTRIBUTE_KV "ban:<uid>" "1" --expiration-ttl 63072000`).
+    const banRaw = await kv.get(`ban:${uid}`);
+    let isBanned = Boolean(banRaw);
+    if (banRaw && banRaw.startsWith('{')) {
+      try {
+        const parsedBan = JSON.parse(banRaw);
+        if (typeof parsedBan.expiresAt === 'number' && Date.now() > parsedBan.expiresAt) {
+          isBanned = false;
+          await kv.delete(`ban:${uid}`);
+        }
+      } catch (_) {}
+    }
     if (isBanned) {
       return jsonResponse(
         { error: 'forbidden', message: 'Account suspended from contributing' },

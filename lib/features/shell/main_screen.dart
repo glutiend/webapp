@@ -15,6 +15,7 @@ import 'package:glutiend/services/db_service.dart';
 import 'package:glutiend/services/database/background_sync_manager.dart';
 import 'package:glutiend/core/core.dart';
 
+import 'package:glutiend/features/auth/auth_screen.dart';
 import 'package:glutiend/features/scanner/camera_module.dart';
 import 'package:glutiend/features/history/history_list.dart';
 import 'package:glutiend/features/reports/reports_list.dart';
@@ -240,8 +241,23 @@ class _MainScreenState extends State<MainScreen> with WidgetsBindingObserver {
 
       await _loadAllLocalData();
       _syncEverythingWithFirestore();
+      unawaited(_ensureLegalConsentAccepted());
     } catch (e) {
       debugPrint("Inizializzazione fallita: $e");
+    }
+  }
+
+  Future<void> _ensureLegalConsentAccepted() async {
+    if (await DbService.hasAcceptedTerms()) return;
+    if (!mounted) return;
+    final lang = userSettings.preferredLanguage;
+    final accepted = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => LegalConsentDialog(lang: lang),
+    );
+    if (accepted == true) {
+      await DbService.saveTermsAccepted();
     }
   }
 
