@@ -145,6 +145,35 @@ class _LegalMarkdownViewerState extends State<LegalMarkdownViewer> {
     return body;
   }
 
+  static final RegExp _numberedListRegex = RegExp(r'^(\d+)\.\s+(.*)$');
+  static final RegExp _inlinePattern = RegExp(
+    r'(\*\*\[([^\]]+)\]\(([^)]+)\)\*\*|\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|\*([^*\n]+)\*|`([^`\n]+)`)',
+  );
+
+  int _leadingIndentLevel(String rawLine) {
+    int spaces = 0;
+    for (int j = 0; j < rawLine.length; j++) {
+      final code = rawLine.codeUnitAt(j);
+      if (code == 32) {
+        spaces++;
+      } else if (code == 9) {
+        spaces += 2;
+      } else {
+        break;
+      }
+    }
+    return (spaces ~/ 2).clamp(0, 3);
+  }
+
+  bool _isBlockStart(String trimmedLine) {
+    return trimmedLine.startsWith('#') ||
+        trimmedLine == '---' ||
+        trimmedLine == '***' ||
+        trimmedLine.startsWith('* ') ||
+        trimmedLine.startsWith('- ') ||
+        _numberedListRegex.hasMatch(trimmedLine);
+  }
+
   List<Widget> _parseMarkdown(String markdown, BuildContext context) {
     final lines = markdown.split(RegExp(r'\r?\n'));
     final widgets = <Widget>[];
@@ -152,11 +181,15 @@ class _LegalMarkdownViewerState extends State<LegalMarkdownViewer> {
 
     int i = 0;
     while (i < lines.length) {
-      final line = lines[i].trim();
+      final rawLine = lines[i];
+      final line = rawLine.trim();
       if (line.isEmpty) {
         i++;
         continue;
       }
+
+      final int indentLevel = _leadingIndentLevel(rawLine);
+      final double leftPadding = 8.0 + (indentLevel * 16.0);
 
       if (line.startsWith('# ')) {
         widgets.add(Padding(
@@ -211,13 +244,14 @@ class _LegalMarkdownViewerState extends State<LegalMarkdownViewer> {
         i++;
       } else if (line.startsWith('* ') || line.startsWith('- ')) {
         final bulletText = line.substring(2).trim();
+        final String bulletSymbol = indentLevel > 0 ? '◦ ' : '• ';
         widgets.add(Padding(
-          padding: const EdgeInsets.only(bottom: 6, left: 8),
+          padding: EdgeInsets.only(bottom: 6, left: leftPadding),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "• ",
+                bulletSymbol,
                 style: TextStyle(
                   fontSize: 14,
                   color: colorScheme.primary,
@@ -232,18 +266,39 @@ class _LegalMarkdownViewerState extends State<LegalMarkdownViewer> {
           ),
         ));
         i++;
+      } else if (_numberedListRegex.hasMatch(line)) {
+        final match = _numberedListRegex.firstMatch(line)!;
+        final numberLabel = '${match.group(1)}. ';
+        final itemText = match.group(2)!.trim();
+        widgets.add(Padding(
+          padding: EdgeInsets.only(bottom: 6, left: leftPadding),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                numberLabel,
+                style: TextStyle(
+                  fontSize: 14,
+                  color: colorScheme.primary,
+                  fontWeight: FontWeight.bold,
+                  height: 1.55,
+                ),
+              ),
+              Expanded(
+                child: _buildRichText(itemText, colorScheme),
+              ),
+            ],
+          ),
+        ));
+        i++;
       } else {
         // Raccoglie righe consecutive dello stesso paragrafo
         final paragraphLines = <String>[line];
+        final double paragraphLeftPadding = indentLevel > 0 ? leftPadding : 0.0;
         i++;
         while (i < lines.length) {
           final nextLine = lines[i].trim();
-          if (nextLine.isEmpty ||
-              nextLine.startsWith('#') ||
-              nextLine == '---' ||
-              nextLine == '***' ||
-              nextLine.startsWith('* ') ||
-              nextLine.startsWith('- ')) {
+          if (nextLine.isEmpty || _isBlockStart(nextLine)) {
             break;
           }
           paragraphLines.add(nextLine);
@@ -252,7 +307,7 @@ class _LegalMarkdownViewerState extends State<LegalMarkdownViewer> {
 
         final fullText = paragraphLines.join('\n');
         widgets.add(Padding(
-          padding: const EdgeInsets.only(bottom: 12),
+          padding: EdgeInsets.only(bottom: 12, left: paragraphLeftPadding),
           child: _buildRichText(fullText, colorScheme),
         ));
       }
@@ -262,7 +317,7 @@ class _LegalMarkdownViewerState extends State<LegalMarkdownViewer> {
   }
 
   Widget _buildRichText(String text, ColorScheme colorScheme) {
-    if (!text.contains('**') && !text.contains('](')) {
+    if (!text.contains('*') && !text.contains('](') && !text.contains('`')) {
       return Text(
         text,
         style: TextStyle(
@@ -274,41 +329,53 @@ class _LegalMarkdownViewerState extends State<LegalMarkdownViewer> {
     }
 
     final spans = <InlineSpan>[];
-    final pattern = RegExp(r'(\*\*([^*]+)\*\*|\[([^\]]+)\]\(([^)]+)\))');
     int lastMatchEnd = 0;
 
-    for (final match in pattern.allMatches(text)) {
+    for (final match in _inlinePattern.allMatches(text)) {
       if (match.start > lastMatchEnd) {
         spans.add(TextSpan(
           text: text.substring(lastMatchEnd, match.start),
         ));
       }
 
-      if (match.group(2) != null) {
+      if (match.group(2) != null && match.group(3) != null) {
+        // **[label](url)** -> link cliccabile in grassetto con colore primario
+        final linkLabel = match.group(2)!;
+        final linkUrl = match.group(3)!;
+        spans.add(_buildLinkSpan(linkLabel, linkUrl, colorScheme, bold: true));
+      } else if (match.group(4) != null && match.group(5) != null) {
+        // [label](url) -> link cliccabile con colore primario
+        final linkLabel = match.group(4)!;
+        final linkUrl = match.group(5)!;
+        spans.add(_buildLinkSpan(linkLabel, linkUrl, colorScheme, bold: false));
+      } else if (match.group(6) != null) {
+        // **bold** (supportando eventuale `code` o *italic* interno)
+        spans.addAll(
+          _parseInnerSpans(
+            match.group(6)!,
+            TextStyle(
+              fontWeight: FontWeight.bold,
+              color: colorScheme.onSurface,
+            ),
+            colorScheme,
+          ),
+        );
+      } else if (match.group(7) != null) {
+        // *italic*
         spans.add(TextSpan(
-          text: match.group(2),
+          text: match.group(7),
+          style: const TextStyle(fontStyle: FontStyle.italic),
+        ));
+      } else if (match.group(8) != null) {
+        // `inline code`
+        spans.add(TextSpan(
+          text: match.group(8),
           style: TextStyle(
-            fontWeight: FontWeight.bold,
+            fontFamily: 'monospace',
+            fontSize: 13,
+            fontWeight: FontWeight.w600,
             color: colorScheme.onSurface,
           ),
-        ));
-      } else if (match.group(3) != null && match.group(4) != null) {
-        final linkLabel = match.group(3)!;
-        final linkUrl = match.group(4)!;
-        spans.add(TextSpan(
-          text: linkLabel,
-          style: TextStyle(
-            color: colorScheme.primary,
-            fontWeight: FontWeight.bold,
-            decoration: TextDecoration.underline,
-          ),
-          recognizer: TapGestureRecognizer()
-            ..onTap = () async {
-              final uri = Uri.tryParse(linkUrl);
-              if (uri != null && await canLaunchUrl(uri)) {
-                await launchUrl(uri, mode: LaunchMode.externalApplication);
-              }
-            },
         ));
       }
 
@@ -328,6 +395,71 @@ class _LegalMarkdownViewerState extends State<LegalMarkdownViewer> {
         ),
         children: spans,
       ),
+    );
+  }
+
+  List<InlineSpan> _parseInnerSpans(
+    String text,
+    TextStyle baseStyle,
+    ColorScheme colorScheme,
+  ) {
+    final innerCodeOrItalic = RegExp(r'(`([^`\n]+)`|\*([^*\n]+)\*)');
+    if (!innerCodeOrItalic.hasMatch(text)) {
+      return [TextSpan(text: text, style: baseStyle)];
+    }
+
+    final result = <InlineSpan>[];
+    int lastEnd = 0;
+    for (final m in innerCodeOrItalic.allMatches(text)) {
+      if (m.start > lastEnd) {
+        result.add(
+          TextSpan(text: text.substring(lastEnd, m.start), style: baseStyle),
+        );
+      }
+      if (m.group(2) != null) {
+        result.add(
+          TextSpan(
+            text: m.group(2),
+            style: baseStyle.copyWith(fontFamily: 'monospace', fontSize: 13),
+          ),
+        );
+      } else if (m.group(3) != null) {
+        result.add(
+          TextSpan(
+            text: m.group(3),
+            style: baseStyle.copyWith(fontStyle: FontStyle.italic),
+          ),
+        );
+      }
+      lastEnd = m.end;
+    }
+    if (lastEnd < text.length) {
+      result.add(TextSpan(text: text.substring(lastEnd), style: baseStyle));
+    }
+    return result;
+  }
+
+  TextSpan _buildLinkSpan(
+    String linkLabel,
+    String linkUrl,
+    ColorScheme colorScheme, {
+    required bool bold,
+  }) {
+    return TextSpan(
+      text: linkLabel,
+      style: TextStyle(
+        color: colorScheme.primary,
+        fontWeight: bold ? FontWeight.bold : FontWeight.w600,
+        decoration: TextDecoration.underline,
+        decorationColor: colorScheme.primary,
+      ),
+      recognizer: TapGestureRecognizer()
+        ..onTap = () async {
+          final uri = Uri.tryParse(linkUrl);
+          if (uri != null && await canLaunchUrl(uri)) {
+            await launchUrl(uri, mode: LaunchMode.externalApplication);
+          }
+        },
     );
   }
 }
