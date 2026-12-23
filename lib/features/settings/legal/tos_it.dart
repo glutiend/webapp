@@ -280,7 +280,7 @@ La cancellazione dell'account può comportare la perdita definitiva delle funzio
 
 ## 7.3 Segnalazioni degli Utenti (Firestore)
 
-Gli utenti autenticati possono contribuire al miglioramento del servizio inviando **segnalazioni interne alla community**, salvate su **Firestore**, relative ai prodotti presenti nel database di GlutiEnd.
+Gli utenti (anche in modalità anonima, nei limiti consentiti dall'App; resta invece riservata ai soli utenti autenticati la contribuzione verso Open Food Facts di cui al § 7.6) possono contribuire al miglioramento del servizio inviando **segnalazioni interne alla community**, salvate su **Firestore**, relative ai prodotti presenti nel database di GlutiEnd.
 
 Le segnalazioni interne su Firestore:
 
@@ -622,6 +622,7 @@ In particolare, nulla nei presenti Termini limita o esclude:
 
 * i diritti inderogabili riconosciuti ai consumatori dalla normativa italiana ed europea;
 * la responsabilità derivante da condotte dolose o gravemente colpose nei casi previsti dalla legge;
+* nonché la responsabilità per morte o danni alla persona derivanti da fatto o omissione nei casi in cui la legge non ne consenta l'esclusione o la limitazione;
 * qualsiasi altra responsabilità che non possa essere legalmente esclusa.
 
 ---

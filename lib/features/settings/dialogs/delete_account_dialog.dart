@@ -97,7 +97,7 @@ Future<void> showDeleteAccountFlow({
   final lastSignIn = user.metadata.lastSignInTime;
   final bool needsReauth =
       lastSignIn == null ||
-      DateTime.now().difference(lastSignIn) > const Duration(minutes: 5);
+      DateTime.now().difference(lastSignIn) > const Duration(minutes: 4);
 
   if (needsReauth) {
     // CASO 2: Sessione vecchia — serve riautenticazione
@@ -170,13 +170,13 @@ Future<void> showDeleteAccountFlow({
                           try {
                             final String uid = user.uid;
 
-                            // Ri-verifica freschezza sessione
+                            // Ri-verifica freschezza sessione al momento esatto del click (margine 4 min)
                             final lastSignInNow =
                                 auth.currentUser?.metadata.lastSignInTime;
                             final bool sessionStillFresh =
                                 lastSignInNow != null &&
                                 DateTime.now().difference(lastSignInNow) <=
-                                    const Duration(minutes: 5);
+                                    const Duration(minutes: 4);
                             if (!sessionStillFresh) {
                               if (dialogCtx.mounted) Navigator.pop(dialogCtx);
                               if (context.mounted) {
@@ -185,16 +185,18 @@ Future<void> showDeleteAccountFlow({
                               return;
                             }
 
-                            // STEP 1: Elimina account Auth
-                            await user.delete();
-
-                            // STEP 2: Elimina dati DB e cache
+                            // STEP 1: Elimina dati su Firestore finché il token Auth è valido
                             await Future.wait([
                               DbService.deleteUserSettings(uid),
                               DbService.deleteUserHistory(uid),
                               DbService.anonymizeUserReports(uid),
-                              DbService.wipeCurrentUserLocalData(explicitUserId: uid),
                             ]);
+
+                            // STEP 2: Elimina account Auth e pulisci la cache locale
+                            await user.delete();
+                            await DbService.wipeCurrentUserLocalData(
+                              explicitUserId: uid,
+                            );
 
                             if (dialogCtx.mounted) {
                               Navigator.of(

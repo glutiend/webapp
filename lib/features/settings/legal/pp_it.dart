@@ -75,7 +75,7 @@ Tra questi rientrano:
 
 Tali dati personali **non vengono trasmessi ai server del Titolare**.
 
-Gli utenti anonimi **non possono** inviare nuovi prodotti né caricare fotografie su Open Food Facts tramite l'applicazione; possono esclusivamente consultare i prodotti, utilizzare le funzioni locali/offline e consultare o inviare segnalazioni testuali interne alla community (soggette a misure tecniche di protezione anti-spam).
+Gli utenti anonimi **non possono** inviare nuovi prodotti né caricare fotografie su Open Food Facts tramite l'applicazione; possono esclusivamente consultare i prodotti, utilizzare le funzioni locali/offline e consultare, inviare o votare segnalazioni testuali interne alla community (associate al solo `uid` tecnico di sessione anonima su Cloud Firestore e soggette a misure tecniche di protezione anti-spam).
 
 Le segnalazioni pubblicate nella community possono contenere esclusivamente:
 
@@ -413,7 +413,7 @@ I dati alimentari, le fotografie e l'identificativo pseudonimizzato (`app_uuid`)
 
 ## 9.6 Log tecnici di rete ed erogazione
 
-I metadati tecnici di connessione e i log infrastrutturali trattati incidentalmente dai fornitori di rete e hosting (**Cloudflare, Inc.** e **GitHub, Inc.**) per garantire sicurezza, disponibilità ed erogazione dei servizi vengono conservati per i periodi tecnici stabiliti dai rispettivi fornitori in conformità ai termini contrattuali e ai DPA vigenti (ad es., per Cloudflare, i log infrastrutturali di sicurezza della rete di elaborazione sono conservati secondo gli standard di sicurezza descritti nel relativo DPA, per un periodo fino a 12 mesi per i log di accesso all'infrastruttura).
+I metadati tecnici di connessione e i log infrastrutturali trattati incidentalmente dai fornitori di rete e hosting (**Cloudflare, Inc.** e **GitHub, Inc. / GitHub B.V.**) per garantire sicurezza, disponibilità ed erogazione dei servizi vengono conservati per i tempi tecnici limitati previsti dai rispettivi DPA e policy di sicurezza.
 
 ---
 
@@ -579,11 +579,11 @@ Per l'instradamento sicuro delle richieste Web (verso Open Food Facts e GitHub R
 
 ---
 
-## 14.5 GitHub, Inc. (Hosting Web App e Download Database Offline – GitHub Pages e GitHub Releases)
+## 14.5 GitHub, Inc. e GitHub B.V. (Hosting Web App e Download Database Offline – GitHub Pages e GitHub Releases)
 
-Per l'erogazione della versione Web di GlutiEnd (**GitHub Pages**) e per la distribuzione dei file SQLite dei cataloghi offline (**GitHub Releases**), il Titolare utilizza l'infrastruttura fornita da **GitHub, Inc.** (88 Colin P. Kelly Jr. St., San Francisco, CA, Stati Uniti).
+Per l'erogazione della versione Web di GlutiEnd (**GitHub Pages**) e per la distribuzione dei file SQLite dei cataloghi offline (**GitHub Releases**), il Titolare utilizza l'infrastruttura fornita da **GitHub, Inc.** (88 Colin P. Kelly Jr. St., San Francisco, CA, Stati Uniti) e, per gli utenti situati nello Spazio Economico Europeo (SEE), da **GitHub B.V.** (Prins Bernhardplein 200, 1097JB Amsterdam, Paesi Bassi).
 
-* **Ruolo privacy:** GitHub, Inc. tratta i dati tecnici connessi all'erogazione statica della pagina e dei pacchetti scaricati e alla sicurezza della propria piattaforma secondo quanto indicato nella *GitHub General Privacy Statement* (operando quale Titolare autonomo per i log infrastrutturali e di sicurezza della propria piattaforma).
+* **Ruolo privacy:** GitHub tratta i dati tecnici connessi all'erogazione statica della pagina e dei pacchetti scaricati e alla sicurezza della propria piattaforma secondo quanto indicato nella *GitHub General Privacy Statement* (operando quale Titolare autonomo per i log infrastrutturali e di sicurezza della propria piattaforma).
 * **Dati trattati:** esclusivamente metadati tecnici di connessione (es. indirizzo IP, *user-agent* e log tecnici di download) necessari al recapito dei file statici richiesti dal browser o dall'applicazione (su Web filtrati attraverso il proxy Cloudflare Workers). Nessun dato sanitario o account GlutiEnd viene trasmesso a GitHub.
 * **Trasferimenti extra-SEE:** garantiti ai sensi degli artt. 44 ss. GDPR tramite la certificazione di GitHub al **Data Privacy Framework UE-USA (DPF)** e/o le **Clausole Contrattuali Tipo (SCC)** previste dai termini ufficiali di GitHub.
 

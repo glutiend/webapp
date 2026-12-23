@@ -2,857 +2,713 @@
 // PROJECT: GlutiEnd — See LICENSE file in root for terms.
 
 const String tosDe = r'''
-# ALLGEMEINE NUTZUNGSBEDINGUNGEN (AGB / ToS)
+## Allgemeine Nutzungsbedingungen (AGB / ToS) von GlutiEnd
 
-## GlutiEnd
-
-**Version:** 1.0
-
-**Datum des Inkrafttretens:** 9. Oktober 2026
-
-**Letzte Aktualisierung:** 9. Oktober 2026
+**Version:** 2.0
+**Datum des Inkrafttretens:** 23. Dezember 2026
+**Letzte Aktualisierung:** 23. Dezember 2026
 
 ---
 
-Dieses Dokument regelt den Zugang zu und die Nutzung der Anwendung **GlutiEnd** (im Folgenden die "App").
+Dieses Dokument regelt den Zugang zu und die Nutzung der Anwendung **GlutiEnd** (nachfolgend die „App“).
 
-Vor der Nutzung der App ist der Nutzer verpflichtet, diese **Nutzungsbedingungen** (im Folgenden die "Bedingungen") sorgfältig zu lesen.
+Vor der Nutzung der App ist der Nutzer verpflichtet, diese **Allgemeinen Nutzungsbedingungen** (nachfolgend die „Bedingungen“) sorgfältig zu lesen.
 
-Der Zugriff, die Registrierung, die Installation oder jede Form der Nutzung der App stellt eine elektronische Zustimmung zu diesen Bedingungen dar und begründet einen rechtsverbindlichen Vertrag zwischen dem Nutzer und dem Entwickler im größtmöglichen, gesetzlich zulässigen Umfang.
+Der Zugriff, die Registrierung, die Installation oder jegliche Nutzung der App stellen eine elektronische Annahme dieser Bedingungen dar und begründen eine verbindliche Vereinbarung zwischen dem Nutzer und dem Entwickler im gesetzlich zulässigen Umfang.
 
-Falls der Nutzer nicht beabsichtigt, diesen Bedingungen vollständig zuzustimmen, muss er die Nutzung der App strikt unterlassen.
+Sofern der Nutzer nicht beabsichtigt, diese Bedingungen vollständig anzunehmen, hat er von der Nutzung der App abzusehen.
 
 ---
 
-## 1. Identität des Entwicklers und Art des Projekts
+# 1. Identität des Entwicklers und Art des Projekts
 
 Die App **GlutiEnd** wird entwickelt und betrieben von:
 
 **Emanuele Ciotola**
 
 Kontakt für Support, Anfragen oder Mitteilungen:
-
-**[supporto-glutiend@googlegroups.com](mailto:supporto-glutiend@googlegroups.com)**
+**supporto-glutiend@googlegroups.com**
 
 GlutiEnd ist ein Softwareprojekt, das:
 
 * **kostenlos**;
-
-* **amateurhaft (als reines Freizeitprojekt)**;
-
+* **nicht-professionell / ehrenamtlich**;
 * **nicht-kommerziell** ist;
+* im Rahmen eines persönlichen Projekts von einem Informatikstudenten entwickelt wird.
 
-* und im Rahmen eines persönlichen Projekts von einem Informatikstudenten entwickelt wurde.
+Die App dient informativen, technischen und experimentellen Zwecken und stellt keine berufliche, gewerbliche, medizinische, gesundheitliche oder ernährungsbezogene Dienstleistung dar.
 
-Die App dient rein informativen, technischen und experimentellen Zwecken und stellt keine professionelle, kommerzielle, medizinische, gesundheitliche oder ernährungsspezifische Dienstleistung dar.
-
-Der Entwickler handelt nicht als Lebensmittelhersteller, Zertifizierungsstelle, Ernährungsberater, Arzt oder medizinisches Fachpersonal.
+Der Entwickler handelt nicht als Lebensmittelhersteller, Zertifizierungsstelle, Ernährungsberater, Arzt oder Angehöriger eines Gesundheitsberufs.
 
 ---
 
-## 2. Altersanforderungen
+# 2. Altersanforderungen
 
-Die Nutzung der App ist ausschließlich Nutzern gestattet, die das **14. (vierzehnte) Lebensjahr** vollendet haben.
+Die Nutzung der App ist ausschließlich Nutzern gestattet, die mindestens das **14. (vierzehnte) Lebensjahr** vollendet haben.
 
-Mit der Nutzung der App erklärt und garantiert der Nutzer, dass er diese Altersvoraussetzung erfüllt.
+Mit der Nutzung der App erklärt und gewährleistet der Nutzer, diese Altersanforderung zu erfüllen.
 
 Der Entwickler übernimmt keine Haftung für die Nutzung der App durch Personen, die diese Voraussetzung nicht erfüllen.
 
-Sollte der Entwickler Kenntnis davon erlangen, dass Daten von Minderjährigen unter 14 Jahren verarbeitet wurden, werden diese Daten, soweit technisch möglich und unter Einhaltung geltender rechtlicher Verpflichtungen, unverzüglich gelöscht.
+Erlangt der Entwickler Kenntnis davon, dass Daten einer Person unter 14 Jahren vorliegen, wird er diese im technisch möglichen Umfang und unter Beachtung etwaiger gesetzlicher Verpflichtungen löschen.
 
 ---
 
-## 3. Annahme der Bedingungen und elektronische Zustimmung
+# 3. Annahme der Bedingungen und elektronische Zustimmung
 
-Jede Nutzung der App, in jeglicher Form, einschließlich:
+Die Nutzung der App in jeglicher Form, einschließlich:
 
-* der Web App;
-
-* der Android-Anwendung, die über eine **.apk**-Datei bereitgestellt wird;
-
-* etwaiger zukünftiger Versionen, die vom Entwickler zur Verfügung gestellt werden;
+* der Web-App;
+* der über eine **.apk**-Datei bereitgestellten Android-Anwendung;
+* etwaiger künftig vom Entwickler bereitgestellter Versionen;
 
 stellt die vollständige Annahme dieser Bedingungen dar.
 
-Der Zugriff, die Registrierung über verfügbare Authentifizierungssysteme oder die bloße Nutzung der App-Funktionen stellen eine Form der **rechtsverbindlichen elektronischen Zustimmung** zu diesen Bedingungen gemäß geltendem Recht dar.
+Der Zugriff, die Registrierung über verfügbare Authentifizierungssysteme, eine etwaige ausdrückliche In-App-Bestätigung (auch gemäß § 17) oder die bloße Nutzung der Funktionen der App stellen eine Form der **verbindlichen elektronischen Annahme** dieser Bedingungen nach geltendem Recht dar.
 
-Der Nutzer erkennt an, dass diese elektronische Zustimmung im gesetzlich zulässigen Rahmen dieselbe rechtliche Wirkung entfaltet wie die Akzeptanz von Vertragsbedingungen auf herkömmlichem Wege.
+Der Nutzer erkennt an, dass eine solche elektronische Annahme im gesetzlichen Rahmen die gleichen Rechtswirkungen entfaltet wie die Annahme vertraglicher Bedingungen auf herkömmlichem Wege.
 
-Die Nichteinhaltung auch nur einer einzigen Bestimmung dieser Bedingungen kann zur Aussetzung, Einschränkung oder Beendigung des Zugangs zu den Diensten der App führen.
+Der Verstoß gegen auch nur eine Bestimmung dieser Bedingungen kann zur Aussetzung, Einschränkung oder Beendigung des Zugangs zu den Diensten der App führen.
 
 ---
 
-## 4. Art des Dienstes, Informationszwecke und medizinischer Haftungsausschluss
+# 4. Art des Dienstes, Informationszweck und medizinischer Haftungsausschluss
 
-### 4.1 Keine medizinischen Zwecke
+## 4.1 Keine medizinischen Zwecke
 
-**GlutiEnd ist kein Medizinprodukt, stellt kein Diagnosewerkzeug dar und bietet keine medizinische, ernährungsspezifische oder gesundheitliche Beratung.**
+**GlutiEnd ist kein Medizinprodukt, stellt kein Diagnoseinstrument dar und erteilt keine medizinische, ernährungsbezogene oder gesundheitliche Beratung.**
 
-Die App stellt keine Diagnosen, zertifiziert nicht die Lebensmittelsicherheit und ersetzt in keiner Weise den Rat von Ärzten, Ernährungsberatern oder anderen qualifizierten Fachkräften.
+Die App stellt keine Diagnosen, zertifiziert nicht die Lebensmittelsicherheit und ersetzt nicht den Rat von Ärzten, Ernährungsberatern oder anderen qualifizierten Fachkräften.
 
 Die von der App angezeigten Informationen haben ausschließlich:
 
 * informativen;
-
 * orientierenden;
-
 * experimentellen Charakter.
 
 Die Scan-Ergebnisse, einschließlich, aber nicht beschränkt auf die Indikatoren:
 
-* **Grüne Ampel (Sicher)**;
+* **Grüne Ampel**;
+* **Gelbe Ampel**;
+* **Rote Ampel**;
 
-* **Gelbe Ampel (Unsicher)**;
+werden durch automatische Algorithmen auf Grundlage von Daten aus internen und/oder Drittquellen erzeugt.
 
-* **Rote Ampel (Verboten)**;
+Dies gilt ausdrücklich auch für Produktdaten, **die von Nutzern über die Open-Food-Facts-Beitragsfunktion gemäß § 7.6 hochgeladen wurden**, einschließlich solcher, die per **On-Device-OCR** vorausgefüllt wurden und optische Lesefehler, Tippfehler oder Auslassungen enthalten können. Der Entwickler prüft Beiträge an Open Food Facts nicht vorab und zertifiziert nicht deren Richtigkeit.
 
-werden durch automatische Algorithmen auf Basis von Daten aus internen und/oder Drittquellen generiert.
-
-Diese Ergebnisse dürfen nicht interpretiert werden als:
+Solche Ergebnisse dürfen nicht ausgelegt werden als:
 
 * Lebensmittelzertifizierungen;
-
 * medizinische Bewertungen;
-
 * absolute Sicherheitsgarantien;
+* personalisierte professionelle Empfehlungen.
 
-* personalisierte professionelle Anweisungen.
+## 4.2 Kein berufliches Vertrags- oder Beratungsverhältnis
 
----
-
-### 4.2 Kein professionelles Vertragsverhältnis
-
-Durch die Nutzung der App entsteht keinerlei:
+Die Nutzung der App begründet keinerlei:
 
 * medizinisches;
-
 * gesundheitliches;
-
-* ernährungsspezifisches;
-
+* ernährungsbezogenes;
 * beratendes;
+* berufliches
 
-* professionelles Verhältnis;
+Verhältnis zwischen dem Nutzer und dem Entwickler.
 
-zwischen dem Nutzer und dem Entwickler.
+Von der App bereitgestellte Informationen stellen keine professionelle Beratung dar und dürfen nicht als alleinige Grundlage für gesundheits- oder ernährungsbezogene Entscheidungen herangezogen werden.
 
-Die von der App bereitgestellten Informationen stellen keine professionelle Beratung dar und dürfen nicht als alleinige Grundlage für Entscheidungen bezüglich Gesundheit oder Ernährung verwendet werden.
+## 4.3 Prüfpflicht des Nutzers
 
----
+Der Nutzer erkennt an und stimmt zu, dass:
 
-### 4.3 Überprüfungspflicht des Nutzers
+* er allein für seine Ernährungsentscheidungen verantwortlich ist;
+* er vor dem Verzehr das physische Produktetikett vollständig lesen muss;
+* er Zutaten, Allergene, Warnhinweise, Nährwerte und alle sonstigen Angaben auf der Originalverpackung persönlich überprüfen muss;
+* er bei Nutzung der Funktion zur Einreichung neuer Produkte bei Open Food Facts (§ 7.6), einschließlich der Vorausfüllung per **On-Device-OCR**, vor Bestätigung der Übermittlung alle Felder manuell mit dem physischen Etikett abgleichen und korrigieren muss, da auch diese Daten optische Lesefehler, Tippfehler oder Auslassungen enthalten können.
 
-Der Nutzer erkennt an und stimmt zu, dass er:
+Die App und ihre automatischen Werkzeuge (einschließlich On-Device-OCR) ersetzen in keiner Weise das offizielle Herstelleretikett.
 
-* allein verantwortlich für seine eigenen Ernährungsentscheidungen ist;
+## 4.4 Ernährungspräferenzen und Verarbeitung personenbezogener Daten
 
-* die physische Produktetikette vor dem Verzehr vollständig lesen muss;
+Der Nutzer erkennt an, dass bestimmte Einstellungen der Anwendung zu persönlichen Ernährungsbedürfnissen Informationen betreffen können, die potenziell besonderen Kategorien personenbezogener Daten im Sinne von Art. 9 DSGVO zuzuordnen sind.
 
-* Zutaten, Allergene, Warnhinweise, Nährwerte und jede andere auf der Originalverpackung vorhandene Information persönlich überprüfen muss.
+Die Aktivierung und Nutzung der Funktionen im Zusammenhang mit solchen Präferenzen erfolgt ausschließlich gemäß der Datenschutzerklärung der Anwendung.
 
-Die App ersetzt in keinem Fall das offizielle Etikett des Herstellers.
+Mit der Nutzung dieser Funktionen erklärt der Nutzer, die entsprechende Datenschutzinformation gelesen und, soweit erforderlich, die gesetzlich vorgesehene Einwilligung erteilt zu haben.
 
----
+Der Nutzer kann diese Präferenzen jederzeit über die in der Anwendung verfügbaren Optionen ändern oder deaktivieren, unbeschadet der Rechtmäßigkeit der bis zum Widerruf erfolgten Verarbeitung.
 
-### 4.4 Ernährungspräferenzen und Verarbeitung personenbezogener Daten
+## 4.5 Haftungs- und Freistellungsklausel
 
-Der Nutzer erkennt an, dass bestimmte Einstellungen der Anwendung bezüglich persönlicher Ernährungsbedürfnisse Informationen betreffen können, die potenziell als besondere Kategorien personenbezogener Daten im Sinne von Art. 9 DSGVO eingestuft werden.
+Im gesetzlich maximal zulässigen Umfang und unbeschadet der zwingenden Verbraucherrechte des Nutzers erkennt der Nutzer an, dass:
 
-Die Aktivierung und Nutzung der entsprechenden Funktionen erfolgt ausschließlich gemäß den Bestimmungen in der Datenschutzerklärung der Anwendung.
-
-Durch die Nutzung dieser Funktionen erklärt der Nutzer, die entsprechende Datenschutzerklärung gelesen zu haben und, sofern erforderlich, die nach geltendem Recht erforderliche Einwilligung erteilt zu haben.
-
-Der Nutzer kann diese Präferenzen jederzeit über die in der Anwendung verfügbaren Einstellungen ändern oder deaktivieren, ohne dass die Rechtmäßigkeit der aufgrund der Einwilligung bis zum Widerruf erfolgten Verarbeitung berührt wird.
-
----
-
-### 4.5 Haftungsfreistellung und -ausschluss
-
-Im größtmöglichen gesetzlich zulässigen Umfang und unbeschadet der zwingenden gesetzlichen Verbraucherrechte des Nutzers erkennt dieser an, dass:
-
-* der Verzehr jeglicher Lebensmittel eine persönliche Entscheidung darstellt;
-
-* die endgültige Entscheidung über den Kauf und Verzehr eines Produkts ausschließlich beim Nutzer liegt.
+* der Verzehr jedes Lebensmittels eine persönliche Entscheidung ist;
+* die endgültige Entscheidung über Kauf und Verzehr eines Produkts allein beim Nutzer liegt.
 
 Der Entwickler haftet nicht für:
 
 * allergische Reaktionen;
-
-* Intoleranzen;
-
-* unerwünschte Nebenwirkungen;
-
-* Folgen, die sich aus dem Verzehr von Produkten ergeben;
-
+* Unverträglichkeiten;
+* unerwünschte Wirkungen;
+* Folgen aus dem Verzehr von Produkten;
 * Klassifizierungsfehler;
-
+* optische Lesefehler oder Vorausfüllfehler durch On-Device-OCR;
 * unvollständige Daten;
-
-* ungenaue Informationen;
-
+* unrichtige oder ausgelassene Informationen (einschließlich von Nutzern bei Open Food Facts hochgeladener Beiträge);
 * algorithmische Fehler;
+* persönliche Auslegungen der von der App gelieferten Ergebnisse.
 
-* persönliche Interpretationen der durch die App bereitgestellten Ergebnisse.
-
-Der Nutzer verpflichtet sich, den Entwickler von sämtlichen Ansprüchen, Streitigkeiten oder Forderungen freizustellen und schadlos zu halten, die direkt aus der unsachgemäßen Nutzung der App oder aus eigenständigen Entscheidungen resultieren, die auf der Grundlage der angezeigten Informationen getroffen wurden, soweit dies gesetzlich zulässig ist und unbeschadet der zwingenden Rechte des Nutzers als Verbraucher.
+Der Nutzer verpflichtet sich, den Entwickler von Ansprüchen, Beanstandungen oder Forderungen freizustellen und schadlos zu halten, die unmittelbar aus einer missbräuchlichen Nutzung der App, aus eigenverantwortlich auf Grundlage der angezeigten Informationen getroffenen Entscheidungen oder aus fehlerhaften, rechtswidrigen, Rechte Dritter oder Datenschutzrechte verletzenden Fotos und Daten entstehen, die der Nutzer über die Produktbeitragsfunktion (§ 7.6) hochgeladen hat — jeweils im gesetzlich maximal zulässigen Umfang und unbeschadet der zwingenden Verbraucherrechte des Nutzers.
 
 ---
 
-## 5. Daten Dritter (Open Food Facts)
+# 5. Daten Dritter (Open Food Facts)
 
-Die App verwendet Daten aus der kollaborativen Datenbank **Open Food Facts**.
+Die App verwendet Daten aus der kollaborativen Datenbank **Open Food Facts**, abrufbar unter **[https://world.openfoodfacts.org](https://world.openfoodfacts.org)**.
 
-Diese Daten werden von Nutzern und Mitwirkenden der internationalen Gemeinschaft bereitgestellt und unterliegen der **Open Database License (ODbL)**.
+Diese Daten und Inhalte werden von Nutzern und Mitwirkenden der internationalen Gemeinschaft bereitgestellt und unterliegen der dreistufigen Lizenzstruktur von Open Food Facts:
+
+1. **Datenbank als Ganzes:** **Open Database License (ODbL) 1.0**;
+2. **Einzelne Inhalte und Daten:** **Database Contents License (DbCL) 1.0**;
+3. **Produktbilder:** **Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0)**.
+
+Auch die in der App herunterladbaren Offline-SQLite-Datenbankpakete (`gluten_free`, `euro_core`, `america_core`, `global_top`) stellen **von Open Food Facts abgeleitete Datenbanken** dar und unterliegen daher der **Open Database License (ODbL) 1.0**, einschließlich der jeweiligen Namensnennungs- und *Share-Alike*-Pflichten.
 
 Der Entwickler:
 
-* erstellt diese Daten nicht selbst;
+* erstellt diese Daten nicht;
+* kontrolliert deren Eingabe nicht unmittelbar (einschließlich der von Nutzern über § 7.6 an Open Food Facts gesendeten Beiträge);
+* gewährleistet nicht deren Richtigkeit;
+* gewährleistet nicht deren Vollständigkeit;
+* gewährleistet nicht deren Aktualität;
+* gewährleistet nicht die Freiheit von Fehlern oder Auslassungen.
 
-* kontrolliert deren Eingabe nicht direkt;
+Der Nutzer erkennt an, dass etwaige Ungenauigkeiten, Auslassungen oder veraltete Daten in der Open-Food-Facts-Datenbank dem Entwickler nicht angelastet werden können.
 
-* garantiert nicht für deren Genauigkeit;
+Der Nutzer erkennt ferner an, dass **Open Food Facts als unabhängige, kollaborative Datenbank operiert und dass GlutiEnd sich darauf beschränkt, diese Informationen zu nutzen und die von Nutzern eingereichten Beiträge weiterzuleiten, ohne deren ursprünglichen Inhalt zwangsläufig zu zertifizieren oder zu verändern.**
 
-* garantiert nicht für deren Vollständigkeit;
+Insbesondere zertifiziert GlutiEnd weder die rechtliche Konformität von Lebensmitteln noch deren Sicherheit oder die Richtigkeit der Angaben auf Herstelleretiketten.
 
-* garantiert nicht für deren Aktualität;
-
-* garantiert nicht für die Abwesenheit von Fehlern oder Auslassungen.
-
-Der Nutzer erkennt an, dass etwaige Ungenauigkeiten, Auslassungen oder veraltete Daten in der Open Food Facts-Datenbank dem Entwickler nicht angelastet werden können.
-
-Der Nutzer erkennt ferner an, dass **Open Food Facts als unabhängige, kollaborative Datenbank operiert und dass GlutiEnd diese Informationen lediglich nutzt, ohne deren ursprünglichen Inhalt zwangsläufig zu zertifizieren oder zu verändern.**
-
-Insbesondere zertifiziert GlutiEnd nicht die regulatorische Konformität der Lebensmittelprodukte, deren Sicherheit oder die Richtigkeit der Angaben auf den Etiketten der Hersteller.
-
-Daten, die gegebenenfalls lokal gespeichert werden, um den Offline-Betrieb zu ermöglichen, können zudem Verzögerungen bei der Aktualisierung im Vergleich zu den online verfügbaren Daten unterliegen.
+Daten, die lokal für den Offline-Betrieb gespeichert werden, können zudem gegenüber den online verfügbaren Daten zeitlichen Aktualisierungsverzögerungen unterliegen.
 
 ---
 
-## 6. Bereitstellung der Anwendung, APK-Installation und externe Dienste
+# 6. Bereitstellung der Anwendung, APK-Installation und externe Dienste
 
-Die App wird wie folgt zur Verfügung gestellt:
+Die App wird bereitgestellt:
 
-* als Web App über GitHub Pages;
+* als Web-App über GitHub Pages;
+* als über eine **.apk**-Datei installierbare Android-Anwendung;
+* sofern vom Entwickler bereitgestellt, als iOS-Anwendung.
 
-* als Android-Anwendung, bereitgestellt als **.apk**-Datei.
-
-Die manuelle Installation von APK-Dateien aus Quellen außerhalb der offiziellen App-Stores ("Sideloading") ist eine freiwillige Entscheidung des Nutzers und erfolgt auf dessen alleinige Gefahr.
+Die manuelle Installation von APK-Dateien aus Quellen außerhalb offizieller App-Stores („Sideloading“) ist eine freiwillige Entscheidung des Nutzers und erfolgt auf dessen alleinige Verantwortung.
 
 Der Entwickler übernimmt keine Haftung für:
 
 * Installationsfehler;
-
 * Hardware- oder Software-Inkompatibilitäten;
-
 * vom Nutzer vorgenommene Änderungen;
-
 * fehlerhafte Gerätekonfigurationen;
+* Probleme durch das Aktivieren von Installationen aus unbekannten Quellen;
+* Schäden aus der verwendeten Geräteumgebung.
 
-* Probleme, die durch die Aktivierung der Installation aus unbekannten Quellen entstehen;
+## 6.1 Infrastrukturdienste und externe Anbieter
 
-* Schäden, die sich aus der Umgebung des verwendeten Geräts ergeben.
+Für den Betrieb der App können Dienste Dritter genutzt werden, einschließlich beispielhaft:
 
----
-
-### 6.1 Externe Infrastrukturen und Dienstleister
-
-Für den Betrieb der App können Dienste von Dritten genutzt werden, unter anderem (aber nicht beschränkt auf):
-
-* GitHub Pages;
-
-* Firebase;
-
+* **GitHub Pages**;
+* **GitHub Releases** (für die Bereitstellung und den Download der Offline-Datenbankpakete);
+* **Firebase**;
+* **Cloudflare Workers und Cloudflare KV** (sowohl als technischer Proxy im Web für Anfragen an Open Food Facts und GitHub Releases — CORS- und `User-Agent`-Handling — als auch auf allen Plattformen, Mobil und Web, zur sicheren Abwicklung neuer Produktbeiträge, Token-Verifizierung, Pseudonymisierung, Rate-Limiting und etwaiger Anti-Missbrauchs-Sperren);
+* **Open Food Facts** ([https://world.openfoodfacts.org](https://world.openfoodfacts.org), als Zielplattform und Datenbank für Abfragen und Beiträge);
 * Hosting-Dienste;
-
 * Datenbankdienste;
-
 * Cloud-Dienste;
-
 * externe APIs.
 
-Der Entwickler hat keine direkte Kontrolle über diese Dienste und haftet nicht für:
+Der Entwickler kontrolliert diese Dienste nicht unmittelbar und haftet nicht für:
 
 * Fehlfunktionen;
-
-* vorübergehende Ausfälle;
-
+* vorübergehende Unterbrechungen;
 * technische Änderungen;
-
 * Aussetzungen;
-
-* Einstellung von Diensten;
-
-* Änderungen an den APIs;
-
+* Einstellungen des Dienstes;
+* API-Änderungen;
 * Verfügbarkeitsverluste;
 
-die den jeweiligen Drittanbietern zuzuschreiben sind.
+die den jeweiligen Drittanbietern zuzurechnen sind.
 
-Der Nutzer erkennt an, dass diese Dienste den Bestimmungen, Nutzungsbedingungen und Datenschutzrichtlinien der jeweiligen Anbieter unterliegen.
+Der Nutzer erkennt an, dass diese Dienste den Bedingungen und Richtlinien der jeweiligen Anbieter unterliegen.
 
 ---
 
-## 7. Benutzerkonto, Social Login und Community-Meldungen
+# 7. Nutzerkonto, Social Login, Community-Meldungen und Beiträge zu Open Food Facts
 
-### 7.1 Erstellung und Verwaltung des Kontos
+## 7.1 Kontoerstellung und -verwaltung
 
-Einige Funktionen der App erfordern möglicherweise die Authentifizierung des Nutzers über Zugangssysteme von Drittanbietern ("Social Login"), einschließlich (aber nicht beschränkt auf):
+Bestimmte Funktionen der App können eine Authentifizierung des Nutzers über Anmeldesysteme Dritter („Social Login“) erfordern, einschließlich beispielhaft:
 
 * Google;
-
 * Facebook;
+* etwaige weitere künftig integrierte Authentifizierungsanbieter.
 
-* etwaige andere Authentifizierungsanbieter, die künftig integriert werden könnten.
+Der Zugang über solche Systeme bedeutet, dass bestimmte Informationen zur Kontoidentität über die jeweiligen externen Anbieter gemäß deren Nutzungsbedingungen und Datenschutzrichtlinien verwaltet werden können.
 
-Die Anmeldung über diese Systeme bedeutet, dass bestimmte Informationen bezüglich der Kontoidentität durch die jeweiligen Drittanbieter gemäß deren eigenen Nutzungs- und Datenschutzbedingungen verwaltet werden können.
+Der Nutzer erkennt an, allein für die Sicherheit seines für die Authentifizierung genutzten Google-, Facebook- oder sonstigen Anbieterkontos verantwortlich zu sein.
 
-Der Nutzer erkennt an, dass er allein für die Sicherheit seines zur Authentifizierung verwendeten Google-, Facebook- oder sonstigen Kontos verantwortlich ist.
+Der Entwickler verwaltet, kennt und speichert keine Passwörter oder Zugangsdaten externer Konten des Nutzers.
 
-Der Entwickler verwaltet, kennt und speichert keine Passwörter oder Zugangsdaten der vom Nutzer verwendeten externen Konten.
-
-Jegliche über diese Konten durchgeführte Aktivität liegt in der Verantwortung des jeweiligen Kontoinhabers, vorbehaltlich zwingender gesetzlicher Vorschriften.
+Jegliche über diese Konten vorgenommene Aktivität verbleibt in der Verantwortung des jeweiligen Kontoinhabers, vorbehaltlich zwingender gesetzlicher Vorschriften.
 
 Der Entwickler haftet nicht für:
 
-* unbefugte Zugriffe, die sich aus der Kompromittierung des Nutzerkontos ergeben;
-
-* den Verlust von Zugangsdaten bei externen Anbietern;
-
+* unbefugte Zugriffe infolge einer Kompromittierung des Nutzerkontos;
+* Verlust von Zugangsdaten bei externen Anbietern;
 * Sicherheitsverletzungen auf dem Gerät des Nutzers;
+* Fehlfunktionen, Änderungen, Aussetzungen oder Einstellungen der Authentifizierungsdienste von Google, Facebook oder anderen Drittanbietern.
 
-* Fehlfunktionen, Änderungen, Aussetzungen oder die Einstellung von Authentifizierungsdiensten, die von Google, Facebook oder anderen Drittanbietern bereitgestellt werden.
+## 7.2 Antrag auf Kontolöschung
 
----
+Der Nutzer kann die Löschung seines Kontos und der zugehörigen Daten beantragen über:
 
-### 7.2 Antrag auf Kontolöschung
+* gegebenenfalls direkt in der App verfügbare Werkzeuge;
+* die in diesen Bedingungen genannten offiziellen Support-Kanäle.
 
-Der Nutzer kann die Löschung seines Kontos und der damit verbundenen Daten beantragen über:
+Der Entwickler bearbeitet den Antrag im technisch möglichen Rahmen und unter Beachtung anwendbarer gesetzlicher Pflichten.
 
-* Tools, die möglicherweise direkt in der App verfügbar sind;
+Die Kontolöschung kann zum endgültigen Verlust der damit verbundenen Funktionen sowie etwaiger mit dem Konto verknüpfter interner Meldungen führen. Ungeachtet dessen können, wie in § 7.6 präzisiert, bereits auf Open Food Facts veröffentlichte Daten und Fotos vom Entwickler nicht einseitig entfernt werden.
 
-* die in diesen Bedingungen angegebenen offiziellen Support-Kanäle.
+## 7.3 Nutzermeldungen (Firestore)
 
-Der Entwickler wird die Anfrage bearbeiten, soweit dies technisch möglich ist und unter Einhaltung etwaiger geltender gesetzlicher Verpflichtungen.
+Nutzer (auch im anonymen Modus, soweit von der App zugelassen; die Beitragsfunktion zu Open Food Facts gemäß § 7.6 bleibt hingegen ausschließlich authentifizierten Nutzern vorbehalten) können zur Verbesserung des Dienstes beitragen, indem sie **interne Community-Meldungen** zu Produkten in der GlutiEnd-Datenbank übermitteln, die in **Firestore** gespeichert werden.
 
-Die Löschung des Kontos kann zum dauerhaften Verlust der damit verbundenen Funktionalitäten sowie der eventuell mit dem Konto verknüpften Beiträge führen.
+Interne Meldungen in Firestore:
 
----
+* dürfen ausschließlich aus **Texten, beschreibenden Informationen, Daten und Produktnotizen** bestehen (sie erlauben kein Hochladen von Fotos oder Bildern; das Hochladen von Fotos ist ausschließlich für die gesonderte Funktion zum Hinzufügen neuer Produkte bei Open Food Facts gemäß § 7.6 zulässig);
+* umfassen ein **Abstimmungssystem** zu den Meldungen;
+* unterliegen **technischen Anti-Spam-Kontrollen** (clientseitige Frequenz-/Rate-Limits und Sicherheitsregeln in Firestore).
 
-### 7.3 Nutzermeldungen (Beiträge)
-
-Authentifizierte Nutzer können zur Verbesserung des Dienstes beitragen, indem sie Meldungen (Fehlerhinweise oder Vorschläge) zu Produkten in der GlutiEnd-Datenbank einreichen.
-
-Diese Meldungen dürfen ausschließlich aus Folgendem bestehen:
-
-* Texten;
-
-* beschreibenden Informationen;
-
-* Daten;
-
-* produktspezifischen Notizen.
-
-Die App gestattet das Hochladen von Fotos oder Bildern über diese Meldungen nicht, vorbehaltlich zukünftiger, vom Entwickler kommunizierter Änderungen.
-
-Der Nutzer verpflichtet sich, ausschließlich Informationen einzureichen, die:
+Der Nutzer verpflichtet sich, ausschließlich Informationen und Stimmen abzugeben, die:
 
 * wahrheitsgemäß;
-
 * sachdienlich;
+* nach Treu und Glauben formuliert sind.
 
-* in gutem Glauben erstellt sind.
+Ausdrücklich untersagt ist:
 
-Ausdrücklich untersagt ist es:
+* das Absenden falscher Meldungen;
+* das bewusste Eingeben falscher Informationen;
+* das Übermitteln irreführender Inhalte;
+* das Betreiben von Spam;
+* **die Manipulation des Abstimmungssystems** (Mehrfach- oder koordinierte Abstimmungen, Missbrauch des Bewertungssystems);
+* die Beeinträchtigung der Datenbankqualität;
+* die Verwendung beleidigender oder rechtswidriger Sprache;
+* die Schädigung der App oder der Community.
 
-* falsche Meldungen einzureichen;
+## 7.4 Lizenz an von Nutzern übermittelten Inhalten (interne Firestore-Meldungen)
 
-* absichtlich fehlerhafte Informationen einzugeben;
+Mit dem Absenden **ausschließlich der internen textbasierten Meldungen in Firestore gemäß § 7.3** (und unbeschadet der eigenständigen Regelung in § 7.6 für das Hinzufügen neuer Produkte und Fotos bei Open Food Facts) räumt der Nutzer dem Entwickler an den bereitgestellten textlichen und informativen Inhalten eine unentgeltliche, nicht ausschließliche Lizenz ein, gültig für die zur Verwaltung, Wartung und Verbesserung der Anwendung und der GlutiEnd-Datenbank erforderliche Dauer und nutzbar im gesetzlich zulässigen Umfang.
 
-* irreführende Inhalte zu übermitteln;
+Diese Lizenz ist auf die genannten Zwecke beschränkt und darf nicht für andere Zwecke genutzt werden.
 
-* Spam-Aktivitäten durchzuführen;
+Zu diesem Zweck darf der Entwickler:
 
-* die Qualität der Datenbank zu beeinträchtigen;
-
-* beleidigende oder rechtswidrige Sprache zu verwenden;
-
-* der App oder der Community Schaden zuzufügen.
-
----
-
-### 7.4 Lizenz an vom Nutzer eingereichten Inhalten
-
-Mit dem Einreichen von Meldungen über die App räumt der Nutzer dem Entwickler eine unentgeltliche, nicht-exklusive Lizenz ein, die für die zur Verwaltung, Wartung und Verbesserung der Anwendung und der GlutiEnd-Datenbank erforderliche Dauer gültig ist und im gesetzlich zulässigen Rahmen an den bereitgestellten Text- und Informationsinhalten genutzt werden kann.
-
-Diese Lizenz ist auf die oben genannten Zwecke beschränkt und darf nicht für andere Zwecke verwendet werden.
-
-Zu diesem Zweck kann der Entwickler:
-
-* solche Inhalte speichern;
-
+* diese Inhalte archivieren;
 * sie analysieren;
-
-* sie gegebenenfalls aus technischen Gründen anpassen;
-
+* sie soweit technisch erforderlich anpassen;
 * sie in die Datenbank der Anwendung integrieren;
+* sie zur Verbesserung des Dienstbetriebs nutzen.
 
-* sie nutzen, um den Betrieb des Dienstes zu verbessern.
-
-Diese Lizenz beinhaltet nicht:
+Diese Lizenz umfasst nicht:
 
 * die Übertragung des Eigentums an den Inhalten;
+* den Verzicht auf etwaige dem Nutzer zustehende Rechte;
+* die Befugnis, diese Inhalte für Zwecke außerhalb der Verwaltung und Verbesserung von GlutiEnd zu verwenden.
 
-* den Verzicht auf Rechte, die dem Nutzer zustehen könnten;
-
-* die Erlaubnis, diese Inhalte für Zwecke zu verwenden, die nicht mit der Verwaltung und Verbesserung von GlutiEnd in Zusammenhang stehen.
-
----
-
-### 7.5 Recht auf Aussetzung und Löschung des Kontos
+## 7.5 Recht auf Sperrung und Kontolöschung
 
 Der Entwickler behält sich das ausschließliche Recht vor:
 
 * ein Konto vorübergehend zu sperren;
-
-* bestimmte Funktionen einzuschränken;
-
+* bestimmte Funktionen einzuschränken (einschließlich der **selektiven Sperrung oder des Ausschlusses allein von der Produktbeitragsfunktion gemäß § 7.6**);
 * ein Konto zu löschen;
-
-* Meldungen zu entfernen;
-
+* Meldungen oder Stimmen zu entfernen;
 * weitere Beiträge zu unterbinden;
 
-falls er nach begründetem und billigem Ermessen der Auffassung ist, dass das Verhalten des Nutzers:
+wenn er nach vernünftigem und pflichtgemäßem Ermessen zu dem Schluss kommt, dass das Verhalten des Nutzers:
 
 * gegen diese Bedingungen verstößt;
-
-* betrügerisch ist;
-
+* betrügerisch ist (einschließlich Spam, Abstimmungsmanipulation oder Umgehung von Einreichungslimits);
+* geeignet ist, falsche oder gefährliche Allergendaten zu verbreiten, oder gegen Bildregeln (§ 7.6) verstößt;
 * der Community schadet;
-
 * dem technischen Betrieb der App schadet;
-
 * geeignet ist, die Qualität der Datenbank zu beeinträchtigen.
 
-Eine solche Entscheidung kann auch ohne Vorankündigung getroffen werden, sofern dies erforderlich ist, um die Sicherheit, Integrität oder den ordnungsgemäßen Betrieb des Dienstes zu schützen.
+Eine solche Maßnahme kann auch ohne vorherige Ankündigung ergriffen werden, sofern dies zum Schutz der Sicherheit, Integrität oder ordnungsgemäßen Funktion des Dienstes erforderlich ist.
+
+## 7.6 Hinzufügen und Einreichen neuer Produkte bei Open Food Facts
+
+Die App enthält eine von internen Meldungen (§ 7.3) getrennte Funktion, mit der neue Produkte (Daten und Etikettenfotos) direkt zu **Open Food Facts** ([https://world.openfoodfacts.org](https://world.openfoodfacts.org)) beigetragen werden können.
+
+* **Beschränkter Zugang:** Die Funktion ist **ausschließlich authentifizierten Nutzern** (Social Login) vorbehalten. Anonyme Nutzer werden sowohl clientseitig als auch server-/proxyseitig durch Prüfung des **Firebase ID Tokens** blockiert.
+* **Funktionsweise der OCR und Pflicht zur manuellen Prüfung:** Auf mobilen Versionen (**Android/iOS**; im **Web** deaktiviert) kann die App auf dem Gerät eine optische Zeichenerkennung (**On-Device-OCR**) ausführen, um Zutaten und Allergene vorauszufüllen. Die OCR ist ein rein unterstützendes Hilfsmittel und anfällig für Lese- oder Interpretationsfehler: Der Nutzer verpflichtet sich, alle Felder **vor** Bestätigung der Übermittlung **manuell mit dem physischen Etikett abzugleichen und zu korrigieren**.
+* **Zusicherungen des Nutzers zu übermittelten Fotos und Daten:** Der Nutzer erklärt und gewährleistet in alleiniger Verantwortung, dass:
+  1. die Fotos von ihm selbst aufgenommen wurden oder er über das uneingeschränkte Nutzungsrecht verfügt und sie das tatsächliche Produktetikett wahrheitsgetreu wiedergeben;
+  2. die Fotos **keine personenbezogenen Daten oder Daten Dritter enthalten** (z. B. Gesichter, identifizierbare Hände, Kassenbons, Zahlungskarten, Adressen, sensible Daten) und keine rechtswidrigen, verleumderischen, beleidigenden oder produktfremden Inhalte aufweisen;
+  3. die Textdaten (Zutaten, Allergene, Produktname usw.) wahrheitsgemäß sind und der Verpackung entsprechen.
+* **Lizenz an Beiträgen zu Open Food Facts und Unwiderruflichkeit:** Abweichend von § 7.4 (der ausschließlich für Textmeldungen in Firestore gilt) erteilt der Nutzer mit Bestätigung der Übermittlung seine informierte Einwilligung und räumt eine **unentgeltliche, unbefristete, unwiderrufliche, weltweite und nicht ausschließliche Lizenz** zur Veröffentlichung auf **Open Food Facts** ([https://world.openfoodfacts.org](https://world.openfoodfacts.org)) unter den jeweiligen offiziellen Lizenzen ein:
+  * **ODbL 1.0** (*Open Database License*) für die Daten in der Datenbank;
+  * **DbCL 1.0** (*Database Contents License*) für einzelne Produktinhalte und -daten;
+  * **CC BY-SA 3.0** (*Creative Commons Attribution-ShareAlike 3.0*) für die Produktfotos.
+  
+  Nach Veröffentlichung auf Open Food Facts **werden Daten und Fotos öffentlich, sind durch Dritte (auch zu kommerziellen Zwecken) weiterverwendbar und können vom Entwickler nicht einseitig entfernt werden**.
+* **Technische Abwicklung und Missbrauchsschutz:** Die Übermittlung erfolgt über das dedizierte Anwendungskonto von GlutiEnd durch den Cloudflare-Workers-Proxy (`glutiend-off-proxy`) mit einer **pseudonymisierten Nutzerkennung** (es werden keine direkten personenbezogenen Identifikationsdaten — PII — an Open Food Facts übermittelt) und unterliegt:
+  * einem **Tageslimit (Rate Limit)** von **10 Einreichungen pro Tag** je Konto;
+  * einer **Anti-Überschreibungs-Sperre (`409`)**: Die Einreichung wird abgelehnt, wenn das Produkt auf Open Food Facts bereits eine Zutatenliste aufweist;
+  * einer **selektiven Sperrung oder einem Bann** von der Beitragsfunktion (nach vernünftigem Ermessen des Entwicklers gemäß § 7.5) bei Missbrauch, Spam, falschen oder gefährlichen Allergendaten oder Verstößen gegen die Bildregeln.
 
 ---
 
-## 8. Geistiges Eigentum (Urheberrechte) an der Anwendung
+# 8. Geistiges Eigentum der Anwendung
 
-Alle Rechte an geistigem Eigentum in Bezug auf GlutiEnd, einschließlich (aber nicht beschränkt auf):
+Alle geistigen Eigentumsrechte an GlutiEnd, einschließlich beispielhaft:
 
 * Quellcode;
-
 * kompilierter Code;
-
 * Algorithmen;
-
-* Datenstrukturen;
-
+* proprietäre Datenstrukturen;
 * grafische Benutzeroberfläche;
-
 * visuelle Elemente;
-
 * Anwendungslogik;
-
 * Softwarearchitektur;
+* Bezeichnung der App;
 
-* Name der App;
+stehen ausschließlich **Emanuele Ciotola** zu, vorbehaltlich etwaiger Komponenten Dritter gemäß deren jeweiligen Lizenzen.
 
-gehören ausschließlich **Emanuele Ciotola**, ausgenommen hiervon sind jegliche Drittanbieter-Komponenten, die deren jeweiligen Lizenzen unterliegen.
+**Ausschlussklausel (*Carve-out*):** Die Eigentumsrechte *„All Rights Reserved“* beziehen sich ausschließlich auf die Software GlutiEnd (Code, UI, Anwendungslogik, Algorithmen), **unter ausdrücklichem Ausschluss**:
 
-Die Tatsache, dass der Quellcode der App öffentlich über GitHub eingesehen werden kann, dient ausschließlich Zwecken der:
+* von Open-Source-Komponenten Dritter, die ihren jeweiligen Lizenzen unterliegen;
+* von Daten, Fotos und SQLite-Paketen, die von **Open Food Facts** abgeleitet sind (`gluten_free`, `euro_core`, `america_core`, `global_top`) und weiterhin den Lizenzen **ODbL 1.0 / DbCL 1.0 / CC BY-SA 3.0** unterliegen.
+
+Dass der Quellcode der App über GitHub öffentlich einsehbar ist, dient ausschließlich Zwecken der:
 
 * Transparenz;
-
 * technischen Überprüfung;
-
-* Untersuchung der Funktionsweise.
+* Analyse der Funktionsweise.
 
 Die Veröffentlichung des Codes stellt nicht dar:
 
-* die Gewährung einer Open-Source-Lizenz;
-
-* die Autorisierung zur freien Weiterverwendung;
-
+* die Einräumung einer Open-Source-Lizenz;
+* die Genehmigung zur freien Weiterverwendung;
 * den Verzicht auf geistige Eigentumsrechte;
-
-* die Übertragung von Rechten an Dritte.
+* eine Übertragung von Rechten auf Dritte.
 
 ---
 
-## 9. Code-Lizenz und Nutzungsbeschränkungen
+# 9. Code-Lizenz und Nutzungsbeschränkungen
 
-Der Code der App wird nach einem **Source-Available**-Modell unter der proprietären Lizenz **"Alle Rechte vorbehalten" (All Rights Reserved)** bereitgestellt.
+Der proprietäre Code der App wird nach einem **Source-Available**-Modell mit proprietärer Lizenz **„All Rights Reserved“** bereitgestellt.
 
-Die Möglichkeit, den Quellcode einzusehen, gewährt dem Nutzer kein Recht:
+**Ausschlussklausel (*Carve-out*):** Das Regime *„All Rights Reserved“* sowie sämtliche Beschränkungen und Verbote dieses Artikels gelten **ausschließlich für die Software GlutiEnd** (Code, UI, Anwendungslogik, Algorithmen), **unter ausdrücklichem Ausschluss**:
+
+* von Open-Source-Komponenten Dritter, die ihren jeweiligen Lizenzen unterliegen;
+* von Daten, Fotos und SQLite-Paketen, die von **Open Food Facts** abgeleitet sind und vollständig den Lizenzen **ODbL 1.0 / DbCL 1.0 / CC BY-SA 3.0** unterliegen.
+
+Allein bezogen auf die proprietäre Software GlutiEnd gewährt die Möglichkeit zur Einsichtnahme in den Quellcode dem Nutzer keinerlei Recht:
 
 * die Software frei zu nutzen;
-
 * sie zu verändern;
-
 * sie zu verbreiten;
-
 * abgeleitete Werke zu erstellen;
+* sie kommerziell zu verwerten.
 
-* sie zu kommerzialisieren.
-
-Sofern keine vorherige schriftliche Genehmigung des Entwicklers vorliegt, ist es strengstens untersagt:
+Ohne vorherige schriftliche Genehmigung des Entwicklers ist es untersagt:
 
 * den Code ganz oder teilweise zu kopieren;
-
 * das Projekt zu klonen;
-
-* den Algorithmus zu reproduzieren;
-
-* die Funktionslogik nachzubilden;
-
-* die Benutzeroberfläche (UI) zu reproduzieren;
-
+* den Algorithmus nachzubilden;
+* die Funktionslogik zu replizieren;
+* die UI nachzubilden;
 * abgeleitete Versionen zu erstellen;
-
 * Kopien der App zu verbreiten;
+* Codebestandteile für andere Projekte zu verwenden;
+* die Software kommerziell auszuwerten.
 
-* Codekomponenten für andere Projekte zu verwenden;
+Es ist ferner untersagt vorzunehmen:
 
-* die Software kommerziell zu verwerten.
-
-Darüber hinaus ist untersagt:
-
-* Reverse Engineering (Rückentwicklung);
-
+* Reverse Engineering;
 * Dekompilierung;
-
 * Disassemblierung;
-
-* Codeanalyse zur Rekonstruktion der internen Logik;
-
-* Scraping der Algorithmen;
-
+* Codeanalyse zur Rekonstruktion interner Logiken;
+* Scraping von Algorithmen;
 * automatisierte Extraktion von Softwarekomponenten;
-
 * Rekonstruktion der internen Funktionsweise der Anwendung.
 
-Jede unbefugte Nutzung kann die Ausübung gesetzlich vorgesehener Rechtsmittel nach sich ziehen, einschließlich der Geltendmachung von Schadensersatz für entstandene Schäden.
+Jede unbefugte Nutzung kann zur Geltendmachung gesetzlicher Ansprüche einschließlich Schadensersatzforderungen führen.
 
-Diese Einschränkungen gelten im größtmöglichen gesetzlich zulässigen Umfang und zielen nicht darauf ab, etwaige zwingende Rechte einzuschränken, die dem Nutzer gesetzlich zustehen, einschließlich jener, die – soweit anwendbar – die Interoperabilität von Software betreffen.
+Diese Beschränkungen gelten im gesetzlich maximal zulässigen Umfang und zielen nicht darauf ab, gesetzlich zwingende Rechte einzuschränken, einschließlich solcher zur Software-Interoperabilität, soweit anwendbar.
 
 ---
 
-## 10. Beschränkte Nutzungslizenz für die Anwendung
+# 10. Eingeschränkte Nutzungslizenz für die Anwendung
 
-Der Entwickler gewährt dem Nutzer eine Lizenz, die:
+Vorbehaltlich des *Carve-out* gemäß §§ 8 und 9 für Open-Source-Komponenten Dritter sowie für von Open Food Facts abgeleitete Daten und Pakete gewährt der Entwickler dem Nutzer eine:
 
-* persönlich;
+* persönliche;
+* beschränkte;
+* nicht ausschließliche;
+* widerrufliche;
+* nicht übertragbare Lizenz;
 
-* beschränkt;
+zur Nutzung von GlutiEnd ausschließlich für persönliche und rechtmäßige Zwecke.
 
-* nicht-exklusiv;
+Die Lizenz gestattet ausschließlich:
 
-* widerruflich;
-
-* nicht übertragbar ist;
-
-um GlutiEnd ausschließlich für rechtmäßige, persönliche Zwecke zu nutzen.
-
-Die Lizenz erlaubt ausschließlich:
-
-* den Zugriff auf die verfügbaren Funktionen;
-
+* den Zugang zu den verfügbaren Funktionen;
 * die Nutzung der App gemäß diesen Bedingungen;
+* den Abruf der bereitgestellten Informationen.
 
-* die Einsichtnahme in die bereitgestellten Informationen.
-
-Diese Lizenz beinhaltet keine Übertragung von:
+Diese Lizenz bewirkt keine Übertragung von:
 
 * Eigentum an der App;
-
 * Rechten am Code;
-
-* Rechten an den Algorithmen;
-
-* Rechten an der Benutzeroberfläche (UI);
-
+* Rechten an Algorithmen;
+* Rechten an der UI;
 * wirtschaftlichen Verwertungsrechten.
 
-Alle nicht ausdrücklich gewährten Rechte bleiben dem Entwickler vorbehalten.
+Alle nicht ausdrücklich eingeräumten Rechte bleiben dem Entwickler vorbehalten.
 
 ---
 
-## 11. Verfügbarkeit, Updates und Weiterentwicklung der Software
+# 11. Verfügbarkeit, Aktualisierungen und Weiterentwicklung der Software
 
-### 11.1 Änderungen und Weiterentwicklung des Dienstes
+## 11.1 Änderungen und Weiterentwicklung des Dienstes
 
-Der Nutzer erkennt an, dass GlutiEnd eine Software ist, die kontinuierlich weiterentwickelt wird.
+Der Nutzer erkennt an, dass GlutiEnd eine sich kontinuierlich weiterentwickelnde Software ist.
 
-Der Entwickler kann Funktionen der App jederzeit und auch ohne Vorankündigung ändern, aktualisieren, verbessern, aussetzen oder einstellen, sofern dies aus technischen, organisatorischen, sicherheitsrelevanten oder entwicklungstechnischen Gründen erforderlich ist.
+Der Entwickler kann Funktionen der App jederzeit, auch ohne Vorankündigung, ändern, aktualisieren, verbessern, aussetzen oder einstellen, sofern dies aus technischen, organisatorischen, sicherheitsrelevanten oder entwicklungsbezogenen Gründen erforderlich ist.
 
-Beispielhaft (aber nicht abschließend) kann der Entwickler:
+Beispielsweise kann der Entwickler:
 
 * Algorithmen ändern;
-
 * Komponenten aktualisieren;
-
-* Betriebsmodi ändern;
-
+* Funktionsweisen anpassen;
 * neue Funktionen einführen;
-
 * bestehende Funktionen entfernen;
-
 * den Dienst vorübergehend aussetzen.
 
 Der Entwickler garantiert nicht:
 
 * ununterbrochene Verfügbarkeit;
+* völlige Fehlerfreiheit;
+* dauerhafte Kompatibilität mit jedem Gerät;
+* unbefristeten Fortbestand aller Funktionen.
 
-* die absolute Fehlerfreiheit des Dienstes;
+Solche Änderungen begründen nicht automatisch einen Anspruch des Nutzers auf Entschädigung, Erstattung oder Schadensersatz im gesetzlich maximal zulässigen Umfang und unbeschadet zwingender Verbraucherrechte.
 
-* permanente Kompatibilität mit jedem Gerät;
+## 11.2 Offline-Modus und lokale Datenbanken
 
-* die dauerhafte Aufrechterhaltung aller Funktionen.
+GlutiEnd kann einen Offline-Nutzungsmodus anbieten, der es dem Nutzer ermöglicht, bestimmte Funktionen der Anwendung ohne aktive Internetverbindung zu nutzen.
 
-Solche Modifikationen begründen nicht automatisch das Recht des Nutzers auf Entschädigungen, Rückerstattungen oder Schadensersatz, im größtmöglichen gesetzlich zulässigen Umfang und unbeschadet der zwingenden gesetzlichen Rechte des Nutzers als Verbraucher.
+Für die Offline-Nutzung stellt die Anwendung verschiedene regionale und thematische lokale SQLite-Datenbankpakete (`gluten_free`, `euro_core`, `america_core`, `global_top`) bereit, die sich durch unterschiedliche Größen und Datenmengen auszeichnen. Diese Pakete sind **von Open Food Facts abgeleitete Datenbanken**, die der Lizenz **ODbL 1.0** (§ 5) unterliegen und auf **GitHub Releases** gehostet werden (und im Web über **Cloudflare Workers** geleitet werden). Der Nutzer kann das für seine Bedürfnisse und den verfügbaren Gerätespeicher passende Paket auswählen und herunterladen.
 
-### 11.2 Offline-Modus und lokale Datenbanken
+Bei Wiederherstellung der Internetverbindung kann die App eine **automatische Hintergrundsynchronisierung und -überprüfung** durchführen, um offline gescannte Produkte zu prüfen oder zu aktualisieren und etwaige veraltete oder entfernte Produkte („Tombstones“) gemäß den Netzwerkeinstellungen des Nutzers (**Nur WLAN** unter Android / Schutz mobiler Daten im Web) zu verwalten.
 
-GlutiEnd kann einen Offline-Nutzungsmodus anbieten, der es dem Nutzer ermöglicht, bestimmte Funktionen der Anwendung ohne eine aktive Internetverbindung zu nutzen.
+Das Leeren des Caches kann im Nutzerverlauf gespeicherte Produkte beibehalten, während heruntergeladene Offline-Datenbanken getrennt in den **Einstellungen** verwaltet und gelöscht werden können.
 
-Um die Offline-Nutzung zu ermöglichen, kann die Anwendung dem Nutzer verschiedene Varianten einer lokalen Datenbank zur Verfügung stellen, die sich durch unterschiedliche Größen und Datenmengen auszeichnen. Der Nutzer kann die Variante auswählen und herunterladen, die seinen Bedürfnissen und dem auf seinem Gerät verfügbaren Speicherplatz am besten entspricht.
+Verfügbarkeit, Inhalt, Größe, Anzahl der Pakete und unterstützte Funktionen der Offline-Datenbanken können vom Entwickler jederzeit geändert, aktualisiert, eingeschränkt oder entfernt werden.
 
-Die Verfügbarkeit, der Inhalt, die Größen, die Anzahl der Varianten und die von den Offline-Datenbanken unterstützten Funktionen können vom Entwickler jederzeit geändert, aktualisiert, eingeschränkt oder entfernt werden.
-
-Die in der lokalen Datenbank enthaltenen Daten können zudem weniger aktuell sein als die online verfügbaren Daten. Die Nutzung des Offline-Modus ändert oder mindert in keiner Weise die Verpflichtung des Nutzers, die auf der Originalverpackung der Produkte angegebenen Informationen vor dem Verzehr persönlich und vollständig zu überprüfen.
+Daten in der lokalen Datenbank (einschließlich etwaiger veralteter Produkte bis zur Überprüfung) können zudem gegenüber den online verfügbaren Daten oder den im Handel befindlichen Etiketten nicht mehr aktuell sein. Die Nutzung des Offline-Modus ändert oder mindert nicht die Pflicht des Nutzers, die Angaben auf der Originalverpackung vor dem Verzehr persönlich und vollständig zu überprüfen.
 
 ---
 
-## 12. Sachgemäße Nutzung der Anwendung, Sicherheit und Verbot von technischem Missbrauch
+# 12. Ordnungsgemäße Nutzung, Sicherheit und Verbot technischen Missbrauchs
 
-Der Nutzer verpflichtet sich, GlutiEnd sachgemäß, in Übereinstimmung mit dem Gesetz, diesen Bedingungen und den Grundsätzen von Treu und Glauben zu nutzen.
+Der Nutzer verpflichtet sich, GlutiEnd ordnungsgemäß, im Einklang mit dem Gesetz, diesen Bedingungen und den Grundsätzen von Treu und Glauben zu nutzen.
 
-Der Nutzer ist verpflichtet, die App nicht auf eine Weise zu nutzen, die Folgendes gefährdet:
+Der Nutzer darf die App nicht in einer Weise nutzen, die beeinträchtigt:
 
 * die Sicherheit des Dienstes;
-
 * die Verfügbarkeit der Anwendung;
-
 * die Integrität der IT-Systeme;
-
-* die Nutzererfahrung anderer Nutzer;
-
+* das Nutzungserlebnis anderer Nutzer;
 * die Qualität der verwalteten Daten.
 
 Ohne vorherige schriftliche Genehmigung des Entwicklers ist ausdrücklich untersagt:
 
-* automatisiertes Scraping von Daten, Schnittstellen oder Funktionen der App;
-
-* die Nutzung von Bots, Crawlern oder automatisierten Tools zum Zugriff auf den Dienst;
-
+* automatisiertes Scraping von Daten, Oberflächen oder Funktionen der App (unbeschadet der zulässigen Weiterverwendung der Open-Food-Facts-Datensätze gemäß ODbL 1.0 / DbCL 1.0 / CC BY-SA 3.0);
+* der Einsatz von Bots, Crawlern oder automatisierten Werkzeugen für den Zugriff auf den Dienst;
+* **die Umgehung oder der Versuch der Umgehung des Tageslimits (10 Beiträge/Tag) oder der Anti-Überschreibungs-Prüfung (`409`)** gemäß § 7.6;
+* **der automatisierte oder koordinierte Missbrauch von Meldungen oder des Abstimmungssystems zu Meldungen** (§ 7.3);
+* **das Senden unbefugter Aufrufe, gefälschter Tokens oder manipulierter Payloads an den Cloudflare-Workers-Proxy (`glutiend-off-proxy`)**;
 * das Senden einer übermäßigen oder unangemessenen Anzahl von Anfragen an Systeme oder APIs;
-
-* jeder Versuch, Server, Datenbanken oder die Infrastruktur der App zu überlasten;
-
+* der Versuch, Server, Datenbanken oder von der App genutzte Infrastrukturen zu überlasten;
 * das Umgehen von Sicherheitssystemen, Authentifizierungen oder technischen Beschränkungen;
+* der Versuch, unbefugten Zugriff auf Daten oder geschützte Komponenten zu erlangen;
+* das Stören des normalen Betriebs der Anwendung;
+* das Einschleusen von Schadcode, Malware oder potenziell schädlichen Komponenten;
+* Reverse Engineering, Dekompilierung oder Tätigkeiten zur Rekonstruktion der internen Funktionsweise der proprietären Software (vorbehaltlich des *Carve-out* in §§ 8 und 9).
 
-* jeder Versuch, sich unbefugten Zugang zu Daten oder vertraulichen Komponenten zu verschaffen;
-
-* die Störung des normalen Betriebs der Anwendung;
-
-* das Einschleusen von schädlichem Code, Malware oder potenziell schädlichen Komponenten;
-
-* Reverse Engineering, Dekompilierung oder Aktivitäten, die darauf abzielen, die interne Funktionsweise der App zu rekonstruieren.
-
-Jedes Verhalten, das geeignet ist, die Sicherheit, Stabilität oder Verfügbarkeit des Dienstes zu beeinträchtigen, kann zur Aussetzung oder Beendigung des Zugangs des Nutzers führen, unbeschadet der Ausübung gesetzlich vorgesehener Rechtsmittel.
+Jedes Verhalten, das geeignet ist, Sicherheit, Stabilität oder Verfügbarkeit des Dienstes zu gefährden, kann zur Sperrung oder Beendigung des Nutzerzugangs sowie zur Geltendmachung gesetzlicher Ansprüche führen.
 
 ---
 
-## 13. Elektronische Kommunikation
+# 13. Elektronische Kommunikation
 
-Der Nutzer erklärt sich damit einverstanden, elektronische Mitteilungen zu erhalten, die für die Verwaltung der Beziehung zum Entwickler und das ordnungsgemäße Funktionieren der App zwingend erforderlich sind.
+Der Nutzer erklärt sich damit einverstanden, elektronische Mitteilungen zu erhalten, die für die Abwicklung des Verhältnisses zum Entwickler und den ordnungsgemäßen Betrieb der App zwingend erforderlich sind.
 
-Diese Mitteilungen können Folgendes betreffen:
+Solche Mitteilungen können betreffen:
 
-* technische Updates;
-
+* technische Aktualisierungen;
 * sicherheitsrelevante Informationen;
-
 * Änderungen dieser Bedingungen;
+* wesentliche Änderungen an App-Funktionen;
+* administrative Mitteilungen zum Konto;
+* für die Dienstverwaltung erforderliche Informationen.
 
-* wesentliche Änderungen der App-Funktionen;
-
-* administrative Mitteilungen bezüglich des Kontos;
-
-* Informationen, die für die Verwaltung des Dienstes erforderlich sind.
-
-Diese Mitteilungen dienen ausschließlich technischen, administrativen oder Servicezwecken und stellen nicht automatisch werbliche oder kommerzielle Mitteilungen dar.
+Diese Mitteilungen dienen ausschließlich technischen, administrativen oder betrieblichen Zwecken und stellen nicht automatisch kommerzielle oder werbliche Kommunikation dar.
 
 Etwaige werbliche Mitteilungen unterliegen den nach geltendem Recht erforderlichen Einwilligungen.
 
 ---
 
-## 14. Externe Dienste, Drittanbieter-Infrastrukturen und Provider
+# 14. Externe Dienste, Drittinfrastrukturen und Anbieter
 
-Für den Betrieb der App können Dienste von Dritten genutzt werden, einschließlich, aber nicht beschränkt auf:
+Für den Betrieb der App können Dienste Dritter genutzt werden, einschließlich beispielhaft:
 
 * Authentifizierungsdienste;
-
 * Cloud-Dienste;
-
 * externe Datenbanken;
-
 * Hosting-Dienste;
-
-* GitHub Pages;
-
-* Firebase;
-
+* **GitHub Pages**;
+* **GitHub Releases** (für die Bereitstellung und den Download der Offline-Datenbankpakete);
+* **Firebase**;
+* **Cloudflare Workers und Cloudflare KV** (sowohl als technischer Proxy im Web für Anfragen an Open Food Facts und GitHub Releases — CORS- und `User-Agent`-Handling — als auch auf allen Plattformen, Mobil und Web, zur sicheren Abwicklung neuer Produktbeiträge, Token-Verifizierung, Pseudonymisierung, Rate-Limiting und etwaiger Anti-Missbrauchs-Sperren);
+* **Open Food Facts** ([https://world.openfoodfacts.org](https://world.openfoodfacts.org), als Zielplattform und Datenbank für Abfragen und Beiträge);
 * APIs und technologische Infrastrukturen Dritter.
 
-Der Nutzer erkennt an, dass diese Dienste von den jeweiligen Anbietern eigenständig verwaltet werden und deren entsprechenden Vertragsbedingungen, Nutzungsbedingungen und Datenschutzrichtlinien unterliegen.
+Der Nutzer erkennt an, dass diese Dienste eigenständig von den jeweiligen Anbietern betrieben werden und deren eigenen Vertragsbedingungen, Nutzungsbedingungen und Datenschutzrichtlinien unterliegen.
 
-Im größtmöglichen gesetzlich zulässigen Umfang und unbeschadet der zwingenden gesetzlichen Rechte des Nutzers als Verbraucher haftet der Entwickler nicht für:
+Im gesetzlich maximal zulässigen Umfang und unbeschadet zwingender Verbraucherrechte haftet der Entwickler nicht für:
 
-* vorübergehende Ausfälle externer Dienste;
-
-* Fehlfunktionen der Anbieter;
-
+* vorübergehende Unterbrechungen externer Dienste;
+* Fehlfunktionen von Anbietern;
 * technische Änderungen durch Dritte;
-
-* Aussetzung oder Beendigung von APIs;
-
+* Aussetzung oder Einstellung von APIs;
 * Änderungen der Bedingungen externer Dienste;
-
-* Verfügbarkeitsverluste bei Infrastrukturen, die nicht direkt vom Entwickler kontrolliert werden.
+* Verfügbarkeitsverluste nicht unmittelbar vom Entwickler kontrollierter Infrastrukturen.
 
 ---
 
-## 15. Allgemeine Haftungsbeschränkung
+# 15. Allgemeine Haftungsbeschränkung
 
-Im größtmöglichen gesetzlich zulässigen Umfang und unbeschadet der zwingenden gesetzlichen Rechte des Nutzers als Verbraucher wird GlutiEnd zur Verfügung gestellt:
-
-**"WIE BESEHEN" ("AS IS")**
-
+Im gesetzlich maximal zulässigen Umfang und unbeschadet der zwingenden Verbraucherrechte des Nutzers wird GlutiEnd bereitgestellt:
+**„wie besehen“ („AS IS“)**
 und
+**„wie verfügbar“ („AS AVAILABLE“)**.
 
-**"WIE VERFÜGBAR" ("AS AVAILABLE")**.
-
-Der Entwickler garantiert nicht, dass:
+Der Entwickler gewährleistet nicht, dass:
 
 * die App ohne Unterbrechungen verfügbar ist;
-
 * der Dienst fehlerfrei ist;
-
 * alle Funktionen jederzeit betriebsbereit sind;
-
 * die verwendeten Daten stets vollständig oder aktuell sind;
-
-* die erzielten Ergebnisse immer frei von Ungenauigkeiten sind;
-
+* die erzeugten Ergebnisse stets frei von Ungenauigkeiten sind;
 * die App mit jedem Gerät oder jeder technischen Konfiguration kompatibel ist.
 
-Der Entwickler haftet nicht für Schäden, die aus der Nutzung der App entstehen, es sei denn in Fällen, in denen eine solche Haftung nach geltendem Recht nicht ausgeschlossen oder beschränkt werden kann.
+Der Entwickler haftet nicht für Schäden aus der Nutzung der App, außer in Fällen, in denen eine solche Haftung nach geltendem Recht nicht ausgeschlossen oder beschränkt werden kann.
 
-Insbesondere wird durch nichts in diesen Bedingungen Folgendes eingeschränkt oder ausgeschlossen:
+Insbesondere beschränkt oder schließt nichts in diesen Bedingungen aus:
 
-* die zwingenden Verbraucherrechte, die nach italienischem und europäischem Recht gewährt werden;
-
-* die Haftung für Vorsatz oder grobe Fahrlässigkeit, soweit gesetzlich vorgeschrieben;
-
-* jede sonstige Haftung, die gesetzlich nicht wirksam ausgeschlossen werden kann.
+* zwingende Rechte, die Verbrauchern durch italienisches und europäisches Recht zuerkannt werden;
+* die Haftung für Vorsatz oder grobe Fahrlässigkeit, soweit gesetzlich vorgesehen;
+* sowie die Haftung für Tod oder Körperverletzung infolge einer Handlung oder Unterlassung in Fällen, in denen das Gesetz deren Ausschluss oder Beschränkung nicht zulässt;
+* jede andere Haftung, die rechtlich nicht ausgeschlossen werden kann.
 
 ---
 
-## 16. Datenschutzerklärung und Cookie-Richtlinie
+# 16. Datenschutzerklärung und Cookie-Richtlinie
 
-Die Verarbeitung personenbezogener Daten der Nutzer unterliegt einer spezifischen **Datenschutzerklärung** (Privacy Policy), die ein von diesen Bedingungen getrenntes und unabhängiges Dokument darstellt.
+Die Verarbeitung personenbezogener Daten der Nutzer wird durch eine gesonderte **Datenschutzerklärung** geregelt, die ein separates und von diesen Bedingungen unabhängiges Dokument darstellt.
 
 Die Datenschutzerklärung regelt unter anderem:
 
 * welche personenbezogenen Daten erhoben werden;
-
 * die Zwecke der Verarbeitung;
-
-* die Art und Weise der Datennutzung und die beteiligten Cloud-Architekturen;
-
-* etwaige beteiligte Dienste Dritter;
-
+* die Art der Datennutzung und die beteiligten Cloud-Architekturen;
+* etwaige beteiligte Drittdienste;
 * die den betroffenen Personen nach geltendem Recht zustehenden Rechte.
 
-Innerhalb derselben Datenschutzerklärung werden zudem alle Informationen bezüglich der Verwendung von technischen Cookies und lokalen Speichertechnologien (z. B. SharedPreferences oder LocalStorage) bereitgestellt. Diese werden von der App ausschließlich für technische und funktionale Erfordernisse genutzt, ohne jegliches Tracking für Werbezwecke.
+In derselben Datenschutzerklärung werden zudem sämtliche Informationen über die Verwendung technischer Cookies und lokaler Speichertechnologien (z. B. *SharedPreferences*, *LocalStorage* oder lokale SQLite-Datenbanken) bereitgestellt, die von der App ausschließlich aus technischer und betrieblicher Notwendigkeit ohne Tracking zu Werbezwecken eingesetzt werden.
 
-Diese Nutzungsbedingungen:
+Diese Allgemeinen Nutzungsbedingungen:
 
 * ersetzen nicht die Datenschutzerklärung;
+* stellen keine Datenschutzinformation dar;
+* regeln die Verarbeitung personenbezogener Daten nicht abschließend.
 
-* stellen keinen Datenschutzhinweis dar;
-
-* regeln die Verarbeitung personenbezogener Daten nicht vollumfänglich.
-
-Der Nutzer ist aufgefordert, diese Dokumente vor der Nutzung der App zu konsultieren.
+Der Nutzer wird gebeten, diese Dokumente vor Nutzung der App zu konsultieren.
 
 ---
 
-## 17. Änderungen der Bedingungen
+# 17. Änderungen der Bedingungen
 
 Der Entwickler behält sich das Recht vor, diese Bedingungen jederzeit zu ändern, zu ergänzen oder zu aktualisieren.
 
-Änderungen können beispielsweise aus folgenden Gründen erforderlich werden:
+Änderungen können beispielsweise erforderlich werden durch:
 
 * technische Weiterentwicklung der App;
-
 * gesetzliche Änderungen;
-
 * Einführung neuer Funktionen;
-
 * Sicherheitsanforderungen;
+* organisatorische Aktualisierungen.
 
-* organisatorische Anpassungen.
-
-Die aktualisierte Version der Bedingungen wird durch die Angabe der entsprechenden Version und des Datums der letzten Aktualisierung gekennzeichnet.
+Die aktualisierte Fassung der Bedingungen wird durch Angabe ihrer Version und des Datums der letzten Aktualisierung gekennzeichnet.
 
 Änderungen werden mit ihrer Veröffentlichung über die offiziellen Kanäle der App wirksam.
 
-Die fortgesetzte Nutzung der Anwendung nach der Veröffentlichung der Änderungen stellt die Annahme der neuen Version der Bedingungen dar.
+Bei wesentlichen Änderungen, die neue Datenflüsse oder Funktionen einführen (wie die vorliegende Version 2.0), kann die App eine **erneute Kenntnisnahme oder ausdrückliche In-App-Zustimmung** verlangen, bevor der Dienst oder die neuen Funktionen weiter genutzt werden können.
 
-Falls der Nutzer nicht beabsichtigt, den Änderungen zuzustimmen, muss er die Nutzung der App einstellen und kann die Löschung seines Kontos gemäß den vorgesehenen Verfahren beantragen.
+In den übrigen Fällen gilt im gesetzlich zulässigen Umfang die fortgesetzte Nutzung der Anwendung nach Veröffentlichung der Änderungen als Annahme der neuen Fassung der Bedingungen.
 
----
-
-## 18. Sprache der Bedingungen und Richtlinien
-
-Diese Nutzungsbedingungen, die Datenschutzerklärung und etwaige weitere mit der Anwendung verbundene rechtliche Dokumente wurden ursprünglich in italienischer Sprache verfasst. Etwaige Übersetzungen in andere Sprachen werden ausschließlich aus Höflichkeit und zum besseren Verständnis für die Nutzer bereitgestellt. Im Falle von Unstimmigkeiten, Widersprüchen, Unklarheiten oder Auslegungskonflikten zwischen der italienischen Fassung und einer übersetzten Fassung hat die italienische Fassung im größtmöglichen gesetzlich zulässigen Umfang strikt Vorrang.
+Möchte der Nutzer die Änderungen nicht annehmen, hat er die Nutzung der App einzustellen und kann die Löschung seines Kontos gemäß den vorgesehenen Verfahren beantragen.
 
 ---
 
-## 19. Schlussbestimmungen (Salvatorische Klausel)
+# 18. Sprache der Bedingungen und Hinweise
 
-Sollte eine Bestimmung dieser Bedingungen von einer zuständigen Behörde für nichtig, ungültig oder unwirksam erklärt werden, so berührt dies nicht die Gültigkeit der übrigen Bestimmungen.
-
-Die übrigen Bestimmungen entfalten weiterhin ihre volle Wirksamkeit im größtmöglichen gesetzlich zulässigen Umfang.
-
-Die etwaige Nichtausübung eines nach diesen Bedingungen vorgesehenen Rechts durch den Entwickler stellt keinen endgültigen Verzicht auf dieses Recht dar.
-
-Diese Bedingungen stellen die vollständige Vereinbarung zwischen dem Nutzer und dem Entwickler bezüglich der Nutzung der App dar, beschränkt auf die in diesem Dokument geregelten Aspekte.
+Diese Allgemeinen Nutzungsbedingungen sowie die Datenschutzerklärung und alle weiteren rechtlichen Dokumente zur Anwendung sind ursprünglich in **italienischer Sprache** verfasst. Etwaige Übersetzungen in andere Sprachen werden ausschließlich aus Gefälligkeit und zur Erleichterung des Verständnisses für die Nutzer bereitgestellt. Im Falle von Abweichungen, Unstimmigkeiten, Mehrdeutigkeiten oder Auslegungskonflikten zwischen der italienischen Fassung und einer übersetzten Fassung ist im gesetzlich maximal zulässigen Umfang die italienische Fassung maßgeblich.
 
 ---
 
-## 20. Anwendbares Recht und Gerichtsstand
+# 19. Schlussbestimmungen
 
-Diese Bedingungen unterliegen dem **italienischen Recht**, unbeschadet der anwendbaren zwingenden Vorschriften des Rechts der Europäischen Union und der italienischen Verbraucherschutzgesetze.
+Sollte eine Bestimmung dieser Bedingungen von einer zuständigen Stelle für nichtig, unwirksam oder undurchsetzbar erklärt werden, berührt dies nicht die Wirksamkeit der übrigen Bestimmungen.
 
-Für Nutzer, die als Verbraucher im Sinne des geltenden Rechts gelten, bleiben die zwingenden Vorschriften zur örtlichen Zuständigkeit und zum Verbraucherschutz anwendbar.
+Die übrigen Bestimmungen bleiben im gesetzlich maximal zulässigen Umfang vollumfänglich wirksam.
 
-Für Nutzer, die diese Eigenschaft nicht besitzen, unterliegen etwaige Streitigkeiten aus der Auslegung, Ausführung oder Gültigkeit dieser Bedingungen dem italienischen Recht und werden dem zuständigen Gericht gemäß den geltenden Bestimmungen unterbreitet.
+Ein etwaiges Unterlassen der Ausübung eines in diesen Bedingungen vorgesehenen Rechts durch den Entwickler stellt keinen dauerhaften Verzicht auf dieses Recht dar.
+
+Diese Bedingungen bilden die vollständige Vereinbarung zwischen dem Nutzer und dem Entwickler hinsichtlich der Nutzung der App, beschränkt auf die in diesem Dokument geregelten Aspekte.
 
 ---
 
-## Kontakt
+# 20. Anwendbares Recht und Gerichtsstand
+
+Diese Bedingungen unterliegen **italienischem Recht**, unbeschadet zwingender Bestimmungen des Rechts der Europäischen Union und des italienischen Verbraucherschutzrechts.
+
+Für Nutzer, die nach geltendem Recht als Verbraucher gelten, bleiben die zwingenden Vorschriften über die örtliche Zuständigkeit und den Verbraucherschutz anwendbar.
+
+Für Nutzer, die nicht als Verbraucher gelten, unterliegen sämtliche Streitigkeiten aus der Auslegung, Ausführung oder Gültigkeit dieser Bedingungen italienischem Recht und der Zuständigkeit des nach den geltenden Vorschriften zuständigen Gerichts.
+
+---
+
+# Kontakt
 
 **Anwendung:** GlutiEnd
 
 **Entwickler:** Emanuele Ciotola
 
 **Support-E-Mail:**
-
-[supporto-glutiend@googlegroups.com](mailto:supporto-glutiend@googlegroups.com)
+**supporto-glutiend@googlegroups.com**
 ''';
