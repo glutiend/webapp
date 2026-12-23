@@ -12,7 +12,7 @@
 const DEFAULT_OFF_BASE_URL = 'https://world.openfoodfacts.net';
 
 const GITHUB_OFFLINE_BASE_URL = 'https://github.com/glutiend/webapp/releases/download/offline-data';
-const USER_AGENT = 'G-Scanner/1.8 (https://glutiend.github.io; supporto-glutiend@googlegroups.com)';
+const USER_AGENT = 'GlutiEnd/1.8 (https://glutiend.github.io; supporto-glutiend@googlegroups.com)';
 const FIREBASE_JWK_URL = 'https://www.googleapis.com/service_accounts/v1/jwk/securetoken@system.gserviceaccount.com';
 const DEFAULT_FIREBASE_PROJECT_ID = 'gscanner-5a2c9';
 
@@ -361,10 +361,10 @@ async function handleContribute(request, env) {
   if (glutenFree) {
     textParams.set('labels', 'en:gluten-free');
   }
-  textParams.set('app_name', 'G-Scanner');
+  textParams.set('app_name', 'GlutiEnd');
   textParams.set('app_version', appVersion);
   textParams.set('app_uuid', appUuid);
-  textParams.set('comment', 'Added via G-Scanner');
+  textParams.set('comment', 'Added via GlutiEnd');
 
   const productRes = await fetch(`${offBaseUrl}/cgi/product_jqm2.pl`, {
     method: 'POST',
@@ -414,7 +414,7 @@ async function handleContribute(request, env) {
     imgForm.append('user_id', offUserId);
     imgForm.append('password', offPassword);
     imgForm.append('imagefield', fieldName);
-    imgForm.append('app_name', 'G-Scanner');
+    imgForm.append('app_name', 'GlutiEnd');
     imgForm.append('app_version', appVersion);
     imgForm.append('app_uuid', appUuid);
     imgForm.append(`imgupload_${fieldName}`, jpegBlob, `${fieldName}.jpg`);
